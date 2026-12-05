@@ -1,0 +1,9 @@
+# Data files: too big for GitHub, and anyone can re-download them from NASA
+data/raw/
+
+# Secrets like the database password
+.env
+
+# Python virtual environment and caches
+.venv/
+__pycache__/
