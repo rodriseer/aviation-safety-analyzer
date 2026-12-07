@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:17
+    container_name: skylens-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - skylens_db_data:/var/lib/postgresql/data
+
+volumes:
+  skylens_db_data:

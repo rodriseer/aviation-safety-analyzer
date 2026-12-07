@@ -7,3 +7,6 @@ data/raw/
 # Python virtual environment and caches
 .venv/
 __pycache__/
+
+# Editor settings, specific to my machine
+.vscode/

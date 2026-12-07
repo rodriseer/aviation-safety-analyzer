@@ -8,7 +8,7 @@ I'm building this to learn and to show employers. I must be able to explain ever
 - Before changing code, explain what you will do and why, in plain language.
 - After each change, tell me how to test it.
 - Use clear names for files, functions, and variables.
-- Do not make Git commits. I write my own commit messages.
+- Only commit when I give you the exact commit message.
 - Never put passwords or keys in code. Use a .env file.
 - Run Python with .venv\Scripts\python, never the system Python.
 
