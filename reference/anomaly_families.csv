@@ -1,0 +1,66 @@
+anomaly_label,anomaly_family,report_count
+ATC Issue All Types,ATC Issue,1859
+Aircraft Equipment Problem Critical,Aircraft Equipment Problem,4420
+Aircraft Equipment Problem Less Severe,Aircraft Equipment Problem,998
+Airspace Violation All Types,Airspace Violation,496
+Conflict NMAC,Conflict,1516
+"Conflict Ground Conflict, Critical",Conflict,1126
+Conflict Airborne Conflict,Conflict,384
+"Conflict Ground Conflict, Less Severe",Conflict,110
+Deviation - Altitude Excursion From Assigned Altitude,Deviation - Altitude,580
+Deviation - Altitude Overshoot,Deviation - Altitude,488
+Deviation - Altitude Crossing Restriction Not Met,Deviation - Altitude,148
+Deviation - Altitude Undershoot,Deviation - Altitude,80
+Deviation - Speed All Types,Deviation - Speed,388
+Deviation - Track / Heading All Types,Deviation - Track / Heading,685
+Deviation / Discrepancy - Procedural Published Material / Policy,Deviation / Discrepancy - Procedural,6290
+Deviation / Discrepancy - Procedural Clearance,Deviation / Discrepancy - Procedural,2098
+Deviation / Discrepancy - Procedural FAR,Deviation / Discrepancy - Procedural,1440
+Deviation / Discrepancy - Procedural Hazardous Material Violation,Deviation / Discrepancy - Procedural,624
+Deviation / Discrepancy - Procedural Maintenance,Deviation / Discrepancy - Procedural,527
+Deviation / Discrepancy - Procedural Weight And Balance,Deviation / Discrepancy - Procedural,402
+Deviation / Discrepancy - Procedural Unauthorized Flight Operations (UAS),Deviation / Discrepancy - Procedural,361
+Deviation / Discrepancy - Procedural MEL / CDL,Deviation / Discrepancy - Procedural,120
+Deviation / Discrepancy - Procedural Other / Unknown,Deviation / Discrepancy - Procedural,24
+Deviation / Discrepancy - Procedural Security,Deviation / Discrepancy - Procedural,17
+Deviation / Discrepancy - Procedural Landing Without Clearance,Deviation / Discrepancy - Procedural,13
+Flight Deck / Cabin / Aircraft Event Smoke / Fire / Fumes / Odor,Flight Deck / Cabin / Aircraft Event,392
+Flight Deck / Cabin / Aircraft Event Other / Unknown,Flight Deck / Cabin / Aircraft Event,288
+Flight Deck / Cabin / Aircraft Event Illness / Injury,Flight Deck / Cabin / Aircraft Event,169
+Flight Deck / Cabin / Aircraft Event Passenger Misconduct,Flight Deck / Cabin / Aircraft Event,31
+Flight Deck / Cabin / Aircraft Event Passenger Electronic Device,Flight Deck / Cabin / Aircraft Event,29
+Ground Event / Encounter Loss Of Aircraft Control,Ground Event / Encounter,1284
+Ground Event / Encounter Ground Equipment Issue,Ground Event / Encounter,456
+Ground Event / Encounter Other / Unknown,Ground Event / Encounter,358
+Ground Event / Encounter Weather / Turbulence,Ground Event / Encounter,295
+Ground Event / Encounter Ground Strike - Aircraft,Ground Event / Encounter,213
+Ground Event / Encounter Object,Ground Event / Encounter,174
+Ground Event / Encounter Fuel Issue,Ground Event / Encounter,59
+Ground Event / Encounter Vehicle,Ground Event / Encounter,54
+Ground Event / Encounter Person / Animal / Bird,Ground Event / Encounter,39
+Ground Event / Encounter Gear Up Landing,Ground Event / Encounter,37
+Ground Event / Encounter Jet Blast,Ground Event / Encounter,36
+Ground Event / Encounter FOD,Ground Event / Encounter,23
+Ground Event / Encounter Aircraft,Ground Event / Encounter,19
+Ground Event / Encounter Loss Of VLOS (UAS),Ground Event / Encounter,3
+Ground Excursion Runway,Ground Excursion,429
+Ground Excursion Taxiway,Ground Excursion,83
+Ground Excursion Ramp,Ground Excursion,11
+Ground Incursion Runway,Ground Incursion,338
+Ground Incursion Taxiway,Ground Incursion,207
+Ground Incursion Ramp,Ground Incursion,102
+Inflight Event / Encounter CFTT / CFIT,Inflight Event / Encounter,1384
+Inflight Event / Encounter Weather / Turbulence,Inflight Event / Encounter,1073
+Inflight Event / Encounter Loss Of Aircraft Control,Inflight Event / Encounter,864
+Inflight Event / Encounter Unstabilized Approach,Inflight Event / Encounter,563
+Inflight Event / Encounter Wake Vortex Encounter,Inflight Event / Encounter,335
+Inflight Event / Encounter Fuel Issue,Inflight Event / Encounter,299
+Inflight Event / Encounter Other / Unknown,Inflight Event / Encounter,121
+Inflight Event / Encounter Bird / Animal,Inflight Event / Encounter,64
+Inflight Event / Encounter Object,Inflight Event / Encounter,45
+Inflight Event / Encounter Fly Away (UAS),Inflight Event / Encounter,24
+Inflight Event / Encounter VFR In IMC,Inflight Event / Encounter,18
+Inflight Event / Encounter Aircraft,Inflight Event / Encounter,7
+Inflight Event / Encounter Laser,Inflight Event / Encounter,2
+No Specific Anomaly Occurred Unwanted Situation,No Specific Anomaly Occurred,176
+No Specific Anomaly Occurred All Types,No Specific Anomaly Occurred,9
