@@ -16,4 +16,4 @@ NASA Aviation Safety Reporting System (ASRS) reports with incident dates from Ja
 - Final dataset: 12,317 reports (2023: 3,467, 2024: 4,165, 2025: 4,685).
 
 ## Limitations
-ASRS reports are voluntary, and NASA enters fewer than 20% of submitted reports into the database. Counts show what was reported, not how often problems happen. This project compares each problem's share of reports per year instead of raw counts.
+ASRS reports are voluntary, and NASA enters [fewer than 20%](https://asip.faa.gov/explore/asrs/info/business-rules) of submitted reports into the database. Counts show what was reported, not how often problems happen. This project compares each problem's share of reports per year instead of raw counts.
