@@ -110,6 +110,23 @@ def drop_empty_columns(reports):
     return cleaned_reports, dropped_column_names
 
 
+def build_clean_reports():
+    """Run the whole cleaning chain and return the final table of study reports.
+
+    The steps have to happen in this order: load every export, work out each
+    incident's year and month, keep only the study window, then drop the
+    columns that are empty for every remaining report.
+
+    The set-aside reports and the dropped column names are reported by the
+    test block below, so they are not returned here.
+    """
+    all_reports = load_all_years()
+    all_reports = add_incident_year_and_month(all_reports)
+    study_reports, _set_aside_reports = split_by_study_window(all_reports)
+    clean_reports, _dropped_column_names = drop_empty_columns(study_reports)
+    return clean_reports
+
+
 if __name__ == "__main__":
     all_reports = load_all_years()
     all_reports = add_incident_year_and_month(all_reports)
