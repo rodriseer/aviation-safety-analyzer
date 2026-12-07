@@ -80,6 +80,36 @@ def split_by_study_window(reports):
     return study_reports, set_aside_reports
 
 
+def drop_empty_columns(reports):
+    """Remove columns that hold no value in any row.
+
+    Returns (cleaned_reports, dropped_column_names). A column is dropped only
+    when every single row is missing a value for it; a column with even one
+    value is kept, however sparse it is.
+
+    The names come back in the file's own column order, so related fields stay
+    together, and they are worked out from the data every time rather than
+    written into the code: adding another year of reports can change the answer.
+    """
+    if len(reports) == 0:
+        raise ValueError(
+            "Cannot drop empty columns from a table with no rows: "
+            "every column would look empty and all of them would be dropped."
+        )
+
+    # notna() is a True/False table of the same shape; .any() collapses each
+    # column to "does at least one row have a value here".
+    column_has_any_value = reports.notna().any()
+    dropped_column_names = [
+        column_name
+        for column_name in reports.columns
+        if not column_has_any_value[column_name]
+    ]
+
+    cleaned_reports = reports.drop(columns=dropped_column_names)
+    return cleaned_reports, dropped_column_names
+
+
 if __name__ == "__main__":
     all_reports = load_all_years()
     all_reports = add_incident_year_and_month(all_reports)
@@ -112,3 +142,12 @@ if __name__ == "__main__":
     else:
         set_aside_table = set_aside_reports[["ACN", DATE_COLUMN, SOURCE_FILE_COLUMN]]
         print(set_aside_table.to_string(index=False))
+
+    print("\n=== Empty columns in the study reports ===")
+    study_reports_with_data, dropped_column_names = drop_empty_columns(study_reports)
+    print(f"  columns before : {len(study_reports.columns)}")
+    print(f"  columns after  : {len(study_reports_with_data.columns)}")
+    print(f"  dropped        : {len(dropped_column_names)}")
+    if dropped_column_names:
+        for column_name in dropped_column_names:
+            print(f"    {column_name}")
