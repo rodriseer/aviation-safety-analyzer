@@ -11,6 +11,24 @@ STUDY_MONTHS = list(range(1, 10))
 # ASRS stores the incident date as a single number shaped YYYYMM, e.g. 202302.
 DATE_COLUMN = "Time | Date"
 
+# Several anomalies are listed in one cell, separated by a semicolon.
+ANOMALY_COLUMN = "Events | Anomaly"
+VALUE_SEPARATOR = ";"
+
+# The export separates the severity of a ground conflict from the anomaly it
+# belongs to with a semicolon, so "Conflict Ground Conflict; Critical" looks
+# like two anomalies when it is really one. Rejoining them with a comma keeps
+# the severity attached while leaving the semicolon free to mean "next
+# anomaly". Checked against the data: Critical and Less Severe never appear
+# after any other anomaly.
+SEVERITY_LABELS = ["Critical", "Less Severe"]
+SPLIT_SEVERITY_REPAIRS = {
+    "Conflict Ground Conflict; Critical": "Conflict Ground Conflict, Critical",
+    "Conflict Ground Conflict;Critical": "Conflict Ground Conflict, Critical",
+    "Conflict Ground Conflict; Less Severe": "Conflict Ground Conflict, Less Severe",
+    "Conflict Ground Conflict;Less Severe": "Conflict Ground Conflict, Less Severe",
+}
+
 
 def add_incident_year_and_month(reports):
     """Return a copy of reports with incident_year and incident_month added.
@@ -110,17 +128,59 @@ def drop_empty_columns(reports):
     return cleaned_reports, dropped_column_names
 
 
+def repair_split_severity_labels(reports):
+    """Rejoin ground conflict severities that the export split off.
+
+    The export writes one anomaly as "Conflict Ground Conflict; Critical",
+    which looks like two anomalies because the semicolon otherwise separates
+    them. Rejoining with a comma keeps the pair together.
+
+    Raises ValueError if a bare "Critical" or "Less Severe" is still listed as
+    an anomaly of its own afterwards, since that would mean the export has
+    split a severity off some other anomaly too and this repair is no longer
+    enough.
+    """
+    reports = reports.copy()
+    anomalies = reports[ANOMALY_COLUMN]
+
+    was_repaired = anomalies.str.contains(
+        "Conflict Ground Conflict;", na=False, regex=False
+    )
+    print(f"{int(was_repaired.sum())} anomaly cells had a split severity label, repaired")
+
+    for split_label, joined_label in SPLIT_SEVERITY_REPAIRS.items():
+        anomalies = anomalies.str.replace(split_label, joined_label, regex=False)
+    reports[ANOMALY_COLUMN] = anomalies
+
+    def has_bare_severity(cell):
+        return any(
+            part.strip() in SEVERITY_LABELS for part in str(cell).split(VALUE_SEPARATOR)
+        )
+
+    still_split = anomalies.dropna().map(has_bare_severity)
+    if still_split.any():
+        examples = anomalies.dropna()[still_split].head(3).tolist()
+        raise ValueError(
+            f"{int(still_split.sum())} anomaly cells still list a severity on its own. "
+            f"Examples: {examples}"
+        )
+
+    return reports
+
+
 def build_clean_reports():
     """Run the whole cleaning chain and return the final table of study reports.
 
-    The steps have to happen in this order: load every export, work out each
-    incident's year and month, keep only the study window, then drop the
-    columns that are empty for every remaining report.
+    The steps have to happen in this order: load every export, repair the
+    anomaly labels the export split, work out each incident's year and month,
+    keep only the study window, then drop the columns that are empty for every
+    remaining report.
 
     The set-aside reports and the dropped column names are reported by the
     test block below, so they are not returned here.
     """
     all_reports = load_all_years()
+    all_reports = repair_split_severity_labels(all_reports)
     all_reports = add_incident_year_and_month(all_reports)
     study_reports, _set_aside_reports = split_by_study_window(all_reports)
     clean_reports, _dropped_column_names = drop_empty_columns(study_reports)
