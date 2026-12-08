@@ -10,3 +10,6 @@ __pycache__/
 
 # Editor settings, specific to my machine
 .vscode/
+
+# Trained models: rebuilt by running src/train_problem_classifier.py
+models/
