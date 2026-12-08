@@ -36,7 +36,7 @@ My first comparison, 2023 vs 2025, showed procedural problems falling from 74% t
 - 6 reports fell outside January to September of the study years (4 from December, 2 from 2015) and were set aside.
 - The export separates one anomaly's severity with a semicolon, the same character that separates one anomaly from the next, so `Conflict Ground Conflict; Critical` reads as two anomalies instead of one. 1,230 cells were repaired by rejoining the pair with a comma (1,229 of them in the final dataset), and the load fails if any severity is still listed on its own.
 - 12 columns were empty in every report and were removed.
-- NASA's anomaly tagging changed during processing: labels per report fell from about 3.3 to about 2.8 from around ACN 2,010,000 (mid-2023), among incidents from the same months, and settled by early 2024. Comparisons use 2024 vs 2025.
+- NASA's anomaly tagging changed during processing: labels per report fell from about 3.3 to about 2.8 from around ACN 2,010,000 (mid-2023), among incidents from the same months, then changed much less. A smaller drift remains within 2024 (2.82 to 2.70 labels per report between its earlier and later halves, which also differ by season). Comparisons use 2024 vs 2025.
 - Final dataset: 12,317 reports (2023: 3,467, 2024: 4,165, 2025: 4,685).
 
 ## Limitations
