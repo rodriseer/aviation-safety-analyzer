@@ -2,7 +2,7 @@
 
 Cleans 12,317 NASA aviation safety reports, loads them into PostgreSQL running in Docker, and tests which kinds of problems changed between 2024 and 2025, checking for changes in how NASA tags reports before trusting any trend.
 
-**Status:** data pipeline and analysis done. A text classifier, AI report summaries and a web app are in progress.
+**Status:** data pipeline, analysis and a text classifier done. AI report summaries and a web app are in progress.
 
 **Question:** Which problems show up most in recent NASA aviation safety reports, and which changed between 2024 and 2025?
 
@@ -27,6 +27,24 @@ My first comparison, 2023 vs 2025, showed procedural problems falling from 74% t
 
 ![Anomaly labels per report in processing order](charts/coding_change_check.png)
 
+## Narrative classifier
+
+Can a model read a reporter's own words and predict the main cause NASA's analysts assign?
+
+- **Input:** reporter-written narratives only. NASA's synopsis is left out because analysts write it after classifying the report, so it would leak the answer. ASRS redaction placeholders (zzz, xx and 65 other spellings) are removed before training.
+- **Labels:** NASA's primary problem, with "Ambiguous" reports removed and the 11 categories with fewer than 50 training reports grouped as Other, for 7 categories.
+- **Setup:** trained on 2024 (3,749 reports) and tested once on 2025 (4,182). Settings were chosen by 5-fold cross-validation on 2024 only.
+- **Model:** TF-IDF on single words and word pairs, then logistic regression with balanced class weights (scikit-learn).
+
+| | Always "Human Factors" | Model |
+|---|---|---|
+| Accuracy on 2025 | 38.6% | 67.7% |
+| Macro F1 on 2025 | 0.08 | 0.52 |
+
+![Where the classifier sent each kind of 2025 report](charts/classifier_confusion_matrix.png)
+
+The model is reliable for Aircraft (F1 0.86), Weather (0.71) and Human Factors (0.68), and weak for Procedure (0.29) and Environment - Non Weather Related (0.23). Procedure reports are often predicted as Human Factors: analysts separate the two by judging the cause, and the reporters' words often don't. Cross-validation on 2024 predicted a macro F1 of 0.554, and 2025 gave 0.518, so the model holds up on a new year.
+
 ## Data quality checks
 - Loaded 12,323 reports from three exports (3,465 + 4,166 + 4,692).
 - Every report has a unique ID (ACN), and no report appears in more than one export.
@@ -46,6 +64,7 @@ ASRS reports are voluntary, and NASA enters [fewer than 20%](https://asip.faa.go
 - The Procedural family is shown but not compared, because its share keeps drifting with NASA's tagging.
 - NASA's analysts list the primary problem as "Ambiguous" in 9.3% of reports (1,151).
 - The escape-slide count is a keyword match and misses events described in other words. Also matching NASA's analyst-written synopses, as well as the narratives, gives 7 reports in 2024 and 136 in 2025, the same pattern.
+- Primary problem is an analyst's judgment about cause. When two causes are close, such as Procedure and Human Factors, a model that reads only the words can't reliably tell them apart.
 
 ## How to run
 
@@ -55,3 +74,4 @@ ASRS reports are voluntary, and NASA enters [fewer than 20%](https://asip.faa.go
 4. Create the environment: `python -m venv .venv`, activate it, then `pip install -r requirements.txt`
 5. Load the data: `python src/load_to_postgres.py`
 6. Run the analysis: `python src/analyze_anomaly_trends.py`, `python src/check_coding_change.py`, `python src/inspect_other_unknown.py`
+7. Train the classifier: `python src/train_problem_classifier.py`
