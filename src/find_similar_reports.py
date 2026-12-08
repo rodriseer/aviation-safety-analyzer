@@ -120,12 +120,16 @@ def get_index():
     return _INDEX
 
 
-def find_similar_reports(text_to_match, top_k=DEFAULT_TOP_K, exclude_acn=None):
+def find_similar_reports(
+    text_to_match, top_k=DEFAULT_TOP_K, exclude_acn=None, before_acn=None
+):
     """Return the reports whose narratives are closest to the given text.
 
     Similarity is the cosine between TF-IDF vectors: 1 means the same words in
     the same proportions, 0 means no word in common. exclude_acn keeps a report
-    from matching itself.
+    from matching itself. before_acn keeps only reports NASA logged earlier,
+    which is what makes an answer about a report honest: it can only draw on
+    what was already on file.
     """
     reports, vectorizer, document_vectors = get_index()
     query_vector = vectorizer.transform([text_to_match])
@@ -143,6 +147,8 @@ def find_similar_reports(text_to_match, top_k=DEFAULT_TOP_K, exclude_acn=None):
     )
     if exclude_acn is not None:
         results = results[results["acn"] != exclude_acn]
+    if before_acn is not None:
+        results = results[results["acn"] < before_acn]
     return results.nlargest(top_k, "similarity").reset_index(drop=True)
 
 

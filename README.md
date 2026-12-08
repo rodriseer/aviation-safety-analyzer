@@ -45,6 +45,28 @@ Can a model read a reporter's own words and predict the main cause NASA's analys
 
 The model is reliable for Aircraft (F1 0.86), Weather (0.71) and Human Factors (0.68), and weak for Procedure (0.29) and Environment - Non Weather Related (0.23). Procedure reports are often predicted as Human Factors: analysts separate the two by judging the cause, and the reporters' words often don't. Cross-validation on 2024 predicted a macro F1 of 0.554, and 2025 gave 0.518, so the model holds up on a new year.
 
+## AI prevention ideas
+
+Can a language model turn past reports into advice a crew could act on, without inventing it?
+
+**The pipeline.** For one report, a TF-IDF search over all 12,317 narratives finds the 5 most similar reports with a *lower* ACN, so only reports already on file can be used. Claude Haiku 5.5 is given the report plus those 5, and returns a two-sentence summary and two separate lists: what this report's own reporter said would help, and ideas drawn from the similar reports. Every idea must cite the ACNs it came from. The answer's shape is fixed by a JSON schema rather than requested in the prompt, and the code rejects any answer that fails to parse, cites no ACN, or cites an ACN it was never given. Claude Sonnet 5.5 then grades each idea on three questions kept deliberately apart: is it **supported** by the cited text, is it **relevant** to the report it is offered for, and is it **actionable** (does it say what to do differently, or only describe what happened?).
+
+**Results** for 10 reports from 2025, giving 30 ideas:
+
+| Judge's verdict | Reporter's own suggestions (12) | From similar reports (18) |
+|---|---|---|
+| Supported by the cited text | 10 | 13 |
+| Partly supported | 2 | 4 |
+| Not supported | 0 | 1 |
+| Relevant to the report | 11 | 6 |
+| Actionable | 10 | 15 |
+
+**Judge agreement.** Ten of the thirty ideas were drawn at random (fixed seed) and graded separately from the judge, with every verdict reviewed by me and recorded before the judge ran: supported 9/10, relevant 8/10, actionable 9/10. This is weak evidence. Most labels in the sample were "yes", so a grader that answered "yes" to everything would have scored 80%, 90% and 90% on the same rows — the judge does not clearly beat that. The sample is a check for a badly miscalibrated grader, not a measurement of how good this one is.
+
+**The finding.** The reporter's own suggestions are reliable: 10 of 12 are both supported and relevant. Ideas from similar reports often miss, and 12 of 18 were judged not relevant. The reason is the search: TF-IDF matches words, not failure types. One idea about rushed mechanics was retrieved for a different hazard because both reports said "crew chief". Citation checking cannot catch this, because the ideas cite real reports that really were in the prompt and simply describe a different kind of event.
+
+Only **4 of the 18** similar-report ideas were judged both supported and relevant. The website will show similar-report ideas only when the judge rated them both, alongside the reporter's own suggestions.
+
 ## Data quality checks
 - Loaded 12,323 reports from three exports (3,465 + 4,166 + 4,692).
 - Every report has a unique ID (ACN), and no report appears in more than one export.
@@ -65,6 +87,7 @@ ASRS reports are voluntary, and NASA enters [fewer than 20%](https://asip.faa.go
 - NASA's analysts list the primary problem as "Ambiguous" in 9.3% of reports (1,151).
 - The escape-slide count is a keyword match and misses events described in other words. Also matching NASA's analyst-written synopses, as well as the narratives, gives 7 reports in 2024 and 136 in 2025, the same pattern.
 - Primary problem is an analyst's judgment about cause. When two causes are close, such as Procedure and Human Factors, a model that reads only the words can't reliably tell them apart.
+- The AI summaries and prevention ideas change between runs, so the site shows only stored answers that have been judged, never a fresh call.
 
 ## How to run
 
@@ -75,3 +98,4 @@ ASRS reports are voluntary, and NASA enters [fewer than 20%](https://asip.faa.go
 5. Load the data: `python src/load_to_postgres.py`
 6. Run the analysis: `python src/analyze_anomaly_trends.py`, `python src/check_coding_change.py`, `python src/inspect_other_unknown.py`
 7. Train the classifier: `python src/train_problem_classifier.py`
+8. Generate and judge prevention ideas (needs `ANTHROPIC_API_KEY` in `.env`): `python src/generate_prevention_ideas.py`, `python src/make_review_sheet.py`, `python src/judge_prevention_ideas.py judge`

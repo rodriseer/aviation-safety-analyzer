@@ -1,0 +1,439 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "similar_reports_per_question": 5,
+  "random_seed": 20251207,
+  "accepted": 10,
+  "total": 10,
+  "usage": {
+    "input_tokens": 52580,
+    "output_tokens": 4421
+  },
+  "reports": [
+    {
+      "acn": 2255841,
+      "incident_date": "2025-06",
+      "group": "escape slide",
+      "similar_acns": [
+        2104339,
+        2149748,
+        2158771,
+        2228102,
+        2254761
+      ],
+      "answer": {
+        "summary": "A mechanic assigned to a late-arriving aircraft with a periodic service check and several open MEL items was pulled onto a second aircraft to move it to a remote parking area, with only one crew chief available and understaffing raised but overruled. While doing a quick walk-around and checking a door assist bottle, the mechanic inadvertently triggered an escape slide deployment on a door they believed was disarmed, citing fatigue from a family emergency and calling it their own mistake.",
+        "reporter_suggestions": [
+          {
+            "idea": "Crew chiefs should give briefings as required and avoid rushing mechanics because of poor planning.",
+            "source_acns": [
+              2255841
+            ]
+          },
+          {
+            "idea": "Staffing on the night shift should be increased, since the workload is large and the crew is understaffed.",
+            "source_acns": [
+              2255841
+            ]
+          }
+        ],
+        "ideas_from_similar_reports": [
+          {
+            "idea": "Verify the escape slide grid bar and hardware are fully attached before each door operation, and take all precautions when working on the slide system.",
+            "source_acns": [
+              2149748
+            ]
+          },
+          {
+            "idea": "A manager should communicate with crew chiefs before interrupting a push, rather than addressing the crew seconds before pushback.",
+            "source_acns": [
+              2254761
+            ]
+          }
+        ],
+        "no_ideas_reason": ""
+      },
+      "problems": [],
+      "usage": {
+        "input_tokens": 4476,
+        "output_tokens": 413
+      }
+    },
+    {
+      "acn": 2222872,
+      "incident_date": "2025-03",
+      "group": "escape slide",
+      "similar_acns": [
+        2112596,
+        2128369,
+        2135214,
+        2149748,
+        2219833
+      ],
+      "answer": {
+        "summary": "During pushback preparation, after the crew had closed the door and the ramp confirmed readiness, a gate agent trainee tried to open the armed boarding door to seat a jumpseater, and a flight attendant caught the handle to prevent slide deployment. The reporter says the gate agent never told the crew about the jumpseaters, the jet bridge was still attached, and the reporter wants direct communication between the flight deck and ground crew before any door is opened.",
+        "reporter_suggestions": [
+          {
+            "idea": "Establish direct communication between the flight deck and ground crew so the crew knows the intentions of anyone who wants to open the door.",
+            "source_acns": [
+              2222872
+            ]
+          },
+          {
+            "idea": "Ensure the gate agent informs the flight deck about jumpseaters before the cabin is closed and the crew is ready for pushback.",
+            "source_acns": [
+              2222872
+            ]
+          },
+          {
+            "idea": "Provide more training to gate agents and trainees on door arming and opening procedures.",
+            "source_acns": [
+              2222872
+            ]
+          }
+        ],
+        "ideas_from_similar_reports": [
+          {
+            "idea": "Flight attendants physically held an armed door handle to stop it opening when catering personnel tried to open it, and called maintenance to check the slide.",
+            "source_acns": [
+              2219833
+            ]
+          }
+        ],
+        "no_ideas_reason": ""
+      },
+      "problems": [],
+      "usage": {
+        "input_tokens": 6963,
+        "output_tokens": 417
+      }
+    },
+    {
+      "acn": 2215882,
+      "incident_date": "2025-02",
+      "group": "escape slide",
+      "similar_acns": [
+        1993312,
+        2112596,
+        2135214,
+        2149748,
+        2164164
+      ],
+      "answer": {
+        "summary": "After shutdown on the ramp, the reporter went to door 1L and waited for ramp crew to bring the air stairs and open the door from outside, but while they stepped away the door was opened and the escape slide began to deploy, which the Captain tried to stop by holding the door closed until maintenance freed the girt bar. The reporter suggested a manual section for maintenance ferry flights, which crews are qualified for but only discuss during recurrent training.",
+        "reporter_suggestions": [
+          {
+            "idea": "Add a section to the manual specifically covering maintenance ferry flights, since crews are qualified for them but only review the procedures during recurrent training.",
+            "source_acns": [
+              2215882
+            ]
+          }
+        ],
+        "ideas_from_similar_reports": [],
+        "no_ideas_reason": ""
+      },
+      "problems": [],
+      "usage": {
+        "input_tokens": 7278,
+        "output_tokens": 253
+      }
+    },
+    {
+      "acn": 2255832,
+      "incident_date": "2025-06",
+      "group": "escape slide",
+      "similar_acns": [
+        2149748,
+        2219833,
+        2242953,
+        2244713,
+        2251767
+      ],
+      "answer": {
+        "summary": "During an overnight maintenance task to replace a left window shade and the emergency door, technicians deactivated the escape slide and, on the lead's instruction, began reactivating it when a loud sound suggested the slide might have deployed. Later the crew found the emergency door slide had actually dropped, and they reported it and noted that such open logs are often deferred because the procedure is extensive.",
+        "reporter_suggestions": [
+          {
+            "idea": "Establish clearer communication between management and the maintenance team about which open write-ups can be deferred, so that tasks undertaken in short maintenance windows are appropriate for the time and resources available.",
+            "source_acns": [
+              2255832
+            ]
+          }
+        ],
+        "ideas_from_similar_reports": [],
+        "no_ideas_reason": ""
+      },
+      "problems": [],
+      "usage": {
+        "input_tokens": 3400,
+        "output_tokens": 245
+      }
+    },
+    {
+      "acn": 2238684,
+      "incident_date": "2025-05",
+      "group": "escape slide",
+      "similar_acns": [
+        2215128,
+        2218553,
+        2219833,
+        2222701,
+        2236419
+      ],
+      "answer": {
+        "summary": "At arrival at ZZZ, the reporter placed the girt bar into its bracket after grabbing gloves to disarm the door, because of a water puddle on the floor, but catering opened the door while it was still armed. The slide did not deploy because catering noticed it was engaged, and a maintenance worker later confirmed everything was fine.",
+        "reporter_suggestions": [],
+        "ideas_from_similar_reports": [
+          {
+            "idea": "Keep the door shut and held closed when catering arrives to open an armed door, as the flight attendant did by holding the handle and pushing the door to stop it opening.",
+            "source_acns": [
+              2219833
+            ]
+          },
+          {
+            "idea": "Have the flight attendant at the door verify the arming status with the catering or ground crew before the door is opened, as the crew did with cross checks and the thumbs-up signal at the gate.",
+            "source_acns": [
+              2215128
+            ]
+          }
+        ],
+        "no_ideas_reason": ""
+      },
+      "problems": [],
+      "usage": {
+        "input_tokens": 2980,
+        "output_tokens": 299
+      }
+    },
+    {
+      "acn": 2220495,
+      "incident_date": "2025-03",
+      "group": "random",
+      "similar_acns": [
+        1968651,
+        2089517,
+        2111224,
+        2143474,
+        2206312
+      ],
+      "answer": {
+        "summary": "During a short final approach the pilot added throttle to arrest sink, found the throttles unresponsive, and the right engine responded only as the wheels touched down, pulling the aircraft left off the runway. The right main gear collapsed and the right propeller contacted the dirt, with damage limited to the aircraft and no injuries.",
+        "reporter_suggestions": [],
+        "ideas_from_similar_reports": [
+          {
+            "idea": "Circle overhead and call for ARFF assistance, and avoid early braking on the rollout so the aircraft slows to a manageable speed before braking.",
+            "source_acns": [
+              2206312
+            ]
+          },
+          {
+            "idea": "Engage the aircraft type's community to redesign the weak gear component, since the stock design was judged too flimsy.",
+            "source_acns": [
+              2206312
+            ]
+          }
+        ],
+        "no_ideas_reason": ""
+      },
+      "problems": [],
+      "usage": {
+        "input_tokens": 2554,
+        "output_tokens": 270
+      }
+    },
+    {
+      "acn": 2259260,
+      "incident_date": "2025-06",
+      "group": "random",
+      "similar_acns": [
+        1982648,
+        2015237,
+        2130450,
+        2143445,
+        2234249
+      ],
+      "answer": {
+        "summary": "During a crosswind takeoff with a private student pilot, the student drifted left of centerline near rotation speed and, after switching aileron inputs, removed all right rudder, so the instructor took the controls and rotated while crossing the runway edge lines. The aircraft became airborne and returned to centerline, and after the flight the runway edge lights and aircraft were inspected with no damage found.",
+        "reporter_suggestions": [
+          {
+            "idea": "The instructor will better guard the right rudder during takeoff rotation and will not allow students to drift off centerline, requiring immediate corrections.",
+            "source_acns": [
+              2259260
+            ]
+          },
+          {
+            "idea": "The student will strive to maintain centerline better and not accept drifting off-center.",
+            "source_acns": [
+              2259260
+            ]
+          }
+        ],
+        "ideas_from_similar_reports": [],
+        "no_ideas_reason": ""
+      },
+      "problems": [],
+      "usage": {
+        "input_tokens": 4363,
+        "output_tokens": 275
+      }
+    },
+    {
+      "acn": 2259291,
+      "incident_date": "2025-06",
+      "group": "random",
+      "similar_acns": [
+        2014021,
+        2087795,
+        2124379,
+        2147860,
+        2245445
+      ],
+      "answer": {
+        "summary": "The pilot of a Cessna 182 with a passenger diverted around a growing thunderstorm near the destination, then encountered severe turbulence and a wind shift from headwind to tailwind during a go-around and a short approach to runway XXL. The airplane landed long, the right tire blew out while braking with about 1200 feet of runway remaining, and the aircraft was towed clear with no injuries.",
+        "reporter_suggestions": [],
+        "ideas_from_similar_reports": [
+          {
+            "idea": "Postpone a flight or solo attempt until weather is more favorable when weather is deteriorating quickly, rather than trying to squeeze it in before a front arrives.",
+            "source_acns": [
+              2124379
+            ]
+          },
+          {
+            "idea": "Limit the number of landings planned in a training flight when winds are forecast to increase significantly.",
+            "source_acns": [
+              2124379
+            ]
+          },
+          {
+            "idea": "Review wind shear recovery procedures before entering the terminal area when rain showers and gusty winds are present, and request timely weather updates such as severe turbulence reports so that the crew is prepared before the approach.",
+            "source_acns": [
+              2087795
+            ]
+          }
+        ],
+        "no_ideas_reason": ""
+      },
+      "problems": [],
+      "usage": {
+        "input_tokens": 7678,
+        "output_tokens": 1079
+      }
+    },
+    {
+      "acn": 2232553,
+      "incident_date": "2025-04",
+      "group": "random",
+      "similar_acns": [
+        1963800,
+        2096810,
+        2124874,
+        2125901,
+        2232109
+      ],
+      "answer": {
+        "summary": "During descent into ORD about 11 nm behind a B777, the aircraft encountered two wake turbulence events that rolled it roughly 35 to 40 degrees, and the crew performed an upset recovery. A flight attendant later reported a possible knee injury while deplaning, and the crew had called back to the cabin and was told everyone was ok.",
+        "reporter_suggestions": [
+          {
+            "idea": "The reporter said the cabin should be prepared for bumpiness, and the PA at 24,000 ft was made for that purpose, so the reporter's own approach was to brief cabin in advance; no change was asked for.",
+            "source_acns": [
+              2232553
+            ]
+          }
+        ],
+        "ideas_from_similar_reports": [
+          {
+            "idea": "Reporters in an earlier A321 event said the crew should call back to the cabin after a wake encounter to check on everyone, since the flight attendants had fallen and the crew had not called them.",
+            "source_acns": [
+              1963800
+            ]
+          },
+          {
+            "idea": "A B737 crew that encountered wake turbulence slowed the aircraft and informed ATC of the wake encounter, and ATC then identified the preceding aircraft.",
+            "source_acns": [
+              2124874
+            ]
+          },
+          {
+            "idea": "An earlier A319 crew said the captain followed the upset recovery profile and lost only about 300 feet, and they flew the rest of the arrival normally.",
+            "source_acns": [
+              2125901
+            ]
+          }
+        ],
+        "no_ideas_reason": ""
+      },
+      "problems": [],
+      "usage": {
+        "input_tokens": 5022,
+        "output_tokens": 460
+      }
+    },
+    {
+      "acn": 2209441,
+      "incident_date": "2025-02",
+      "group": "random",
+      "similar_acns": [
+        1963075,
+        1973601,
+        2001644,
+        2027803,
+        2108802
+      ],
+      "answer": {
+        "summary": "During a night visual approach to runway XX at ZZZ, the pilot monitoring's crew heard a traffic alert at about 700 ft and, after searching outside, gained visual separation from a helicopter while continuing and landing safely. The reporter linked the event to ATC instructing another aircraft to stay west of the runway, which they said should have been relayed as traffic to them, and urged heightened vigilance after the DCA midair collision.",
+        "reporter_suggestions": [
+          {
+            "idea": "ATC should alert approaching aircraft to traffic even when other aircraft have been given instructions to avoid them, so crews know about potential threats sooner.",
+            "source_acns": [
+              2209441
+            ]
+          },
+          {
+            "idea": "Crews should stay heightened in vigilance during night military helicopter operations at the airfield, especially in the period right after a recent midair collision.",
+            "source_acns": [
+              2209441
+            ]
+          }
+        ],
+        "ideas_from_similar_reports": [
+          {
+            "idea": "Crews on a visual approach should keep searching for traffic even after the other aircraft reports it has them in sight, rather than relying on that assurance.",
+            "source_acns": [
+              1963075
+            ]
+          },
+          {
+            "idea": "Crews should not rely on TCAS to command evasive action and should be ready to disconnect the autopilot and manoeuvre promptly when a traffic alert sounds close to the ground.",
+            "source_acns": [
+              1963075
+            ]
+          },
+          {
+            "idea": "After a go-around or conflict, a crew that queries the tower about separation may be heard, and one reporter said the tower's failure to recognise closure rate or traffic was a factor, suggesting towers should monitor closure rates on converging approaches.",
+            "source_acns": [
+              2108802
+            ]
+          },
+          {
+            "idea": "Crews should keep the last ATC-assigned vectoring altitude or minimum safe altitude until established on the instrument approach that a visual approach is backed up with, and brief tall obstacles when a visual approach is expected.",
+            "source_acns": [
+              1973601
+            ]
+          },
+          {
+            "idea": "Crews should avoid becoming distracted by traffic during an approach, keeping attention on aircraft state and the approach profile while searching for traffic.",
+            "source_acns": [
+              2001644,
+              1973601
+            ]
+          }
+        ],
+        "no_ideas_reason": ""
+      },
+      "problems": [],
+      "usage": {
+        "input_tokens": 7866,
+        "output_tokens": 710
+      }
+    }
+  ]
+}
