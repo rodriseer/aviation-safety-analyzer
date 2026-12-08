@@ -1,9 +1,31 @@
 # SkyLens: Aviation Safety Analyzer
 
-**Question:** Which phases of flight and types of problems show up most often in recent NASA aviation safety reports, and is their share of reports rising?
+Cleans 12,317 NASA aviation safety reports, loads them into PostgreSQL running in Docker, and tests which kinds of problems changed between 2024 and 2025, checking for changes in how NASA tags reports before trusting any trend.
+
+**Status:** data pipeline and analysis done. A text classifier, AI report summaries and a web app are in progress.
+
+**Question:** Which problems show up most in recent NASA aviation safety reports, and which changed between 2024 and 2025?
 
 ## Data
 NASA Aviation Safety Reporting System (ASRS) reports with incident dates from January to September of 2023, 2024, and 2025, exported from ASRS Database Online on December 5, 2026.
+
+## Key findings
+
+![Share of reports in each anomaly family, 2023 to 2025](charts/anomaly_family_shares_by_year.png)
+
+1. **Most problem types held steady.** Only 2 of 14 anomaly families changed by more than chance between 2024 and 2025 (two-proportion z-test, Bonferroni-corrected: p < 0.05/14).
+2. **Reports about aircraft doors and escape slides rose about 14-fold.** Cabin events rose from 5.7% to 8.2% of reports, but the whole rise was in NASA's "Other / Unknown" cabin label (57 reports in 2024, 186 in 2025). Reading those reports showed one topic: escape slides deploying by accident, armed doors opened from outside, girt bars left attached. Narratives mentioning "escape slide", "girt bar" or "slide deploy" went from 5 of 4,165 reports (0.12%) in 2024 to 79 of 4,685 (1.69%) in 2025, starting in February 2025.
+3. **Speed deviations rose from 2.5% to 3.8% of reports** (p = 0.0008) and were higher in 7 of 9 months. More of them happened near the ground (takeoff, climb, final approach) and fewer in cruise, but those groups are too small to test on their own.
+
+![Reports mentioning escape slides by month](charts/door_slide_reports_by_month.png)
+
+ASRS data can't tell more events from more reporting. A rise can also mean more people chose to report a topic, or NASA chose to enter more of those reports into its database.
+
+## How I checked before trusting a trend
+
+My first comparison, 2023 vs 2025, showed procedural problems falling from 74% to 53% of reports. Before publishing it, I sorted reports by ACN, NASA's report number, which is assigned roughly in the order reports are logged. Labels per report dropped from about 3.3 to about 2.8 in mid-2023, even among incidents from the same months. NASA had changed how it tags reports, so most of that drop was not about safety. All comparisons use 2024 vs 2025, which average the same number of labels per report (2.76 and 2.74). This check also removed two false findings: ground incursions and track/heading deviations.
+
+![Anomaly labels per report in processing order](charts/coding_change_check.png)
 
 ## Data quality checks
 - Loaded 12,323 reports from three exports (3,465 + 4,166 + 4,692).
@@ -14,8 +36,22 @@ NASA Aviation Safety Reporting System (ASRS) reports with incident dates from Ja
 - 6 reports fell outside January to September of the study years (4 from December, 2 from 2015) and were set aside.
 - The export separates one anomaly's severity with a semicolon, the same character that separates one anomaly from the next, so `Conflict Ground Conflict; Critical` reads as two anomalies instead of one. 1,230 cells were repaired by rejoining the pair with a comma (1,229 of them in the final dataset), and the load fails if any severity is still listed on its own.
 - 12 columns were empty in every report and were removed.
-- ASRS anomaly tagging dropped sharply at ACN ~2,010,000 (3.3 to 2.8 labels per report, among incidents from the same months), so trends compare 2024 with 2025.
+- NASA's anomaly tagging changed during processing: labels per report fell from about 3.3 to about 2.8 from around ACN 2,010,000 (mid-2023), among incidents from the same months, and settled by early 2024. Comparisons use 2024 vs 2025.
 - Final dataset: 12,317 reports (2023: 3,467, 2024: 4,165, 2025: 4,685).
 
 ## Limitations
 ASRS reports are voluntary, and NASA enters [fewer than 20%](https://asip.faa.gov/explore/asrs/info/business-rules) of submitted reports into the database. Counts show what was reported, not how often problems happen. This project compares each problem's share of reports per year instead of raw counts.
+
+- Only 2024 and 2025 were tagged the same way, so results describe a change between two years, not a trend.
+- The Procedural family is shown but not compared, because its share keeps drifting with NASA's tagging.
+- NASA's analysts list the primary problem as "Ambiguous" in 9.3% of reports (1,151).
+- The escape-slide count is a keyword match and misses events described in other words. Also matching NASA's analyst-written synopses, as well as the narratives, gives 7 reports in 2024 and 136 in 2025, the same pattern.
+
+## How to run
+
+1. In ASRS Database Online, export reports with incident dates from January to September of 2023, 2024 and 2025 as CSV. Save them as `data/raw/asrs_2023.csv`, `asrs_2024.csv` and `asrs_2025.csv`.
+2. Copy `.env.example` to `.env` and choose a password.
+3. Start the database: `docker compose up -d`
+4. Create the environment: `python -m venv .venv`, activate it, then `pip install -r requirements.txt`
+5. Load the data: `python src/load_to_postgres.py`
+6. Run the analysis: `python src/analyze_anomaly_trends.py`, `python src/check_coding_change.py`, `python src/inspect_other_unknown.py`
