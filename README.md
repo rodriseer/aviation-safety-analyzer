@@ -2,7 +2,7 @@
 
 Cleans 12,317 NASA aviation safety reports, loads them into PostgreSQL running in Docker, and tests which kinds of problems changed between 2024 and 2025, checking for changes in how NASA tags reports before trusting any trend.
 
-**Status:** data pipeline, analysis and a text classifier done. AI report summaries and a web app are in progress.
+**Status:** data pipeline, analysis, text classifier and AI prevention ideas done. A web app is in progress.
 
 **Question:** Which problems show up most in recent NASA aviation safety reports, and which changed between 2024 and 2025?
 
@@ -61,7 +61,7 @@ Can a language model turn past reports into advice a crew could act on, without 
 | Relevant to the report | 11 | 6 |
 | Actionable | 10 | 15 |
 
-**Judge agreement.** Ten of the thirty ideas were drawn at random (fixed seed) and graded separately from the judge, with every verdict reviewed by me and recorded before the judge ran: supported 9/10, relevant 8/10, actionable 9/10. This is weak evidence. Most labels in the sample were "yes", so a grader that answered "yes" to everything would have scored 80%, 90% and 90% on the same rows — the judge does not clearly beat that. The sample is a check for a badly miscalibrated grader, not a measurement of how good this one is.
+**Judge agreement.** Ten of the thirty ideas were drawn at random (fixed seed) and graded separately from the judge — labeled by Claude Opus 5.5 in a separate chat session and reviewed by me, and recorded before the judge ran: supported 9/10, relevant 8/10, actionable 9/10. This is weak evidence. Most labels in the sample were "yes", so a grader that answered "yes" to everything would have scored 80%, 90% and 90% on the same rows — the judge does not clearly beat that. The sample is a check for a badly miscalibrated grader, not a measurement of how good this one is.
 
 **The finding.** The reporter's own suggestions are reliable: 10 of 12 are both supported and relevant. Ideas from similar reports often miss, and 12 of 18 were judged not relevant. The reason is the search: TF-IDF matches words, not failure types. One idea about rushed mechanics was retrieved for a different hazard because both reports said "crew chief". Citation checking cannot catch this, because the ideas cite real reports that really were in the prompt and simply describe a different kind of event.
 
