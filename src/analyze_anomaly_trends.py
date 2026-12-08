@@ -28,6 +28,10 @@ ANOMALY_SQL_COLUMN = to_sql_column_name(ANOMALY_COLUMN)
 # families: testing 14 of them at 5% each would produce a false positive about
 # half the time, so each test has to clear 0.05 divided by the number of
 # families (the Bonferroni correction).
+# The axis stops at a round number rather than wherever the widest interval
+# happens to reach.
+AXIS_MAXIMUM_PERCENT = 80
+
 CONFIDENCE_LEVEL = 0.95
 SIGNIFICANCE_LEVEL = 0.05
 
@@ -153,17 +157,13 @@ def build_chart_title(table):
     significant = table[table["significant"]]
     if significant.empty:
         return (
-            f"No anomaly family's share of reports changed significantly "
-            f"from {FIRST_YEAR} to {LAST_YEAR}"
+            f"No anomaly family changed by more than chance from "
+            f"{FIRST_YEAR} to {LAST_YEAR}"
         )
 
-    biggest = significant.loc[significant["change_points"].abs().idxmax()]
-    direction = "rose" if biggest["change_points"] > 0 else "fell"
     return (
-        f"{len(significant)} of {len(table)} anomaly families changed share from "
-        f"{FIRST_YEAR} to {LAST_YEAR}; {biggest['anomaly_family']} {direction} most, "
-        f"{biggest[f'share_{FIRST_YEAR}']:.1f}% to {biggest[f'share_{LAST_YEAR}']:.1f}% "
-        f"({biggest['change_points']:+.1f} points)"
+        f"Only {len(significant)} of {len(table)} anomaly families changed by more "
+        f"than chance from {FIRST_YEAR} to {LAST_YEAR}"
     )
 
 
@@ -183,13 +183,15 @@ def draw_chart(table):
     title_block_inches = 0.34 * title_line_count + 1.3
     footer_inches = 0.5
     family_label_inches = 3.0
+    value_column_inches = 1.7
+    plot_width_inches = figure_width - family_label_inches - value_column_inches
 
     figure, axes = plt.subplots(figsize=(figure_width, figure_height))
     figure.patch.set_facecolor(SURFACE)
     axes.set_facecolor(SURFACE)
     figure.subplots_adjust(
         left=family_label_inches / figure_width,
-        right=0.995,
+        right=1 - value_column_inches / figure_width,
         top=1 - title_block_inches / figure_height,
         bottom=footer_inches / figure_height,
     )
@@ -226,29 +228,50 @@ def draw_chart(table):
             zorder=3,
         )
 
-    # The 2025 figure for each family, plus the change where it is significant.
-    # The labels start clear of the widest interval of ANY year, not just the
-    # last one: an earlier year can be the largest value on its row.
-    widest_point = max(chart_table[f"ci_high_{year}"].max() for year in STUDY_YEARS)
-    label_x = widest_point + 2.5
+    # The 2025 figure for each family, plus the change where it is significant,
+    # in a column of their own to the right of the plot. Being outside the axes
+    # means the axis can stop at a round number instead of being stretched to
+    # make room for text.
+    value_column_x = 1.0 + 0.2 / plot_width_inches
     for row_position, (_index, row) in enumerate(chart_table.iterrows()):
         value_text = f"{row[f'share_{LAST_YEAR}']:.1f}%"
         if row["significant"]:
             value_text = f"{value_text}  ({row['change_points']:+.1f} pts)"
         axes.text(
-            label_x,
+            value_column_x,
             row_position,
             value_text,
+            # x in axes fractions, y in data coordinates, so the labels line up
+            # with their rows whatever the axis shows.
+            transform=axes.get_yaxis_transform(),
             va="center",
             ha="left",
             fontsize=9.5,
             color=TEXT_SECONDARY,
         )
+    axes.text(
+        value_column_x,
+        1.012,
+        str(LAST_YEAR),
+        transform=axes.transAxes,
+        va="bottom",
+        ha="left",
+        fontsize=10,
+        color=TEXT_PRIMARY,
+    )
 
+    # The family that is shown but not compared says so under its name, so the
+    # row cannot be read as a tested result.
+    row_labels = [
+        f"{family}\n(coding-sensitive, not compared)" if is_coding_sensitive else family
+        for family, is_coding_sensitive in zip(
+            chart_table["anomaly_family"], chart_table["coding_sensitive"]
+        )
+    ]
     axes.set_yticks(range(family_count))
-    axes.set_yticklabels(chart_table["anomaly_family"], fontsize=10.5, color=TEXT_PRIMARY)
+    axes.set_yticklabels(row_labels, fontsize=10.5, color=TEXT_PRIMARY)
     axes.set_ylim(-0.7, family_count - 0.3)
-    axes.set_xlim(0, label_x + 17)
+    axes.set_xlim(0, AXIS_MAXIMUM_PERCENT)
     axes.set_xlabel("Share of that year's reports", fontsize=10, color=TEXT_SECONDARY)
     axes.xaxis.set_major_formatter(lambda value, _position: f"{value:.0f}%")
     axes.tick_params(axis="x", colors=TEXT_SECONDARY, labelsize=9.5)
