@@ -5,7 +5,6 @@ does on reports written after everything it learned from.
 """
 
 import json
-import re
 import textwrap
 from pathlib import Path
 
@@ -28,6 +27,7 @@ import matplotlib.pyplot as plt  # noqa: E402  (must follow matplotlib.use)
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
 from prepare_classifier_data import TESTING_YEAR, TRAINING_YEAR, load_classifier_data
+from text_cleaning import remove_redaction_tokens
 
 PROJECT_FOLDER = Path(__file__).resolve().parent.parent
 CHART_FILE = PROJECT_FOLDER / "charts" / "classifier_confusion_matrix.png"
@@ -47,29 +47,11 @@ TOP_WORDS_PER_CLASS = 10
 # good by getting only the two big classes right.
 SCORING = "f1_macro"
 
-# ASRS blanks out names, airports and registrations with runs of z or x,
-# numbered when one report hides several of them: zzz, zzz1, xx, zzzzz2 and so
-# on, 67 different spellings across these two years. "zzz" alone is in half of
-# all narratives, and the first model ranked it the second strongest word for
-# Aircraft, so it was learning how reports are redacted. A pattern removes
-# every spelling, including ones a later export might invent, which a fixed
-# list of stop words could not.
-REDACTION_PATTERN = re.compile(r"\b[zx]+[0-9]*\b", re.IGNORECASE)
-
 SEQUENTIAL_LIGHT = "#ffffff"
 SEQUENTIAL_DARK = "#0f4a96"
 TEXT_PRIMARY = "#191919"
 TEXT_SECONDARY = "#666666"
 SURFACE = "#ffffff"
-
-
-def remove_redaction_tokens(narrative):
-    """Lowercase a narrative and drop ASRS's redaction placeholders.
-
-    This runs before the text is split into words, so the placeholders leave
-    no trace in the single words or the word pairs.
-    """
-    return REDACTION_PATTERN.sub(" ", narrative.lower())
 
 
 def build_pipeline():
