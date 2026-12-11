@@ -21,13 +21,21 @@ import sys
 from pathlib import Path
 
 from find_similar_reports import fetch_reports
-from generate_prevention_ideas import make_client
+from generate_prevention_ideas import (
+    DATASETS,
+    MODEL_PRICES_PER_MILLION,
+    RESULTS_FOLDER,
+    make_client,
+)
 
 PROJECT_FOLDER = Path(__file__).resolve().parent.parent
-REVIEW_FILE = PROJECT_FOLDER / "results" / "prevention_ideas_review.csv"
-JUDGED_FILE = PROJECT_FOLDER / "results" / "prevention_ideas_judged.csv"
-HUMAN_SAMPLE_FILE = PROJECT_FOLDER / "results" / "human_review_sample.csv"
 
+# The dataset used when none is named, which keeps the three steps behaving
+# exactly as they did before the other datasets existed.
+DEFAULT_DATASET = "sample"
+
+# The judge stays on Sonnet whatever model wrote the ideas, so the work is
+# always graded by a different model than the one that produced it.
 MODEL = "claude-sonnet-5-5"
 
 # Reading a claim against its source is careful work, so the judge gets more
@@ -60,6 +68,20 @@ COLUMNS = [
     "cited_acns",
     "cited_text",
 ] + VERDICT_COLUMNS + ["reason"]
+
+# Carried through from the review sheet when the run recorded one, so the
+# verdicts can be counted per anomaly family.
+FAMILY_COLUMN = "family"
+
+# Used only to size the request before it is sent. English prose runs at
+# roughly four characters to the token; this is an estimate for a spending
+# decision, never a billing figure.
+CHARS_PER_TOKEN = 4
+
+# What one graded idea is assumed to cost in output tokens. The judge thinks
+# before it answers and thinking is billed as output, so this is a stated
+# assumption rather than something measured, and the estimate says so.
+ASSUMED_OUTPUT_TOKENS_PER_IDEA = 450
 
 JUDGE_SCHEMA = {
     "type": "object",
@@ -126,11 +148,23 @@ SYSTEM_PROMPT = (
 PARAGRAPH_BREAK = chr(10) + chr(10)
 
 
-def load_review_rows():
+def paths_for(dataset):
+    """Return the three files this script reads and writes for one dataset."""
+    files = DATASETS[dataset]
+    return {
+        "review": RESULTS_FOLDER / files["review"],
+        "judged": RESULTS_FOLDER / files["judged"],
+        "human_sample": RESULTS_FOLDER / files["human_sample"],
+    }
+
+
+def load_review_rows(review_file):
     """Read the review sheet, numbering the rows so files can be matched up."""
-    if not REVIEW_FILE.exists():
-        raise ValueError(f"{REVIEW_FILE} does not exist. Run make_review_sheet.py first.")
-    with open(REVIEW_FILE, encoding="utf-8", newline="") as handle:
+    if not review_file.exists():
+        raise ValueError(
+            f"{review_file} does not exist. Run make_review_sheet.py first."
+        )
+    with open(review_file, encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
     for number, row in enumerate(rows, start=1):
         row["row_number"] = number
@@ -196,21 +230,85 @@ def ask_judge(client, question):
         return None, usage, f"The grade is not valid JSON: {error}"
 
 
+def columns_for(rows):
+    """Return the output columns, adding family only when the rows have one."""
+    if any(row.get(FAMILY_COLUMN) for row in rows):
+        return [FAMILY_COLUMN] + COLUMNS
+    return COLUMNS
+
+
 def write_rows(path, rows):
     """Write rows in the shared column order, filling anything missing."""
     path.parent.mkdir(exist_ok=True)
+    columns = columns_for(rows)
     # newline="" is what the csv module needs to control line endings itself.
     with open(path, "w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=COLUMNS, extrasaction="ignore")
+        writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore")
         writer.writeheader()
         for row in rows:
-            writer.writerow({column: row.get(column, "") for column in COLUMNS})
+            writer.writerow({column: row.get(column, "") for column in columns})
 
 
-def run_judge():
+def confirm_before_spending(questions, judged_file):
+    """Show what grading will send and cost, and wait for a typed y.
+
+    The input estimate is measured from the questions themselves, which are
+    already built at this point. Nothing has been sent to the API yet.
+    """
+    question_chars = sum(len(question) for question in questions)
+    system_chars = len(SYSTEM_PROMPT) * len(questions)
+    input_tokens = (question_chars + system_chars) // CHARS_PER_TOKEN
+    output_tokens = len(questions) * ASSUMED_OUTPUT_TOKENS_PER_IDEA
+
+    prices = MODEL_PRICES_PER_MILLION.get(MODEL)
+    cost = None
+    if prices is not None:
+        cost = (
+            input_tokens / 1_000_000 * prices["input"]
+            + output_tokens / 1_000_000 * prices["output"]
+        )
+
+    print()
+    print("about to send:")
+    print(f"  {len(questions)} ideas, one request each")
+    print(f"  model {MODEL}, effort {EFFORT}")
+    print(f"  writing to {judged_file}")
+    print()
+    print(
+        f"estimated {input_tokens:,} input tokens and {output_tokens:,} output tokens"
+    )
+    print(
+        f"  (input measured from the text about to be sent, at about "
+        f"{CHARS_PER_TOKEN} characters per token)"
+    )
+    print(
+        f"  (output assumed at {ASSUMED_OUTPUT_TOKENS_PER_IDEA} tokens per idea; "
+        "the judge thinks before answering and thinking is billed as output, "
+        "so this one is an assumption, not a measurement)"
+    )
+    if cost is not None:
+        print(f"estimated cost at list prices: ${cost:.2f}")
+    print()
+
+    answer = input("type y to continue: ").strip()
+    return answer == "y"
+
+
+def run_judge(paths):
     """Grade every row of the review sheet and save the verdicts."""
-    rows = load_review_rows()
+    rows = load_review_rows(paths["review"])
     narratives = load_query_narratives(rows)
+
+    # Built before anything is sent, so the estimate below is measured from
+    # the real text rather than guessed at.
+    questions = [
+        build_question(row, narratives.get(int(row["query_acn"]), "")) for row in rows
+    ]
+
+    if not confirm_before_spending(questions, paths["judged"]):
+        print("stopped. Nothing was sent and no file was written.")
+        return
+
     client = make_client()
 
     judged = []
@@ -218,10 +316,9 @@ def run_judge():
     input_tokens = 0
     output_tokens = 0
 
+    print()
     print(f"grading {len(rows)} ideas with {MODEL}, effort {EFFORT}")
-    for row in rows:
-        narrative = narratives.get(int(row["query_acn"]), "")
-        question = build_question(row, narrative)
+    for row, question in zip(rows, questions):
         verdicts, usage, problem = ask_judge(client, question)
         input_tokens += usage["input_tokens"]
         output_tokens += usage["output_tokens"]
@@ -243,11 +340,19 @@ def run_judge():
             print(f"  row {row['row_number']:>2}  {row['list']:<8} {marks}")
         judged.append(judged_row)
 
-    write_rows(JUDGED_FILE, judged)
+    write_rows(paths["judged"], judged)
     print()
-    print(f"wrote {JUDGED_FILE} with {len(judged)} rows, {failures} ungraded")
+    print(f"wrote {paths['judged']} with {len(judged)} rows, {failures} ungraded")
     print(f"{input_tokens:,} input tokens, {output_tokens:,} output tokens")
+    prices = MODEL_PRICES_PER_MILLION.get(MODEL)
+    if prices is not None:
+        spent = (
+            input_tokens / 1_000_000 * prices["input"]
+            + output_tokens / 1_000_000 * prices["output"]
+        )
+        print(f"about ${spent:.2f} at list prices")
     print_judge_totals(judged)
+    print_family_totals(judged)
 
 
 def print_judge_totals(rows):
@@ -270,18 +375,73 @@ def print_judge_totals(rows):
             print(f"    {list_name:<8} n={len(in_list):<3} " + "  ".join(parts))
 
 
-def run_sample():
+def is_strictly_good(row):
+    """Whether one idea was rated both supported and relevant, strictly.
+
+    Strict means supported == "yes": an idea the judge marked "partly" does
+    not count here. The website uses this rule, so the headline column and
+    the website cannot disagree. "partly" is still shown, in its own column,
+    so a more generous reading stays visible rather than being hidden by this
+    choice.
+    """
+    return row.get("supported") == "yes" and row.get("relevant") == "yes"
+
+
+def print_family_totals(rows):
+    """Print, per anomaly family, how many ideas were supported and relevant."""
+    families = sorted({row.get(FAMILY_COLUMN, "") for row in rows if row.get(FAMILY_COLUMN)})
+    if not families:
+        return  # This dataset has no families; the totals above are the whole story.
+
+    print()
+    print("ideas rated both supported and relevant, by anomaly family")
+    print("  strict: supported = yes and relevant = yes")
+    header = (
+        f"  {'family':<38} {'ideas':>6} {'strict':>7} {'share':>7} "
+        f"{'partly':>7} {'ungraded':>9}"
+    )
+    print(header)
+    print("  " + "-" * (len(header) - 2))
+
+    total_ideas = 0
+    total_strict = 0
+    for family in families:
+        in_family = [row for row in rows if row.get(FAMILY_COLUMN) == family]
+        strict = sum(1 for row in in_family if is_strictly_good(row))
+        partly = sum(
+            1
+            for row in in_family
+            if row.get("supported") == "partly" and row.get("relevant") == "yes"
+        )
+        ungraded = sum(1 for row in in_family if not row.get("supported"))
+        share = 100 * strict / len(in_family) if in_family else 0
+        total_ideas += len(in_family)
+        total_strict += strict
+        print(
+            f"  {family[:38]:<38} {len(in_family):>6} {strict:>7} "
+            f"{share:>6.0f}% {partly:>7} {ungraded:>9}"
+        )
+
+    overall = 100 * total_strict / total_ideas if total_ideas else 0
+    print("  " + "-" * (len(header) - 2))
+    print(
+        f"  {'all families':<38} {total_ideas:>6} {total_strict:>7} {overall:>6.0f}%"
+    )
+
+
+def run_sample(paths):
     """Draw rows for hand grading, with the verdict columns left empty."""
-    if HUMAN_SAMPLE_FILE.exists():
-        with open(HUMAN_SAMPLE_FILE, encoding="utf-8", newline="") as handle:
+    human_sample_file = paths["human_sample"]
+    if human_sample_file.exists():
+        with open(human_sample_file, encoding="utf-8", newline="") as handle:
             existing = list(csv.DictReader(handle))
         if any(row.get(column) for row in existing for column in VERDICT_COLUMNS):
             raise ValueError(
-                f"{HUMAN_SAMPLE_FILE} already has verdicts in it. Rewriting it "
+                f"{human_sample_file} already has verdicts in it. Rewriting it "
                 "would throw away your work. Move or rename it first."
             )
 
-    rows = load_review_rows()
+    rows = load_review_rows(paths["review"])
     if len(rows) < HUMAN_SAMPLE_SIZE:
         raise ValueError(
             f"only {len(rows)} ideas to sample from, fewer than {HUMAN_SAMPLE_SIZE}."
@@ -296,8 +456,8 @@ def run_sample():
             blank_row[column] = ""
         blank.append(blank_row)
 
-    write_rows(HUMAN_SAMPLE_FILE, blank)
-    print(f"wrote {HUMAN_SAMPLE_FILE} with {len(blank)} rows for you to grade")
+    write_rows(human_sample_file, blank)
+    print(f"wrote {human_sample_file} with {len(blank)} rows for you to grade")
     print(f"rows drawn: {', '.join(str(row['row_number']) for row in chosen)}")
     print("fill in these columns, then run the compare step:")
     for column in VERDICT_COLUMNS:
@@ -316,15 +476,15 @@ def normalize_verdict(value, column):
     return cleaned
 
 
-def run_compare():
+def run_compare(paths):
     """Count how often my verdicts and the judge's verdicts match."""
-    for path in (JUDGED_FILE, HUMAN_SAMPLE_FILE):
+    for path in (paths["judged"], paths["human_sample"]):
         if not path.exists():
             raise ValueError(f"{path} does not exist. Run the earlier steps first.")
 
-    with open(JUDGED_FILE, encoding="utf-8", newline="") as handle:
+    with open(paths["judged"], encoding="utf-8", newline="") as handle:
         judged = {row["row_number"]: row for row in csv.DictReader(handle)}
-    with open(HUMAN_SAMPLE_FILE, encoding="utf-8", newline="") as handle:
+    with open(paths["human_sample"], encoding="utf-8", newline="") as handle:
         mine = list(csv.DictReader(handle))
 
     missing = [row["row_number"] for row in mine if row["row_number"] not in judged]
@@ -380,17 +540,30 @@ def run_compare():
             )
 
     print_judge_totals(list(judged.values()))
+    print_family_totals(list(judged.values()))
 
 
 STEPS = {"judge": run_judge, "sample": run_sample, "compare": run_compare}
 
 if __name__ == "__main__":
     step = sys.argv[1] if len(sys.argv) > 1 else ""
-    if step not in STEPS:
-        print("usage: python src/judge_prevention_ideas.py [" + " | ".join(STEPS) + "]")
+    dataset = sys.argv[2] if len(sys.argv) > 2 else DEFAULT_DATASET
+
+    if step not in STEPS or dataset not in DATASETS:
+        print(
+            "usage: python src/judge_prevention_ideas.py ["
+            + " | ".join(STEPS)
+            + "] [" + " | ".join(sorted(DATASETS)) + "]"
+        )
         print()
         print("  judge    grade every idea in the review sheet with Claude")
         print("  sample   draw 10 rows for you to grade by hand")
         print("  compare  count how often your verdicts match the judge's")
+        print()
+        print(f"the dataset defaults to {DEFAULT_DATASET}:")
+        for name in sorted(DATASETS):
+            print(f"  {name:<12} {DATASETS[name]['judged']}")
         sys.exit(1)
-    STEPS[step]()
+
+    print(f"dataset {dataset}")
+    STEPS[step](paths_for(dataset))
