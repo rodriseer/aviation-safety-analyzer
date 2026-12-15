@@ -1,0 +1,15 @@
+family,plain_name,means
+ATC Issue,Air traffic control problem,"A problem involving air traffic control, like an unclear or wrong instruction."
+Aircraft Equipment Problem,Something on the aircraft broke,A part or system failed or didn't work as expected.
+Airspace Violation,Entered airspace without permission,An aircraft or drone flew into controlled or restricted airspace without clearance.
+Conflict,Too close to another aircraft,An aircraft got closer to another aircraft or vehicle than it should have.
+Deviation - Altitude,Wrong altitude,The aircraft went above or below the altitude it was cleared for.
+Deviation - Speed,Wrong speed,The aircraft flew faster or slower than it was told or allowed to.
+Deviation - Track / Heading,Off course,The aircraft flew a different path or heading than it was cleared for.
+Deviation / Discrepancy - Procedural,Rules or procedures not followed,"Someone didn't follow a clearance, a regulation or a company procedure."
+Flight Deck / Cabin / Aircraft Event,Problems inside the aircraft,"Something happened in the cockpit or cabin, rather than with how the plane was flown."
+Ground Event / Encounter,Trouble on the ground,"Something went wrong while taxiing, parked or being serviced."
+Ground Excursion,Left the runway or taxiway,"The aircraft went off the edge or end of a runway, taxiway or ramp."
+Ground Incursion,On a runway or taxiway without permission,"An aircraft, vehicle or person entered a runway, taxiway or ramp without clearance."
+Inflight Event / Encounter,Trouble in the air,"Something went wrong during flight, from bad weather to losing control."
+No Specific Anomaly Occurred,"Nothing went wrong, but someone was worried",The reporter flagged an unsafe situation before anything happened.

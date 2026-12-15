@@ -1,0 +1,318 @@
+{
+  "phrases": [
+    "escape slide",
+    "girt bar",
+    "slide deploy"
+  ],
+  "months": [
+    {
+      "year": 2024,
+      "month": 1,
+      "reports": 412,
+      "mentions": 1,
+      "share": 0.24
+    },
+    {
+      "year": 2024,
+      "month": 2,
+      "reports": 377,
+      "mentions": 0,
+      "share": 0.0
+    },
+    {
+      "year": 2024,
+      "month": 3,
+      "reports": 500,
+      "mentions": 0,
+      "share": 0.0
+    },
+    {
+      "year": 2024,
+      "month": 4,
+      "reports": 500,
+      "mentions": 1,
+      "share": 0.2
+    },
+    {
+      "year": 2024,
+      "month": 5,
+      "reports": 522,
+      "mentions": 0,
+      "share": 0.0
+    },
+    {
+      "year": 2024,
+      "month": 6,
+      "reports": 503,
+      "mentions": 0,
+      "share": 0.0
+    },
+    {
+      "year": 2024,
+      "month": 7,
+      "reports": 470,
+      "mentions": 1,
+      "share": 0.21
+    },
+    {
+      "year": 2024,
+      "month": 8,
+      "reports": 493,
+      "mentions": 1,
+      "share": 0.2
+    },
+    {
+      "year": 2024,
+      "month": 9,
+      "reports": 388,
+      "mentions": 1,
+      "share": 0.26
+    },
+    {
+      "year": 2024,
+      "month": 10,
+      "reports": 0,
+      "mentions": 0,
+      "share": null
+    },
+    {
+      "year": 2024,
+      "month": 11,
+      "reports": 0,
+      "mentions": 0,
+      "share": null
+    },
+    {
+      "year": 2024,
+      "month": 12,
+      "reports": 0,
+      "mentions": 0,
+      "share": null
+    },
+    {
+      "year": 2025,
+      "month": 1,
+      "reports": 437,
+      "mentions": 0,
+      "share": 0.0
+    },
+    {
+      "year": 2025,
+      "month": 2,
+      "reports": 487,
+      "mentions": 6,
+      "share": 1.23
+    },
+    {
+      "year": 2025,
+      "month": 3,
+      "reports": 545,
+      "mentions": 17,
+      "share": 3.12
+    },
+    {
+      "year": 2025,
+      "month": 4,
+      "reports": 562,
+      "mentions": 12,
+      "share": 2.14
+    },
+    {
+      "year": 2025,
+      "month": 5,
+      "reports": 515,
+      "mentions": 5,
+      "share": 0.97
+    },
+    {
+      "year": 2025,
+      "month": 6,
+      "reports": 540,
+      "mentions": 11,
+      "share": 2.04
+    },
+    {
+      "year": 2025,
+      "month": 7,
+      "reports": 508,
+      "mentions": 2,
+      "share": 0.39
+    },
+    {
+      "year": 2025,
+      "month": 8,
+      "reports": 553,
+      "mentions": 14,
+      "share": 2.53
+    },
+    {
+      "year": 2025,
+      "month": 9,
+      "reports": 538,
+      "mentions": 12,
+      "share": 2.23
+    }
+  ],
+  "years": [
+    {
+      "year": 2024,
+      "reports": 4165,
+      "mentions": 5,
+      "share": 0.12
+    },
+    {
+      "year": 2025,
+      "reports": 4685,
+      "mentions": 79,
+      "share": 1.69
+    }
+  ],
+  "reports": [
+    {
+      "acn": 2255841,
+      "incident_date": "2025-06",
+      "summary": "A mechanic, rushed by a crew chief who added a second aircraft (a Periodic Service Check) to his workload before it was moved to remote parking, did a quick walk-through without a briefing and inadvertently deployed a door escape slide while checking a door assist bottle, believing the door was disarmed. He cites fatigue from a family medical emergency, chronic understaffing, and crew chiefs' unwillingness to defer work as contributing factors.",
+      "fixes": [
+        {
+          "idea": "Crew chiefs should give the required briefings to mechanics before work begins.",
+          "source": "reporter",
+          "cited_acns": [
+            2255841
+          ]
+        },
+        {
+          "idea": "Mechanics should not be rushed because of poor planning; crew chiefs should be willing to say no or defer checks when staffing is insufficient.",
+          "source": "reporter",
+          "cited_acns": [
+            2255841
+          ]
+        },
+        {
+          "idea": "Address chronic understaffing so mechanics are not left to find their own spotters or help for large nightly workloads.",
+          "source": "reporter",
+          "cited_acns": [
+            2255841
+          ]
+        }
+      ],
+      "causes": [],
+      "hidden": 3
+    },
+    {
+      "acn": 2222872,
+      "incident_date": "2025-03",
+      "summary": "After the door was closed, checklists complete and ramp confirmed ready for pushback, a gate agent trainee tried to open the armed boarding door from the still-attached jet bridge to board a jumpseater, and a flight attendant grabbed the handle in motion to prevent slide deployment. The captain reset the brake, the door was disarmed and the jumpseater boarded, and a station manager debriefed and promised more training.",
+      "fixes": [
+        {
+          "idea": "Gate and ground personnel should get on comms with the flight crew to state their intentions, such as opening the door to board a jumpseater, so the crew can make informed decisions rather than ground staff deciding for them.",
+          "source": "reporter",
+          "cited_acns": [
+            2222872
+          ]
+        },
+        {
+          "idea": "Gate agents should inform the crew about jumpseaters, and the door should only be opened after coordination with the crew to disarm it first.",
+          "source": "reporter",
+          "cited_acns": [
+            2222872
+          ]
+        },
+        {
+          "idea": "Provide additional training to gate agent trainees on door procedures, as the station manager committed to do.",
+          "source": "reporter",
+          "cited_acns": [
+            2222872
+          ]
+        },
+        {
+          "idea": "When someone outside tries to open an armed door, cabin crew should physically hold the handle and door closed to prevent opening, then have maintenance check whether the slide deployed.",
+          "source": "similar report",
+          "cited_acns": [
+            2219833
+          ]
+        }
+      ],
+      "causes": [],
+      "hidden": 1
+    },
+    {
+      "acn": 2215882,
+      "incident_date": "2025-02",
+      "summary": "After shutdown on a maintenance ferry flight, a crew member waited at door 1L for ramp crew to open it from outside, stepped away briefly, and the door was opened while still armed, activating the door actuator. The Captain held the door to prevent slide deployment until a maintenance person reached through and unhooked the girt bar, after which the door was opened fully.",
+      "fixes": [
+        {
+          "idea": "Add a section to the manual specifically for maintenance ferry flights, since they are not done regularly and the procedures are only discussed during recurrent training.",
+          "source": "reporter",
+          "cited_acns": [
+            2215882
+          ]
+        },
+        {
+          "idea": "Physically look at the girt bar each time before opening the door to confirm it is not attached, and stay very aware and take all precautions when working on the door/slide system.",
+          "source": "similar report",
+          "cited_acns": [
+            2149748
+          ]
+        },
+        {
+          "idea": "When a door does not operate normally, call maintenance rather than forcing it or continuing, even if indications appear normal.",
+          "source": "similar report",
+          "cited_acns": [
+            1993312,
+            2112596
+          ]
+        }
+      ],
+      "causes": [],
+      "hidden": 1
+    },
+    {
+      "acn": 2255832,
+      "incident_date": "2025-06",
+      "summary": "During an overnight check, technicians removing an emergency door to refit a window shade deactivated the slide, then on their lead's instruction stopped and reactivated it, heard a loud engaging sound, and later found the emergency door slide had dropped (though not deployed). They only learned afterward that such extensive open write-ups are usually deferred because they are unsuitable for a short overnight maintenance window.",
+      "fixes": [
+        {
+          "idea": "Establish clearer communication between management and the maintenance team about which open write-ups can be deferred, so tasks taken on during short maintenance windows fit the available time and resources.",
+          "source": "reporter",
+          "cited_acns": [
+            2255832
+          ]
+        },
+        {
+          "idea": "When a slide drops or misbehaves, stop work, render the slide bottle safe by pinning it, and remove the slide for safety.",
+          "source": "similar report",
+          "cited_acns": [
+            2149748
+          ]
+        }
+      ],
+      "causes": [
+        {
+          "idea": "Always stay very aware and take all precautions when working on door/slide systems, following correct procedures around cabin doors, including confirming the door is disarmed before opening.",
+          "source": "similar report",
+          "cited_acns": [
+            2149748,
+            2251767
+          ]
+        }
+      ],
+      "hidden": 2
+    },
+    {
+      "acn": 2238684,
+      "incident_date": "2025-05",
+      "summary": "On arrival, a flight attendant believed she had disarmed her door (girt bar placed in the bracket, confirmed by cross-check) after handling a wet floor puddle, but when catering arrived the door was found still armed. Catering recognized the armed condition and stopped, so the slide did not deploy, and maintenance inspected and confirmed everything was fine.",
+      "fixes": [
+        {
+          "idea": "Place the red streamer across the door viewing window whenever a door is armed, and make sure a door that catering will open is disarmed before they arrive.",
+          "source": "similar report",
+          "cited_acns": [
+            2222701
+          ]
+        }
+      ],
+      "causes": [],
+      "hidden": 3
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "total_reports": 12317,
+  "reports_per_year": [
+    {
+      "year": 2023,
+      "reports": 3467
+    },
+    {
+      "year": 2024,
+      "reports": 4165
+    },
+    {
+      "year": 2025,
+      "reports": 4685
+    }
+  ],
+  "study_window": {
+    "years": [
+      2023,
+      2024,
+      2025
+    ],
+    "first_month": 1,
+    "last_month": 9,
+    "compared_years": [
+      2024,
+      2025
+    ]
+  },
+  "classifier": {
+    "training_year": 2024,
+    "testing_year": 2025,
+    "testing_reports": 4182,
+    "accuracy": 0.6771879483500718,
+    "macro_f1": 0.5183796855204602,
+    "baseline_rule": "always Human Factors",
+    "baseline_accuracy": 0.38593974175035867,
+    "baseline_macro_f1": 0.0795622596864833
+  },
+  "models": {
+    "generating": [
+      {
+        "dataset": "by-family",
+        "model": "claude-opus-5-5"
+      },
+      {
+        "dataset": "sample",
+        "model": "claude-haiku-5-5"
+      },
+      {
+        "dataset": "sample-opus",
+        "model": "claude-opus-5-5"
+      }
+    ],
+    "judging": "claude-sonnet-5-5"
+  }
+}

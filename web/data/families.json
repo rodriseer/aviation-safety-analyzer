@@ -1,0 +1,2715 @@
+[
+  {
+    "family": "ATC Issue",
+    "plain_name": "Air traffic control problem",
+    "means": "A problem involving air traffic control, like an unclear or wrong instruction.",
+    "share_2024": 13.97,
+    "ci_low_2024": 12.95,
+    "ci_high_2024": 15.06,
+    "share_2025": 15.41,
+    "ci_low_2025": 14.41,
+    "ci_high_2025": 16.47,
+    "change_points": 1.44,
+    "p_value": 0.05690097801131649,
+    "significant": false,
+    "coding_sensitive": false,
+    "reports": [
+      {
+        "acn": 2211782,
+        "incident_date": "2025-02",
+        "summary": "A crew taxiing for Runway 34L at DEN after a late runway change was waiting on final weights and manually entering reduced V-speeds when Tower had them taxi a box pattern and then, with the checklist still in progress, pressured them over the radio. The crew believed they were cleared toward the runway but had been told to hold short of D2, and their nose entered the WA/D intersection as another aircraft was cleared to line up, after which Tower re-sequenced them and cleared them for takeoff.",
+        "fixes": [
+          {
+            "idea": "Do not take the runway, or continue toward it, while feeling behind, whatever the time pressure from a wheels-up time or traffic.",
+            "source": "similar report",
+            "cited_acns": [
+              1977439
+            ]
+          },
+          {
+            "idea": "Tell Tower early which departure point or runway you can accept, and ask early about sequence and expected departure point. This lets performance data be reprogrammed while waiting rather than at the last minute.",
+            "source": "similar report",
+            "cited_acns": [
+              1977439
+            ]
+          },
+          {
+            "idea": "When workload is high, be aware that expectation bias can produce a wrong clearance readback, and recognise that ATC may not catch an incorrect readback.",
+            "source": "similar report",
+            "cited_acns": [
+              1977439
+            ]
+          }
+        ],
+        "causes": [
+          {
+            "idea": "The reporter named task saturation as the cause of possibly missing the hold-short instruction: entering late weights and manual V-speeds, verifying the runway change in the FMC, running the before takeoff checklist, and dealing with Tower's comments all at once.",
+            "source": "reporter",
+            "cited_acns": [
+              2211782
+            ]
+          }
+        ],
+        "hidden": 2
+      },
+      {
+        "acn": 2257478,
+        "incident_date": "2025-06",
+        "summary": "While en route near White Sands, the crew lost GPS navigation to military jamming, advised Albuquerque Center, ran the non-normal checklist and enabled RAD NAV updating on the FMC. A weak right DME receiver that could only pick up stations within about 50 NM made radio updating sporadic, so ANP exceeded the RNP 2 en route requirement for a time until GPS returned after about 45 minutes, and the weak receiver was written up in the M1A log.",
+        "fixes": [
+          {
+            "idea": "The reporter named the weak right DME receiver as a fixable cause of the poor radio updating and wrote it up in the M1A log so maintenance would address it.",
+            "source": "reporter",
+            "cited_acns": [
+              2257478
+            ]
+          },
+          {
+            "idea": "Add steps to the company location manual and to recurrent and initial training on how to force the FMC back to GPS as its navigation source (INIT REF/INDEX/POS page 2, UPDATE ARM, select GPS) when it does not return automatically.",
+            "source": "similar report",
+            "cited_acns": [
+              2024697
+            ]
+          },
+          {
+            "idea": "When the jamming threatens safety, ask ATC whether the jamming unit (e.g., White Sands) can temporarily stop. ATC coordinated this and GPS was restored within minutes.",
+            "source": "similar report",
+            "cited_acns": [
+              2242782
+            ]
+          },
+          {
+            "idea": "Tell ATC you are unable RNP and request radar vectors until ANP comes back within limits through radio updating, then make a logbook entry.",
+            "source": "similar report",
+            "cited_acns": [
+              2201740,
+              2158608
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 2
+      },
+      {
+        "acn": 2265197,
+        "incident_date": "2025-07",
+        "summary": "A flight instructor with a student climbing out of SQL into a busy towered traffic pattern spotted on the MFD a helicopter at the same altitude less than a mile away on a converging path, took the controls and climbed, and the helicopter passed about 200 ft below. Tower later said the helicopter was non-English speaking and had stopped responding, yet no traffic alert was issued to the reporter, and the helicopter was flying a non-standard right pattern.",
+        "fixes": [
+          {
+            "idea": "Tower should issue a traffic alert or avoidance call when a conflicting aircraft, especially a non-responsive one, is converging, even when the pattern is busy.",
+            "source": "reporter",
+            "cited_acns": [
+              2265197
+            ]
+          },
+          {
+            "idea": "Pilots should be told when a helicopter is flying a non-standard pattern direction (right traffic instead of the usual left at SQL).",
+            "source": "reporter",
+            "cited_acns": [
+              2265197
+            ]
+          },
+          {
+            "idea": "A busy pattern should not be accepted as an excuse; Tower must keep providing separation inside its Class D rather than focusing only on extending downwinds.",
+            "source": "reporter",
+            "cited_acns": [
+              2265197
+            ]
+          },
+          {
+            "idea": "Use the traffic display at a useful zoom while approaching and flying the pattern to build awareness of all traffic.",
+            "source": "similar report",
+            "cited_acns": [
+              1997956
+            ]
+          },
+          {
+            "idea": "When opposite-direction helicopter patterns are in use, ask other pilots for their specific positions and intentions, and consider circling outside the pattern until the traffic is positively identified.",
+            "source": "similar report",
+            "cited_acns": [
+              1997956
+            ]
+          },
+          {
+            "idea": "When a non-communicating helicopter approaches, try to reach it on all relevant frequencies and change your own pattern, for example with an early crosswind or downwind turn, to keep separation and stay clear of its wake.",
+            "source": "similar report",
+            "cited_acns": [
+              2232953,
+              2232954
+            ]
+          },
+          {
+            "idea": "If you get an ADS-B traffic alert and Tower does not respond, maneuver to get the traffic in sight and open up separation, then advise Tower of the near miss.",
+            "source": "similar report",
+            "cited_acns": [
+              2116381
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 2
+      },
+      {
+        "acn": 2265938,
+        "incident_date": "2025-07",
+        "summary": "The reporter lost GPS signal before reaching ELP and regained it near PHX, and ATC already knew about it from reports by multiple aircraft. The reporter attributed the loss to likely White Sands jamming and said it had no impact on navigation.",
+        "fixes": [
+          {
+            "idea": "Provide a better system so pilots, dispatchers and ATC are all made aware of GPS jamming, because there were no NOTAMs for the en route jamming encountered.",
+            "source": "similar report",
+            "cited_acns": [
+              2242490
+            ]
+          },
+          {
+            "idea": "When GPS is lost, advise ATC and use other means such as pilotage or an ILS approach to complete or return from the flight. One reporter noted that VOR outages and the decommissioning of ground navaids reduce these backups.",
+            "source": "similar report",
+            "cited_acns": [
+              2252142
+            ]
+          },
+          {
+            "idea": "Ask ATC about jamming when GPS is lost, since ATC can confirm likely sources such as White Sands and may already know from other aircraft reports.",
+            "source": "similar report",
+            "cited_acns": [
+              2258072,
+              2252142,
+              2242490
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 1
+      },
+      {
+        "acn": 2284125,
+        "incident_date": "2025-09",
+        "summary": "While flying a practice instrument approach under the hood with a safety pilot, the reporter saw a light jet cleared for takeoff onto the same runway at about 500 MSL and executed a missed approach offset left of centerline, then landed after a left pattern. The tower said it had tried to call the aircraft but had been using the wrong tail number, so the crew assumed the calls were for another aircraft.",
+        "fixes": [
+          {
+            "idea": "Confirm that the tower reads back the complete call sign on check-in after handoff from approach, which might have caught the wrong-call-sign error sooner.",
+            "source": "reporter",
+            "cited_acns": [
+              2284125
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 4
+      }
+    ]
+  },
+  {
+    "family": "Aircraft Equipment Problem",
+    "plain_name": "Something on the aircraft broke",
+    "means": "A part or system failed or didn't work as expected.",
+    "share_2024": 42.57,
+    "ci_low_2024": 41.07,
+    "ci_high_2024": 44.08,
+    "share_2025": 44.8,
+    "ci_low_2025": 43.38,
+    "ci_high_2025": 46.23,
+    "change_points": 2.23,
+    "p_value": 0.03450431238685933,
+    "significant": false,
+    "coding_sensitive": false,
+    "reports": [
+      {
+        "acn": 2242646,
+        "incident_date": "2025-04",
+        "summary": "During a training flight climb-out at about 1,000 ft, a momentary dual ECU A and B fail annunciated; ECU B cleared on its own while ECU A fail remained for the rest of the flight. The instructor took the controls and radios while the student ran the QRH, tower declared the emergency for the task-saturated crew, and the aircraft was vectored back to land without further incident.",
+        "fixes": [
+          {
+            "idea": "The instructor took control while the student ran the ECU fail checklist, splitting flying and checklist duties.",
+            "source": "similar report",
+            "cited_acns": [
+              1993376
+            ]
+          },
+          {
+            "idea": "After the QRH procedure failed to clear the latched ECU fail indication, the crew landed and grounded the aircraft rather than continuing.",
+            "source": "similar report",
+            "cited_acns": [
+              1971945
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 2
+      },
+      {
+        "acn": 2260561,
+        "incident_date": "2025-07",
+        "summary": "During initial climb, the crew received BLD 2 VLV CLSD and PACK 2 VLV CLSD advisories, reset the valves per the QRH, and limited their cruise altitude to FL240 because of the QRH's FL250 maximum. At FL240 a BLD 2 LEAK warning appeared and was isolated per the QRH; after consulting dispatch and maintenance, the crew returned to the departure airport, first requesting priority handling and then cancelling it once the issue was resolved.",
+        "fixes": [
+          {
+            "idea": "Involve dispatch and maintenance control in the decision to continue or return, and return to the departure airport as the safest course after a recurring bleed caution.",
+            "source": "similar report",
+            "cited_acns": [
+              2237919,
+              2257494
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 5
+      },
+      {
+        "acn": 2281158,
+        "incident_date": "2025-08",
+        "summary": "A cargo pilot departed with the mechanical rudder gust lock still engaged after noticing stiff rudder pedals during taxi, and in cruise found the rudder unresponsive with uncoordinated flight that caused a 400 lb fuel imbalance and low fuel warnings. The pilot requested priority handling, diverted to a closer airport and landed safely, then discovered the gust lock had not been released during preflight.",
+        "fixes": [
+          {
+            "idea": "Perform all actions prescribed in the aircraft checklist, including releasing the rudder gust lock.",
+            "source": "reporter",
+            "cited_acns": [
+              2281158
+            ]
+          },
+          {
+            "idea": "Conduct a more comprehensive preflight inspection, and have instructors watch trainees' preflights, to catch installed gust locks.",
+            "source": "similar report",
+            "cited_acns": [
+              2031085
+            ]
+          },
+          {
+            "idea": "Use a ladder during preflight at the rear of the aircraft to verify that the tail gust lock has been removed.",
+            "source": "similar report",
+            "cited_acns": [
+              2031085
+            ]
+          },
+          {
+            "idea": "Use the checklist rather than relying only on flows; the reporter missed a control lock after being encouraged to skip the checklist.",
+            "source": "similar report",
+            "cited_acns": [
+              2109305
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 2
+      },
+      {
+        "acn": 2288655,
+        "incident_date": "2025-09",
+        "summary": "During a service check walkaround on a Boeing 737-900ER, a technician found loose hardware backing off on three flight control pulleys, later identified as part of the spoiler system rather than the ailerons. The lead and supervisor were notified, engineering was requested, the hardware was retorqued with an inspector, and the supervisor learned prior work had been done on the spoilers/cables.",
+        "fixes": [
+          {
+            "idea": "Other pulleys may have loose hardware that is not visible without opening panels, so those hidden pulleys should be checked.",
+            "source": "reporter",
+            "cited_acns": [
+              2288655
+            ]
+          },
+          {
+            "idea": "Engineering should be involved when loose flight control pulley hardware is found.",
+            "source": "reporter",
+            "cited_acns": [
+              2288655
+            ]
+          },
+          {
+            "idea": "Further investigation is warranted when improperly installed hardware is discovered after earlier maintenance.",
+            "source": "similar report",
+            "cited_acns": [
+              2221389
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 2
+      },
+      {
+        "acn": 2290302,
+        "incident_date": "2025-08",
+        "summary": "Technicians replacing an Electronic Engine Control (EEC) were pressured by an inspector and two supervisors, after an hour or two of on-and-off discussion, into also changing the data plug, which they believed should stay with the aircraft. A single-channel VSV fault persisted afterward, and although they had troubleshot it to the VSV actuator, management directed another EEC change that did not help.",
+        "fixes": [],
+        "causes": [],
+        "hidden": 5
+      }
+    ]
+  },
+  {
+    "family": "Airspace Violation",
+    "plain_name": "Entered airspace without permission",
+    "means": "An aircraft or drone flew into controlled or restricted airspace without clearance.",
+    "share_2024": 3.87,
+    "ci_low_2024": 3.32,
+    "ci_high_2024": 4.49,
+    "share_2025": 4.59,
+    "ci_low_2025": 4.03,
+    "ci_high_2025": 5.23,
+    "change_points": 0.72,
+    "p_value": 0.09208200461814141,
+    "significant": false,
+    "coding_sensitive": false,
+    "reports": [
+      {
+        "acn": 2213848,
+        "incident_date": "2025-02",
+        "summary": "While on a visual approach to Runway 28L at SFO, the Captain saw a red quad-copter drone pass within yards of the right wingtip, moving from the 1:30 position to behind the aircraft in under two seconds, too fast for evasive action. The flight landed uneventfully and the Captain reported the event to Dispatch and authorities.",
+        "fixes": [
+          {
+            "idea": "Require drones to carry a transponder or ADS-B so ATC can see them and warn pilots of nearby drones.",
+            "source": "similar report",
+            "cited_acns": [
+              2089370
+            ]
+          },
+          {
+            "idea": "Enforce penalties for drone operators who fly into controlled airspace such as Class B or above the permitted altitude.",
+            "source": "similar report",
+            "cited_acns": [
+              1969696,
+              2089370
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 0
+      },
+      {
+        "acn": 2225967,
+        "incident_date": "2025-03",
+        "summary": "A crew flying to Cape Girardeau (CGI) under Memphis Center could not locate the airport until nearly over midfield, and was told only \"frequency change approved\" and cleared for the visual, entering the Class D before contacting Tower. The reporter believes Center thought the tower was closed, because the Chart Supplement and airnav.com listed different tower opening hours.",
+        "fixes": [
+          {
+            "idea": "Maintain situational awareness of distance from the airport and stay ahead of the flight plan.",
+            "source": "reporter",
+            "cited_acns": [
+              2225967
+            ]
+          },
+          {
+            "idea": "Do not assume a handoff will occur between Center or Approach and Tower.",
+            "source": "reporter",
+            "cited_acns": [
+              2225967
+            ]
+          },
+          {
+            "idea": "Keep the Tower or CTAF frequency set in the standby communications radio.",
+            "source": "reporter",
+            "cited_acns": [
+              2225967
+            ]
+          },
+          {
+            "idea": "If the airport is not in sight within a certain distance, request an instrument approach to help line up with the landing runway.",
+            "source": "reporter",
+            "cited_acns": [
+              2225967
+            ]
+          }
+        ],
+        "causes": [
+          {
+            "idea": "The reporter named conflicting tower operating hours between the Chart Supplement and online sources as a factor in the event.",
+            "source": "reporter",
+            "cited_acns": [
+              2225967
+            ]
+          }
+        ],
+        "hidden": 3
+      },
+      {
+        "acn": 2232652,
+        "incident_date": "2025-03",
+        "summary": "While being vectored for the ILS Runway 4R at EWR at night and just starting descent out of 3,000 feet near Somerville, NJ, the crew saw a drone with a white light pass within a few hundred feet almost directly overhead. The reporter believed a collision might have occurred had they stayed at 3,000 feet a few moments longer, and attributed the event to someone operating a drone improperly.",
+        "fixes": [
+          {
+            "idea": "After landing, report the drone encounter to the Chief Pilot and dispatch.",
+            "source": "similar report",
+            "cited_acns": [
+              2132749
+            ]
+          },
+          {
+            "idea": "Better education of drone operators to prevent careless operation near busy airfields.",
+            "source": "similar report",
+            "cited_acns": [
+              2157432
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 4
+      },
+      {
+        "acn": 2240925,
+        "incident_date": "2025-05",
+        "summary": "While level at 3000 ft MSL on final approach to runway 11 at SBP at night in VMC, the first officer saw a lighted black quadcopter UAS, about two feet across with four lights, pass within feet of the aircraft's right side. The encounter was too sudden for any deviation; both pilots saw the UAS and reported it to Santa Barbara Approach.",
+        "fixes": [],
+        "causes": [
+          {
+            "idea": "Keep UAS away from airport property and airspace.",
+            "source": "similar report",
+            "cited_acns": [
+              2109979
+            ]
+          }
+        ],
+        "hidden": 2
+      },
+      {
+        "acn": 2279074,
+        "incident_date": "2025-08",
+        "summary": "A newly certificated Part 107 pilot checked SkyVector, believed controlled airspace began at 1600 MSL over the field behind their house, and launched a new drone for its first test flight. When a warning appeared on launch, the pilot landed and packed up the drone to research the local controlled airspace further.",
+        "fixes": [
+          {
+            "idea": "Research local controlled airspace more thoroughly before flying; the reporter stopped the flight to do this after the warning appeared.",
+            "source": "reporter",
+            "cited_acns": [
+              2279074
+            ]
+          },
+          {
+            "idea": "Research the flight area fully, both days before and on the day of the flight, to identify special flight rules areas and no-fly zones, and plan the launch point and flight path to stay clear of them.",
+            "source": "similar report",
+            "cited_acns": [
+              2037267
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 2
+      }
+    ]
+  },
+  {
+    "family": "Conflict",
+    "plain_name": "Too close to another aircraft",
+    "means": "An aircraft got closer to another aircraft or vehicle than it should have.",
+    "share_2024": 24.61,
+    "ci_low_2024": 23.33,
+    "ci_high_2024": 25.94,
+    "share_2025": 24.93,
+    "ci_low_2025": 23.71,
+    "ci_high_2025": 26.19,
+    "change_points": 0.32,
+    "p_value": 0.7271707695003092,
+    "significant": false,
+    "coding_sensitive": false,
+    "reports": [
+      {
+        "acn": 2204646,
+        "incident_date": "2025-01",
+        "summary": "A CFI conducting a pattern lesson in a DA20 at a non-towered airport reported that a DA42 (Aircraft Y) joined the downwind ahead of a Cessna that had properly done a 360 for spacing, then followed the DA20 so closely down final that it went around nearly directly overhead as the DA20 touched down. Ground personnel and another instructor later described Aircraft Y as only a few feet behind, and the reporter concluded Aircraft Y failed to maintain adequate separation despite having numerous options to do so.",
+        "fixes": [
+          {
+            "idea": "The reporter named the fixable cause: the following pilot had many options to create safe spacing (such as the 360 the Cessna performed) but kept following to the runway, implying trailing aircraft should use those options rather than persist into close proximity.",
+            "source": "reporter",
+            "cited_acns": [
+              2204646
+            ]
+          },
+          {
+            "idea": "When an aircraft enters the pattern without having traffic in sight, a 360-degree turn on the entry can restore spacing; one instructor also descended below pattern altitude and queried the other aircraft on whether it had them in sight.",
+            "source": "similar report",
+            "cited_acns": [
+              1968275
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 4
+      },
+      {
+        "acn": 2239899,
+        "incident_date": "2025-05",
+        "summary": "During an air start departure with the jet bridge still at the closed aircraft door, ramp personnel attached the tug and pulled the aircraft forward 6-7 inches without noticing, bringing the jet bridge to within 3 inches of the engine. Facility maintenance had to run out and stop them, and the reporter notes the engine and aircraft could have been damaged and agents in the jetway injured.",
+        "fixes": [
+          {
+            "idea": "The aircraft should never be moved while the jet bridge is still within about an inch of the aircraft.",
+            "source": "reporter",
+            "cited_acns": [
+              2239899
+            ]
+          },
+          {
+            "idea": "Ground and gate personnel should get on comms with the flight crew so their intentions are known, rather than acting on a door or jet bridge without coordinating with ramp, flight deck and flight attendants.",
+            "source": "similar report",
+            "cited_acns": [
+              2222872
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 4
+      },
+      {
+        "acn": 2240133,
+        "incident_date": "2025-05",
+        "summary": "A VFR pilot cruising at 3,500 MSL just after transiting a Class D received an ADS-B tablet alert for a ~170 kt aircraft at the same altitude crossing left to right, and descended at about 1,200 FPM as the tower simultaneously issued a traffic alert. The reporter attributes the near midair collision to the other pilot's disregard of VFR cruising altitudes and right-of-way rules, crediting ADS-B technology and ATC with preventing a collision.",
+        "fixes": [
+          {
+            "idea": "Pilots should adhere to the correct VFR cruising altitudes for their direction of flight and to right-of-way rules; the reporter named the other pilot's disregard or ignorance of these regulations as the cause.",
+            "source": "reporter",
+            "cited_acns": [
+              2240133
+            ]
+          },
+          {
+            "idea": "Use ADS-B traffic display (e.g., on a tablet) together with ATC traffic advisories, which the reporter credited with preventing a midair collision.",
+            "source": "reporter",
+            "cited_acns": [
+              2240133
+            ]
+          },
+          {
+            "idea": "On an ADS-B alert, visually locate the traffic before maneuvering so the evasive action does not turn into it, then maneuver decisively.",
+            "source": "similar report",
+            "cited_acns": [
+              2068539
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 3
+      },
+      {
+        "acn": 2275012,
+        "incident_date": "2025-08",
+        "summary": "After SCAT tubing replacement, the reporter hurried to depart the repair station, distracted by a louder-than-usual engine and an odd left mag during run-up, and was not focused on radio calls. They began entering the runway while making their call, causing an aircraft on final to go around and climb steeply.",
+        "fixes": [
+          {
+            "idea": "Turn up the radio volume so traffic calls are heard.",
+            "source": "reporter",
+            "cited_acns": [
+              2275012
+            ]
+          },
+          {
+            "idea": "Slow down the departure process rather than rushing, and more thoughtfully maintain situational awareness.",
+            "source": "reporter",
+            "cited_acns": [
+              2275012
+            ]
+          },
+          {
+            "idea": "Visually clear both the runway and the final approach before entering, and say the clearing calls aloud to the other pilot.",
+            "source": "similar report",
+            "cited_acns": [
+              2019440
+            ]
+          },
+          {
+            "idea": "Look for traffic in the pattern for the other runway as well, regardless of the winds.",
+            "source": "similar report",
+            "cited_acns": [
+              2005826
+            ]
+          },
+          {
+            "idea": "Stay vigilant for physical traffic while also monitoring radio traffic, and be alert for aircraft not making calls on CTAF.",
+            "source": "similar report",
+            "cited_acns": [
+              2019440,
+              2139710
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 2
+      },
+      {
+        "acn": 2283472,
+        "incident_date": "2025-09",
+        "summary": "While turning right into the alley toward the gate on the East ramp at about 10 knots, the First Officer spotted a truck on the vehicle road that was not yielding to the aircraft, and the Captain could not see it from the left seat. The Captain stopped abruptly, let the truck pass, and then parked without further incident.",
+        "fixes": [
+          {
+            "idea": "Report the incident to Ground Control or ramp control so the vehicle can be identified and the event documented.",
+            "source": "similar report",
+            "cited_acns": [
+              2031508,
+              2264029
+            ]
+          },
+          {
+            "idea": "Have airport operations follow up to identify the driver and take action, including removing badges and driving privileges for reckless vehicle operators.",
+            "source": "similar report",
+            "cited_acns": [
+              2031508
+            ]
+          },
+          {
+            "idea": "Have the company reduce unneeded ramp vehicle trips to cut congestion, and have airport police patrol the ramp for unsafe driving.",
+            "source": "similar report",
+            "cited_acns": [
+              2129031
+            ]
+          },
+          {
+            "idea": "Treat unoccupied gates as if they have a stop sign whenever aircraft are nearby: vehicles stop before the safety area line, look around including behind, and then proceed.",
+            "source": "similar report",
+            "cited_acns": [
+              2129031
+            ]
+          },
+          {
+            "idea": "Wing walkers should clear the area thoroughly before signalling the aircraft to proceed. Better driver training and attentiveness are needed where vehicle road markings cross aircraft paths.",
+            "source": "similar report",
+            "cited_acns": [
+              2203571
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 2
+      }
+    ]
+  },
+  {
+    "family": "Deviation - Altitude",
+    "plain_name": "Wrong altitude",
+    "means": "The aircraft went above or below the altitude it was cleared for.",
+    "share_2024": 7.32,
+    "ci_low_2024": 6.57,
+    "ci_high_2024": 8.15,
+    "share_2025": 8.62,
+    "ci_low_2025": 7.85,
+    "ci_high_2025": 9.46,
+    "change_points": 1.3,
+    "p_value": 0.024499892174305024,
+    "significant": false,
+    "coding_sensitive": false,
+    "reports": [
+      {
+        "acn": 2201472,
+        "incident_date": "2025-01",
+        "summary": "On a visual approach backed by an RNAV approach in gusty, windshear-advisory conditions, the crew received a \"Caution Obstacle\" alert on about a 3 mile final, disconnected the autopilot, and corrected to the PAPI glide path before landing normally. After landing they realized they had kept the 29.89 setting from approach instead of the field's 29.77 (which the FO had noted from ATIS but forgot), attributing the miss to expectation bias and fixation on windshear and airspeed.",
+        "fixes": [
+          {
+            "idea": "Always double check the field altimeter setting regardless of conditions and do not rely on ATC to issue an updated setting.",
+            "source": "reporter",
+            "cited_acns": [
+              2201472
+            ]
+          },
+          {
+            "idea": "Do not let focus on one adverse condition such as potential windshear cause the crew to miss other equally important parts of the approach; look at the approach as a whole.",
+            "source": "reporter",
+            "cited_acns": [
+              2201472
+            ]
+          },
+          {
+            "idea": "During the descent checklist, have the current ATIS displayed and actively verify (with pointing) that the correct altimeter setting is entered, not merely that both altimeters match.",
+            "source": "similar report",
+            "cited_acns": [
+              2119009
+            ]
+          },
+          {
+            "idea": "Pilot flying should listen to the AWOS/ATIS before descending through FL180 and reference the TOLD card for altimeter settings during descent.",
+            "source": "similar report",
+            "cited_acns": [
+              2099809
+            ]
+          },
+          {
+            "idea": "Prioritize standard operating procedures and flying the aircraft even when focused on deteriorated weather or field conditions.",
+            "source": "similar report",
+            "cited_acns": [
+              2099809
+            ]
+          },
+          {
+            "idea": "Double check altimeter settings, especially on short flights.",
+            "source": "similar report",
+            "cited_acns": [
+              2025875
+            ]
+          },
+          {
+            "idea": "When ATC's altimeter setting differs from ATIS or weather is changing rapidly, clarify the setting with ATC, and brief the highest obstacles that could trigger a GPWS alert.",
+            "source": "similar report",
+            "cited_acns": [
+              2108778
+            ]
+          },
+          {
+            "idea": "Treat a discrepancy between the PAPI and on-board glide path as a cue, disconnecting the autopilot and flying the visual PAPI path.",
+            "source": "similar report",
+            "cited_acns": [
+              2119009,
+              1980154
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 1
+      },
+      {
+        "acn": 2202724,
+        "incident_date": "2025-01",
+        "summary": "During an arrival on a newly implemented procedure near a restricted area, the flight crew was cleared for the ILS but the first officer, believing they had a visual clearance, turned toward a later fix and descended to 7000 ft, below the minimum vectoring altitude. ATC issued a climb to 8000 ft and a heading, then cleared them for the ILS, and the crew cited miscommunication, the new arrival, wind-related approach confusion, proximity to the restricted area, and fatigue as factors.",
+        "fixes": [
+          {
+            "idea": "Report the field in sight to ATC when it is acquired, and confirm with ATC which approach (visual or ILS) has been cleared, even when busy.",
+            "source": "reporter",
+            "cited_acns": [
+              2202724
+            ]
+          },
+          {
+            "idea": "Before changing course on the belief of a visual clearance, request and wait for confirmation of that clearance rather than proceeding on an assumption.",
+            "source": "reporter",
+            "cited_acns": [
+              2202724
+            ]
+          },
+          {
+            "idea": "Communicate more clearly between pilots when reporting the field in sight, listening for the approach clearance, and asking whether a visual clearance has been received.",
+            "source": "reporter",
+            "cited_acns": [
+              2202724
+            ]
+          },
+          {
+            "idea": "Maintain the last assigned vectoring altitude or the MSA until established on the instrument approach that backs up the visual, rather than descending early to a FAF altitude.",
+            "source": "similar report",
+            "cited_acns": [
+              1973601,
+              1981376,
+              1993020
+            ]
+          },
+          {
+            "idea": "Brief the MSA, terrain and relevant tall obstacles thoroughly even in VMC, especially at night or at unfamiliar airports.",
+            "source": "similar report",
+            "cited_acns": [
+              1973601,
+              1981376,
+              1993020
+            ]
+          },
+          {
+            "idea": "Request the visual approach promptly once the field is in sight, and be clear with ATC about intentions.",
+            "source": "similar report",
+            "cited_acns": [
+              2135005
+            ]
+          },
+          {
+            "idea": "Both pilots should confirm altitude changes set in the FMP/altitude window, and divide attention between monitoring automation and looking outside.",
+            "source": "similar report",
+            "cited_acns": [
+              1981376,
+              2135005
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 4
+      },
+      {
+        "acn": 2208955,
+        "incident_date": "2025-02",
+        "summary": "While receiving IFR vectors over semi-mountainous terrain, the crew encountered extreme up- and downdrafts that caused altitude deviations of up to 400 ft, including a descent below the minimum vectoring altitude despite full power and pitch-up, which triggered ATC low altitude alerts and a reroute away from the mountains. No turbulence PIREPs or AIRMETs were active, and the reporter attributed the event to mountain wave combined with cloud-associated turbulence.",
+        "fixes": [
+          {
+            "idea": "While under IFR, be routed well clear of mountainous terrain to avoid mountain wave turbulence.",
+            "source": "reporter",
+            "cited_acns": [
+              2208955
+            ]
+          },
+          {
+            "idea": "Coordinate a different route that avoids the area of mountain wave and turbulence completely, recognizing this is not always possible.",
+            "source": "similar report",
+            "cited_acns": [
+              2092046
+            ]
+          },
+          {
+            "idea": "Ask ATC for vectors around single cloud formations near mountain ranges.",
+            "source": "similar report",
+            "cited_acns": [
+              2118159
+            ]
+          },
+          {
+            "idea": "Promptly inform ATC when unable to hold the assigned altitude in turbulence, rather than waiting for the controller to query.",
+            "source": "similar report",
+            "cited_acns": [
+              2159461,
+              2201748
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 3
+      },
+      {
+        "acn": 2224191,
+        "incident_date": "2025-03",
+        "summary": "At FL360, when the crew resumed normal speed and power advanced to accelerate from M.74 to M.78, the No. 1 engine suffered repeated compressor stalls with a loud bang and rolled back to about 30% N1, and the crew shut it down during descent. After initially being held at altitude by ATC for traffic, the crew requested priority handling, diverted, flew an engine-out Flaps 15 ILS landing without further incident, and ARFF inspection found nothing.",
+        "fixes": [
+          {
+            "idea": "On recognizing a compressor stall, disconnect the autothrottles and retard the affected engine's thrust lever to idle, which stopped the stall in one case. Then advance it slowly per the checklist to confirm EGT and RPM follow, keeping it at idle for possible go-around use.",
+            "source": "similar report",
+            "cited_acns": [
+              2113376
+            ]
+          },
+          {
+            "idea": "Start the APU to relieve electrical and pneumatic load when an engine is stalling, failing, or windmilling, which causes generator switching.",
+            "source": "similar report",
+            "cited_acns": [
+              2137281,
+              2028629
+            ]
+          },
+          {
+            "idea": "Delegate tasks clearly: one pilot handles ATC vectors and descent while the other briefs the flight attendants and passengers and messages Dispatch. Then take a few vectors to confirm everyone is caught up before the approach.",
+            "source": "similar report",
+            "cited_acns": [
+              2028629
+            ]
+          }
+        ],
+        "causes": [
+          {
+            "idea": "Use caution when trying to keep using a stalled engine, since reapplying power produced another stall and high vibration in one case.",
+            "source": "similar report",
+            "cited_acns": [
+              2137281
+            ]
+          }
+        ],
+        "hidden": 4
+      },
+      {
+        "acn": 2290739,
+        "incident_date": "2025-09",
+        "summary": "On a VMC ILS approach to Runway 5R at MEX, the captain disconnected the autopilot and flew the VASI, which appeared to show on-path indications while the GPWS gave repeated \"glideslope\" alerts down to the displaced threshold. Near the threshold the captain realized a broken red bulb in the VASI was shining white, so the aircraft had actually been low; the landing was uneventful, and no NOTAM existed for the faulty VASI.",
+        "fixes": [
+          {
+            "idea": "Cross-check the visual glidepath indicator against the instrument VNAV/glidepath when the visual indication seems wrong; the crew caught their error this way and corrected before descending further.",
+            "source": "similar report",
+            "cited_acns": [
+              2287822
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 2
+      }
+    ]
+  },
+  {
+    "family": "Deviation - Speed",
+    "plain_name": "Wrong speed",
+    "means": "The aircraft flew faster or slower than it was told or allowed to.",
+    "share_2024": 2.52,
+    "ci_low_2024": 2.09,
+    "ci_high_2024": 3.04,
+    "share_2025": 3.78,
+    "ci_low_2025": 3.27,
+    "ci_high_2025": 4.36,
+    "change_points": 1.26,
+    "p_value": 0.0007779436192246162,
+    "significant": true,
+    "coding_sensitive": false,
+    "reports": [
+      {
+        "acn": 2212704,
+        "incident_date": "2025-02",
+        "summary": "During departure from EWR Runway 22R after a heavy 777 went around off 22L for wind shear, the crew was given an unexpected lower altitude (2000 ft instead of 2500 ft) and then hit moderate rain, turbulence, and a headwind shear that increased airspeed. Flap retraction was slightly delayed and the Flap 2 speed limit was exceeded by 3 knots for about one second before the Captain corrected it and the flight continued normally.",
+        "fixes": [
+          {
+            "idea": "Brief wind shear avoidance, escape, and go-around procedures as a crew well before they are needed when wind shear is forecast or reported.",
+            "source": "similar report",
+            "cited_acns": [
+              1982813,
+              1966915
+            ]
+          },
+          {
+            "idea": "The pilot monitoring should promptly call out airspeed deviations (e.g., 'Airspeed, Airspeed') so the pilot flying can react quickly.",
+            "source": "similar report",
+            "cited_acns": [
+              1982813
+            ]
+          },
+          {
+            "idea": "During a go-around or shear recovery, use the correct standard callouts and configuration sequence (TOGA, flaps 2, positive rate gear up, FLCH) to avoid flap overspeeds amid distractions. The PM should step in to configure the aircraft if the PF is distracted.",
+            "source": "similar report",
+            "cited_acns": [
+              1966915
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 3
+      },
+      {
+        "acn": 2219049,
+        "incident_date": "2025-03",
+        "summary": "During a SID departure turn at about 400 feet with flaps extended in moderate turbulence, the First Officer disconnected the autopilot and pitched up to avoid a flap overspeed, which triggered a momentary stick shaker. The Captain took control, the crew debriefed, and the flight continued uneventfully with the Captain flying.",
+        "fixes": [
+          {
+            "idea": "Maintain vigilance on airspeed on the slow side as well as the high side during rough air penetration, especially when altitude is fluctuating.",
+            "source": "reporter",
+            "cited_acns": [
+              2219049
+            ]
+          },
+          {
+            "idea": "The pilot monitoring should prioritize watching airspeed and pitch trends over secondary tasks like setting the heading bug during turbulent climbs.",
+            "source": "similar report",
+            "cited_acns": [
+              2212901
+            ]
+          },
+          {
+            "idea": "Respond to stick shaker in turbulence by immediately reducing angle of attack and bank angle, or by adding power.",
+            "source": "similar report",
+            "cited_acns": [
+              2212901,
+              1980086
+            ]
+          }
+        ],
+        "causes": [
+          {
+            "idea": "Recognize that the departure's complexity, the moderate turbulence, traffic above and below, and the tight SID turn combined to cause the event.",
+            "source": "reporter",
+            "cited_acns": [
+              2219049
+            ]
+          }
+        ],
+        "hidden": 5
+      },
+      {
+        "acn": 2236214,
+        "incident_date": "2025-04",
+        "summary": "While on a visual approach (chosen to avoid thunderstorms on the ILS final), the crew descended on a base leg under buildups in landing configuration and hit a sudden downdraft that bled airspeed and triggered a 1-2 second stick shaker. The FO disconnected the autopilot, lowered the nose and added thrust, the crew elected to continue, Tower then reported gusts to 16 knots, and they landed without further incident.",
+        "fixes": [
+          {
+            "idea": "Give convective weather a wider margin, even clouds that show no precipitation or convective appearance, and have a better plan rather than flying into or under storm cells on a short visual.",
+            "source": "similar report",
+            "cited_acns": [
+              1985714
+            ]
+          },
+          {
+            "idea": "Tell ATC promptly about weather encounters and deviations so they can make good decisions for other traffic; after one crew reported a 20-knot loss, ATC added LLWS to the ATIS.",
+            "source": "similar report",
+            "cited_acns": [
+              1985714,
+              2216980
+            ]
+          },
+          {
+            "idea": "In bumpy or gusty conditions, consider disconnecting the autopilot sooner and hand-flying, because the pilot may react to an airspeed loss better than the autopilot does.",
+            "source": "similar report",
+            "cited_acns": [
+              2216980
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 3
+      },
+      {
+        "acn": 2254527,
+        "incident_date": "2025-06",
+        "summary": "While on the ILS final, the crew decided to go around because a thunderstorm cell had moved over the approach end; they then got a windshear warning, the autopilot disconnected, and severe turbulence caused flap 22, altitude and 250 kt exceedances. During the missed approach, readbacks may have been confused with another aircraft on tower frequency, and a traffic alert forced a sharp hand-flown turn before the crew diverted to ZZZ1.",
+        "fixes": [
+          {
+            "idea": "Delay retracting slats/flaps after a windshear escape in severe turbulence, since airspeed may drop below reference speeds.",
+            "source": "similar report",
+            "cited_acns": [
+              2097297
+            ]
+          },
+          {
+            "idea": "If a missed-approach vector heads into weather, quickly ask ATC for a turn away from it. Before trying again, coordinate a missed-approach heading that avoids the storm.",
+            "source": "similar report",
+            "cited_acns": [
+              2097297
+            ]
+          },
+          {
+            "idea": "In severe turbulence after an escape maneuver, keep climbing straight ahead rather than turning or holding as published if that would keep the aircraft in the weather.",
+            "source": "similar report",
+            "cited_acns": [
+              2213614
+            ]
+          },
+          {
+            "idea": "Ask ATC to stand by while the crew stabilizes the aircraft and rebuilds the automation, and request a block altitude when holding altitude is not possible.",
+            "source": "similar report",
+            "cited_acns": [
+              2087795,
+              2097297
+            ]
+          },
+          {
+            "idea": "Brief and review the windshear recovery procedure before entering the terminal area whenever there are rain showers, gusty winds or convection nearby. Add simulator scenarios that combine severe turbulence at missed-approach altitude with the autopilot disconnecting.",
+            "source": "similar report",
+            "cited_acns": [
+              2087795
+            ]
+          },
+          {
+            "idea": "Get timelier PIREPs and ATIS updates on severe turbulence, and consider delaying dispatch or the approach until the line of storms has passed.",
+            "source": "similar report",
+            "cited_acns": [
+              2087795,
+              2213614,
+              2097297
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 0
+      },
+      {
+        "acn": 2266055,
+        "incident_date": "2025-07",
+        "summary": "A first officer hand-flying a visual approach to TUL after a vector direct to the FAF found the aircraft above the glide slope, misinterpreted the PM's suggested 1000 ft as MSL rather than AGL, and used flight level change with gear and flaps 3, producing a high descent rate at low altitude. After the PF pressed TCS while in FLCH, leaving autothrottles at idle with speed decaying, ATC issued a low altitude alert and the Captain took control and went around; the crew still did not know why the glide slope never captured.",
+        "fixes": [
+          {
+            "idea": "When well above the glide slope with speed or deviation out of limits, execute a go-around rather than continue trying to correct, per company unstable-approach policy.",
+            "source": "similar report",
+            "cited_acns": [
+              2156062,
+              2250173,
+              2027313
+            ]
+          },
+          {
+            "idea": "Cross-check selected altitudes against the approach plate profile instead of relying on habit, and go around promptly when ATC issues a low altitude alert.",
+            "source": "similar report",
+            "cited_acns": [
+              2006833
+            ]
+          },
+          {
+            "idea": "Be aware that changing MCP modes (FLCH, heading hold, V/S) can drop the aircraft out of approach mode logic and command an unwanted level-off.",
+            "source": "similar report",
+            "cited_acns": [
+              2250173,
+              2156062
+            ]
+          },
+          {
+            "idea": "Pilot monitoring should pay close attention to monitoring duties and make timely callouts, such as sink rate, so deviations are caught sooner.",
+            "source": "similar report",
+            "cited_acns": [
+              2078141,
+              2250173
+            ]
+          }
+        ],
+        "causes": [
+          {
+            "idea": "The reporter called pressing TCS while in flight level change a mistake, because it left them hand flying with autothrottles in a speed-by-elevator mode and idle thrust.",
+            "source": "reporter",
+            "cited_acns": [
+              2266055
+            ]
+          },
+          {
+            "idea": "The reporter named forgetting that TUL field elevation is 678 ft, and so reading the suggested 1000 ft as MSL, as a contributing error.",
+            "source": "reporter",
+            "cited_acns": [
+              2266055
+            ]
+          }
+        ],
+        "hidden": 1
+      }
+    ]
+  },
+  {
+    "family": "Deviation - Track / Heading",
+    "plain_name": "Off course",
+    "means": "The aircraft flew a different path or heading than it was cleared for.",
+    "share_2024": 5.55,
+    "ci_low_2024": 4.89,
+    "ci_high_2024": 6.28,
+    "share_2025": 4.8,
+    "ci_low_2025": 4.23,
+    "ci_high_2025": 5.45,
+    "change_points": -0.74,
+    "p_value": 0.11420462691277668,
+    "significant": false,
+    "coding_sensitive": false,
+    "reports": [
+      {
+        "acn": 2219762,
+        "incident_date": "2025-03",
+        "summary": "On a night Stadium Visual to EWR Runway 29, the Captain (PF) misinterpreted airport lights during the descending right turn and overshot, ending up low and left of centerline below 500 ft AGL. The crew received a GPWS terrain warning, went around, and completed a stable second approach.",
+        "fixes": [
+          {
+            "idea": "Never accept an unfamiliar visual approach at night, especially one that involves circling maneuvers.",
+            "source": "reporter",
+            "cited_acns": [
+              2219762
+            ]
+          },
+          {
+            "idea": "On the EWR Stadium Visual, independently confirm the FMS altitudes rather than just following the FMS path, and do not be rushed into an amended approach.",
+            "source": "similar report",
+            "cited_acns": [
+              2207565
+            ]
+          },
+          {
+            "idea": "Request that published instrument or custom RNAV procedures be developed so that crews are not forced into night visual or circling approaches near terrain.",
+            "source": "similar report",
+            "cited_acns": [
+              2037498,
+              2130639
+            ]
+          },
+          {
+            "idea": "Give better guidance and explanation for unusual circling approaches to pilots flying them for the first time.",
+            "source": "similar report",
+            "cited_acns": [
+              2130639
+            ]
+          },
+          {
+            "idea": "Choose the straight-in instrument approach, accepting appropriate tailwind cautions, rather than a circling or visual maneuver taken to help with traffic.",
+            "source": "similar report",
+            "cited_acns": [
+              2130639
+            ]
+          },
+          {
+            "idea": "Be mentally prepared to fly a terrain escape maneuver, and manage energy conservatively, on night visual approaches near terrain.",
+            "source": "similar report",
+            "cited_acns": [
+              2037498
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 0
+      },
+      {
+        "acn": 2235440,
+        "incident_date": "2025-04",
+        "summary": "A pilot landing on Runway XX in a strong, gusty right crosswind went around once, then landed on a second attempt after the gusts seemed to ease, but two successive gusts at touchdown pushed the aircraft left of centerline and pointed it toward the grass. Judging that a go-around toward hangars was unsafe and that turning back at speed risked tipping over, the pilot braked hard but could not keep the aircraft from rolling off the runway onto the grass.",
+        "fixes": [
+          {
+            "idea": "Hold more aileron into the wind to allow for gusts, and go around a split second sooner at the first sign of a gust.",
+            "source": "similar report",
+            "cited_acns": [
+              1984984
+            ]
+          },
+          {
+            "idea": "Keep crosswind correction in all the way down until the aircraft is stable on the runway, and avoid carrying extra speed into ground effect.",
+            "source": "similar report",
+            "cited_acns": [
+              2137192
+            ]
+          },
+          {
+            "idea": "Add half the gust factor to approach speed, use reduced flaps, and brief a sideslip crosswind correction before landing in gusty winds.",
+            "source": "similar report",
+            "cited_acns": [
+              1984984
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 3
+      },
+      {
+        "acn": 2263869,
+        "incident_date": "2025-07",
+        "summary": "A pilot arriving at ZZZ with storms approaching accepted a change to the ILS XY approach, tuned the wrong localizer frequency, flew through the final approach course, and then descended below the 3000 ft MSA while being vectored to re-intercept. ATC alerted the pilot, who climbed and then accepted a visual approach to another runway, landing just as the storm reached the field.",
+        "fixes": [
+          {
+            "idea": "Request a hold from ATC to properly configure the avionics and prepare for a changed approach, rather than accepting it while feeling rushed by approaching weather.",
+            "source": "reporter",
+            "cited_acns": [
+              2263869
+            ]
+          },
+          {
+            "idea": "When weather is moving over the destination, request a holding pattern while it passes, or delay departure, rather than pressing into the approach.",
+            "source": "similar report",
+            "cited_acns": [
+              2207513
+            ]
+          },
+          {
+            "idea": "Ask for delaying vectors or more space after a late runway or approach change, so the crew is set up and ready and ATC can give a shallower intercept.",
+            "source": "similar report",
+            "cited_acns": [
+              2008891
+            ]
+          },
+          {
+            "idea": "Stay at the assigned or charted altitude until established on the final approach course, and recognize that pressure to beat an approaching storm ('get-there-itis') drives poor descent decisions.",
+            "source": "similar report",
+            "cited_acns": [
+              2017012
+            ]
+          },
+          {
+            "idea": "During busy approaches around weather, take time to read back and question any altitude or heading that conflicts with the approach plate or MSA.",
+            "source": "similar report",
+            "cited_acns": [
+              2035959
+            ]
+          },
+          {
+            "idea": "Respond to a terrain alert or low-altitude advisory by climbing immediately to the MSA or a safe altitude, or by going around, then re-attempting the approach.",
+            "source": "similar report",
+            "cited_acns": [
+              2035959,
+              2234047,
+              2017012
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 1
+      },
+      {
+        "acn": 2273401,
+        "incident_date": "2025-08",
+        "summary": "After receiving a clearance as filed with first fix GOLFF, the reporter entered GOLLF, causing the aircraft to turn initially in the wrong direction until ATC queried them. The crew zoomed out on the map, recognized the error, requested a vector, and entered the correct spelling without traffic conflict.",
+        "fixes": [
+          {
+            "idea": "View the entire route on the map page after initial programming to catch misspelled or misplaced fixes.",
+            "source": "reporter",
+            "cited_acns": [
+              2273401
+            ]
+          },
+          {
+            "idea": "After inputting a clearance, review the route on the flight plan page and MFD for correct spelling and for fixes appearing in the expected position.",
+            "source": "similar report",
+            "cited_acns": [
+              2137291
+            ]
+          },
+          {
+            "idea": "Read waypoint names out loud phonetically when loading them to catch spelling differences.",
+            "source": "similar report",
+            "cited_acns": [
+              2000246
+            ]
+          },
+          {
+            "idea": "Compare the distance to the entered fix against the flight plan mileage to detect a wrong fix.",
+            "source": "similar report",
+            "cited_acns": [
+              2020686
+            ]
+          },
+          {
+            "idea": "When unsure of a fix, ask ATC for the correct spelling and a vector while correcting the entry.",
+            "source": "similar report",
+            "cited_acns": [
+              2137291,
+              2020686
+            ]
+          }
+        ],
+        "causes": [
+          {
+            "idea": "Be more meticulous when verifying the route so spelling errors in fix names are caught.",
+            "source": "reporter",
+            "cited_acns": [
+              2273401
+            ]
+          }
+        ],
+        "hidden": 2
+      },
+      {
+        "acn": 2279502,
+        "incident_date": "2025-08",
+        "summary": "A controller cleared a pilot with apparently poor English to hold on the localizer for descent and then cleared the ILS approach with an instruction to remain west of the localizer during the turn, which the pilot read back. The aircraft instead turned east and entered an 089 MIA area at 080 before the controller could turn it west, climb it to 090, and re-vector it for the approach.",
+        "fixes": [
+          {
+            "idea": "Require pilots to demonstrate English language proficiency.",
+            "source": "reporter",
+            "cited_acns": [
+              2279502
+            ]
+          },
+          {
+            "idea": "Vector aircraft rather than issuing unpublished holding instructions when a pilot's English proficiency is questionable.",
+            "source": "reporter",
+            "cited_acns": [
+              2279502
+            ]
+          },
+          {
+            "idea": "Establish a published holding pattern in lieu of a procedure turn on the ILS.",
+            "source": "reporter",
+            "cited_acns": [
+              2279502
+            ]
+          },
+          {
+            "idea": "Before approving a descent or issuing a route, evaluate the MIA/MVA along the route, and refuse the descent as soon as a conflict with minimum altitudes is recognized.",
+            "source": "similar report",
+            "cited_acns": [
+              2114514
+            ]
+          },
+          {
+            "idea": "Inform pilots of the nearby minimum IFR altitudes when assigning a hold, and confirm they can accept the minimum altitude before clearing them.",
+            "source": "similar report",
+            "cited_acns": [
+              2111971
+            ]
+          },
+          {
+            "idea": "When vectoring near terrain, choose headings that clearly move the aircraft toward lower MIA blocks, and coordinate with the adjacent facility, whose minimum altitudes may differ.",
+            "source": "similar report",
+            "cited_acns": [
+              2274686
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 2
+      }
+    ]
+  },
+  {
+    "family": "Deviation / Discrepancy - Procedural",
+    "plain_name": "Rules or procedures not followed",
+    "means": "Someone didn't follow a clearance, a regulation or a company procedure.",
+    "share_2024": 58.3,
+    "ci_low_2024": 56.79,
+    "ci_high_2024": 59.78,
+    "share_2025": 53.0,
+    "ci_low_2025": 51.57,
+    "ci_high_2025": 54.43,
+    "change_points": -5.3,
+    "p_value": 5.60914875631098e-07,
+    "significant": false,
+    "coding_sensitive": true,
+    "reports": [
+      {
+        "acn": 2201418,
+        "incident_date": "2025-01",
+        "summary": "A dispatcher was notified via ACARS that a flight could not contact CENAMER Control between LIXAS and 30nm south of SETRI on UL207, despite using the correct frequencies from FD Pro, and the crew also could not log on to CPDLC for a significant time. The dispatcher called the Center, whose controller said to have the crew call on frequency, and the reporter attributed the problem to possible reliance on CPDLC when logon may not be available.",
+        "fixes": [
+          {
+            "idea": "Issue a NOTAM about communication procedures within the CENAMER FIR.",
+            "source": "reporter",
+            "cited_acns": [
+              2201418
+            ]
+          },
+          {
+            "idea": "Have controllers verbally brief crews on communication procedures within the FIR on initial contact.",
+            "source": "reporter",
+            "cited_acns": [
+              2201418
+            ]
+          },
+          {
+            "idea": "Note the known frequencies and handover points for routes with communication gaps, and proactively call ATC on those frequencies if there is no contact within a set time.",
+            "source": "similar report",
+            "cited_acns": [
+              2117432
+            ]
+          },
+          {
+            "idea": "Do a radio check with ATC if nothing has been heard for more than 10 minutes in known problem areas, monitor 121.5 throughout, and make sure you have the next ATC frequency before crossing a boundary.",
+            "source": "similar report",
+            "cited_acns": [
+              2117432
+            ]
+          },
+          {
+            "idea": "Publish a chart of optimal radio frequencies with geographic distinctions, because the standard frequency lists may not work in all locations.",
+            "source": "similar report",
+            "cited_acns": [
+              2122732
+            ]
+          },
+          {
+            "idea": "When direct contact fails, relay messages through other company aircraft and ask an adjacent center for suggested frequencies.",
+            "source": "similar report",
+            "cited_acns": [
+              2122732
+            ]
+          },
+          {
+            "idea": "Keep FD Pro communications data monitored and updated so that it is accurate.",
+            "source": "similar report",
+            "cited_acns": [
+              2027434
+            ]
+          },
+          {
+            "idea": "Use NOTAMs to keep crews aware of areas prone to communication or navigation disruption, and have Dispatch coordinate with the control areas along the route.",
+            "source": "similar report",
+            "cited_acns": [
+              2126556
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 0
+      },
+      {
+        "acn": 2208963,
+        "incident_date": "2025-02",
+        "summary": "While practicing pattern work with a CFII at a non-towered airport using runways 02/20, the reporter announced left crosswind, downwind and base for runway 20, then saw another aircraft closing from behind at the same level, also turning as if on base. The reporter applied full power and exited the pattern in a steep right turn, later re-entered and landed, and could not identify the other aircraft on FlightAware, suggesting it was not transmitting ADS-B.",
+        "fixes": [
+          {
+            "idea": "After landing, track down the other pilot to discuss the conflict and ask whether they heard the traffic calls or saw the other aircraft.",
+            "source": "similar report",
+            "cited_acns": [
+              2000403,
+              2086226
+            ]
+          },
+          {
+            "idea": "Enter the pattern as the AIM describes: stay outside it, descend to pattern altitude before joining, then enter the downwind for the runway in use rather than crossing at pattern altitude or turning base against traffic.",
+            "source": "similar report",
+            "cited_acns": [
+              2093586,
+              2000403
+            ]
+          }
+        ],
+        "causes": [
+          {
+            "idea": "Recognise that runway numbers 02 and 20 can be confused, and that sun glare can hide traffic, as contributing factors in pattern conflicts.",
+            "source": "similar report",
+            "cited_acns": [
+              2086226,
+              2000403
+            ]
+          }
+        ],
+        "hidden": 4
+      },
+      {
+        "acn": 2265159,
+        "incident_date": "2025-07",
+        "summary": "A GA pilot flying IFR at night from Missoula with three passengers lost two-way communication after a frequency change to Salt Lake Center, remaining on the wrong frequency for over an hour while holding 13,000 feet below the required 15,000-foot MEA. ATC reached the pilot by text message after missed cell calls (due to a dead headset battery), and the pilot re-established contact and climbed after an altitude alert.",
+        "fixes": [
+          {
+            "idea": "Deliberately verify two-way communication after every frequency change, especially in unfamiliar airspace.",
+            "source": "reporter",
+            "cited_acns": [
+              2265159
+            ]
+          },
+          {
+            "idea": "Improve cockpit organization so the iPad/EFB is in direct view and ATC messages sent via ForeFlight are not missed.",
+            "source": "reporter",
+            "cited_acns": [
+              2265159
+            ]
+          },
+          {
+            "idea": "Ensure backup power and proper mounting for key devices such as the headset and phone so ATC can reach the pilot by phone if needed.",
+            "source": "reporter",
+            "cited_acns": [
+              2265159
+            ]
+          },
+          {
+            "idea": "Actively manage cockpit workload during cruise, including limiting distracting conversation with passengers.",
+            "source": "reporter",
+            "cited_acns": [
+              2265159
+            ]
+          },
+          {
+            "idea": "Depart earlier to avoid night IFR on a first long cross-country in a new aircraft, reducing workload.",
+            "source": "reporter",
+            "cited_acns": [
+              2265159
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 6
+      },
+      {
+        "acn": 2272182,
+        "incident_date": "2025-07",
+        "summary": "An aircraft cleared for an RNAV approach veered west instead of flying over the fix, so the controller cancelled the approach clearance and assigned 5000 feet. When the aircraft descended below the MVA, the controller issued a low altitude alert and vectored it around for another approach.",
+        "fixes": [
+          {
+            "idea": "Controllers should stay calm, use the correct low altitude alert phraseology (including 'check your altitude immediately'), and make sure they have the correct MVA for the area.",
+            "source": "similar report",
+            "cited_acns": [
+              2099557
+            ]
+          },
+          {
+            "idea": "When an aircraft deviates on the approach, cancel the approach clearance, climb it to a safe altitude, issue a low altitude alert, and vector it around for another approach.",
+            "source": "similar report",
+            "cited_acns": [
+              2226099
+            ]
+          },
+          {
+            "idea": "Caution pilots to read approach plates carefully and to comply with ATC-assigned altitudes to maintain until the fix.",
+            "source": "similar report",
+            "cited_acns": [
+              1970395
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 2
+      },
+      {
+        "acn": 2278913,
+        "incident_date": "2025-08",
+        "summary": "During an overnight check at DCA, a technician released the parking brake when a coworker preparing a main gear tire change asked him to, but the coworker had removed the chocks from the right main and nose gear without checking the left main gear. The aircraft rolled back just under a foot before the coworker placed a chock behind a main tire; nothing was damaged, no one was hurt, and the supervisor was notified.",
+        "fixes": [
+          {
+            "idea": "Do not try to speed up the job by departing from the maintenance manual procedures, such as pulling chocks early to get ahead on other tasks.",
+            "source": "reporter",
+            "cited_acns": [
+              2278913
+            ]
+          },
+          {
+            "idea": "Use clear, unambiguous wording for brake and chock instructions, and confirm the brake state before anyone removes chocks, because 'remove it' was misheard as releasing the parking brake.",
+            "source": "similar report",
+            "cited_acns": [
+              2155271
+            ]
+          },
+          {
+            "idea": "Correct the informal on-the-job training that said one side of the main gear chocks could be removed once the tug had captured the nose wheel, since the tug brake did not hold the aircraft.",
+            "source": "similar report",
+            "cited_acns": [
+              2247404
+            ]
+          },
+          {
+            "idea": "Recognise time pressure as a cause, and follow the manual during tire changes even when you feel the job must be finished quickly.",
+            "source": "similar report",
+            "cited_acns": [
+              1988684,
+              2087946
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 1
+      }
+    ]
+  },
+  {
+    "family": "Flight Deck / Cabin / Aircraft Event",
+    "plain_name": "Problems inside the aircraft",
+    "means": "Something happened in the cockpit or cabin, rather than with how the plane was flown.",
+    "share_2024": 5.67,
+    "ci_low_2024": 5.0,
+    "ci_high_2024": 6.41,
+    "share_2025": 8.22,
+    "ci_low_2025": 7.47,
+    "ci_high_2025": 9.04,
+    "change_points": 2.55,
+    "p_value": 2.7279068502105388e-06,
+    "significant": true,
+    "coding_sensitive": false,
+    "reports": [
+      {
+        "acn": 2212441,
+        "incident_date": "2025-02",
+        "summary": "A captain reported that, for a second time at MROC, ground personnel performed cargo disinsection on arrival without establishing the required headset communication with the flight crew; the station's app merely logged an unanswered contact attempt. A year earlier the same lapse coincided with a cargo fire warning, and the reporter is concerned that without communication a crew might discharge halon into a compartment with someone inside, or else delay a needed response.",
+        "fixes": [
+          {
+            "idea": "Ground personnel should actually communicate with the flight crew via headset from the start to the end of disinsection, as the procedures require, rather than just logging an attempt to make contact.",
+            "source": "reporter",
+            "cited_acns": [
+              2212441
+            ]
+          },
+          {
+            "idea": "The station's repeated non-compliance with the disinsection communication procedure is a cause to be corrected, so that crews know when disinsection is under way and can safely interpret any cargo fire warning.",
+            "source": "reporter",
+            "cited_acns": [
+              2212441
+            ]
+          },
+          {
+            "idea": "When ground crew failed to plug in a headset, the crew used hand signals to stop them and called operations to insist on headset communication before the operation continued.",
+            "source": "similar report",
+            "cited_acns": [
+              2120922
+            ]
+          },
+          {
+            "idea": "Ground personnel should brief the crew on their intended actions beforehand, and the crew should discuss the expected procedure with the ground crew for non-normal ground operations.",
+            "source": "similar report",
+            "cited_acns": [
+              2089170
+            ]
+          },
+          {
+            "idea": "Provide more training for ground personnel on communicating with flight crews, and review the relevant ground procedures in the AOM/FOM.",
+            "source": "similar report",
+            "cited_acns": [
+              2089170
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 1
+      },
+      {
+        "acn": 2218485,
+        "incident_date": "2025-03",
+        "summary": "While extending the downwind and flying a long final, the pilot of a light retractable-gear aircraft found the gear motor did not engage, smelled burning electrical, and shut down the electrical system, then initially found the manual gear extension apparently jammed because he had skipped the checklist and flipped the gear handle back up. Once the fire concern diminished he used the manual extension checklist, cranked the gear down to three green, and landed normally with fire trucks standing by.",
+        "fixes": [
+          {
+            "idea": "Request priority handling and an extended pattern or vectors, so there is time to complete the alternate or manual gear extension checklist or QRH without rushing.",
+            "source": "similar report",
+            "cited_acns": [
+              2076918,
+              2168629,
+              2118493
+            ]
+          }
+        ],
+        "causes": [
+          {
+            "idea": "The reporter recognised that the fear of an electrical fire made him act quickly without reviewing a checklist, which led him to leave the gear handle up and think the manual extension was jammed. Using the manual gear extension checklist resolved the problem.",
+            "source": "reporter",
+            "cited_acns": [
+              2218485
+            ]
+          }
+        ],
+        "hidden": 5
+      },
+      {
+        "acn": 2229156,
+        "incident_date": "2025-04",
+        "summary": "After parking at ZZZ following a long day/night, the L1 door slide deployed because the reporter verbalized door disarming actions but did not wait for confirmation, which they attributed to fatigue, complacency and non-SOP practice. The remaining doors were disarmed without incident, and the reporter notified dispatch, operational control and the Chief Pilot.",
+        "fixes": [
+          {
+            "idea": "Review company procedures for closing, arming and disarming doors repeatedly and follow them correctly; the reporter considers the existing procedures adequate and does not want more added.",
+            "source": "reporter",
+            "cited_acns": [
+              2229156
+            ]
+          },
+          {
+            "idea": "When fatigued, admit it to yourself and increase CRM by enlisting crew backup and triple-checking actions such as door disarming.",
+            "source": "reporter",
+            "cited_acns": [
+              2229156
+            ]
+          },
+          {
+            "idea": "Wait for confirmation after verbalizing door disarming actions rather than proceeding without it.",
+            "source": "reporter",
+            "cited_acns": [
+              2229156
+            ]
+          },
+          {
+            "idea": "Review the manual on arming and disarming doors before infrequent operations such as reposition flights, and verify that all doors, not just L1, have been disarmed before leaving the aircraft.",
+            "source": "similar report",
+            "cited_acns": [
+              2212689
+            ]
+          },
+          {
+            "idea": "Slow down when disarming a door, especially during rarely performed tasks, and have the FO present to confirm which lever is being used.",
+            "source": "similar report",
+            "cited_acns": [
+              2219588
+            ]
+          },
+          {
+            "idea": "Use a PA and an all-call so each flight attendant verifies and confirms their doors are disarmed.",
+            "source": "similar report",
+            "cited_acns": [
+              2226296
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 2
+      },
+      {
+        "acn": 2279346,
+        "incident_date": "2025-08",
+        "summary": "On arrival at the gate, the 2L escape slide inadvertently deployed while the reporting flight attendant was disarming 1L and cross-checking 1R. The reporter notified the flight deck, made the disarm PA, ran an all call asking the crew to triple-check that the other doors were disarmed, and deplaning proceeded normally with no injuries.",
+        "fixes": [],
+        "causes": [],
+        "hidden": 6
+      },
+      {
+        "acn": 2285915,
+        "incident_date": "2025-09",
+        "summary": "On arrival with a tail-tip weight and balance concern, the purser deliberately withheld the thumbs-up while conferring with the pilots, but the gate agent opened the boarding door anyway after knocking several times. The door was already disarmed so no slide deployed, but the reporter considered the agent's failure to wait for the thumbs-up a serious breach of procedure and safety communication.",
+        "fixes": [
+          {
+            "idea": "Gate agents should wait for the purser's thumbs-up before opening the aircraft door, as the flight attendant manual requires; unanswered knocks are not permission to open.",
+            "source": "reporter",
+            "cited_acns": [
+              2285915
+            ]
+          },
+          {
+            "idea": "Only the designated door flight attendant or purser should give hand signals at the door; gestures from other crew were mistaken for a thumbs-up.",
+            "source": "similar report",
+            "cited_acns": [
+              2277128
+            ]
+          },
+          {
+            "idea": "Gate agents should treat the door streamer across the viewing window as a sign the door is armed and not rely on a possible thumbs-up seen through glare; a flight attendant also said they should stay at the door when a reopening is possible.",
+            "source": "similar report",
+            "cited_acns": [
+              2272033
+            ]
+          }
+        ],
+        "causes": [
+          {
+            "idea": "Crew confronted the gate agent afterward and asked whether he knew when he can and cannot open the door, and notified the captain.",
+            "source": "similar report",
+            "cited_acns": [
+              2240432,
+              2270315
+            ]
+          }
+        ],
+        "hidden": 3
+      }
+    ]
+  },
+  {
+    "family": "Ground Event / Encounter",
+    "plain_name": "Trouble on the ground",
+    "means": "Something went wrong while taxiing, parked or being serviced.",
+    "share_2024": 18.75,
+    "ci_low_2024": 17.6,
+    "ci_high_2024": 19.97,
+    "share_2025": 18.76,
+    "ci_low_2025": 17.67,
+    "ci_high_2025": 19.91,
+    "change_points": 0.01,
+    "p_value": 0.9899173844175628,
+    "significant": false,
+    "coding_sensitive": false,
+    "reports": [
+      {
+        "acn": 2221433,
+        "incident_date": "2025-03",
+        "summary": "A tailwheel aircraft with a non-steerable castering tailwheel departed the left side of the runway during landing rollout just after sunset, with the pilot feeling there was inadequate right brake pressure to prevent a ground loop. No damage occurred, an A&P later found the brakes fully functional, and the reporter attributed the delayed correction to fatigue at the end of a long flying day.",
+        "fixes": [
+          {
+            "idea": "If a directional deviation begins during a tailwheel landing, add power, reject the landing and go around rather than trying to recover from a tightening turn.",
+            "source": "similar report",
+            "cited_acns": [
+              2112787
+            ]
+          }
+        ],
+        "causes": [
+          {
+            "idea": "Pilot fatigue at the end of a long day of flying delayed the reaction to the leftward swerve; fatigue was named as a contributing cause.",
+            "source": "reporter",
+            "cited_acns": [
+              2221433
+            ]
+          }
+        ],
+        "hidden": 5
+      },
+      {
+        "acn": 2238618,
+        "incident_date": "2025-05",
+        "summary": "During a visual approach in thermal activity, the aircraft floated and bounced on landing, prompting the PM to call and fly a go-around that task-saturated both pilots. On the second approach to a parallel runway the aircraft descended below the assigned 8000 feet before the expected fix and briefly exceeded 1000 fpm descent rates in thermals, but landed safely and the crew debriefed.",
+        "fixes": [
+          {
+            "idea": "Execute a go-around immediately when the aircraft is unstable or when control is momentarily lost at touchdown, rather than pressing on.",
+            "source": "similar report",
+            "cited_acns": [
+              2231374,
+              2135816
+            ]
+          },
+          {
+            "idea": "Communicate to the other pilot when task saturation is happening, and be ready to discontinue the approach or go around when appropriate.",
+            "source": "similar report",
+            "cited_acns": [
+              2152560
+            ]
+          },
+          {
+            "idea": "Manage energy early by slowing and configuring before descending, so that the approach does not become time-compressed.",
+            "source": "similar report",
+            "cited_acns": [
+              2135816
+            ]
+          },
+          {
+            "idea": "Raise experience or recency standards for first officers flying challenging approaches, and have captains fly those legs when needed.",
+            "source": "similar report",
+            "cited_acns": [
+              2152560
+            ]
+          }
+        ],
+        "causes": [
+          {
+            "idea": "The reporter named new pilots in Part 121 operations as the cause, pointing to crew inexperience as the factor to address.",
+            "source": "reporter",
+            "cited_acns": [
+              2238618
+            ]
+          }
+        ],
+        "hidden": 4
+      },
+      {
+        "acn": 2256923,
+        "incident_date": "2025-06",
+        "summary": "The reporter noted that BZN has completed a runway extension at the east end of Runway 12/30, adding a taxiway and relabeling all others. Jeppesen charts do not reflect the new layout, and the only NOTAMs published cover the new TODA and LDA lengths.",
+        "fixes": [
+          {
+            "idea": "Contact Jeppesen or the FAA so the airport charts are updated to show taxiways that are missing from the published diagram.",
+            "source": "similar report",
+            "cited_acns": [
+              2123096
+            ]
+          },
+          {
+            "idea": "Cross-check third-party chart and performance data against other sources, such as the FMS or ForeFlight, when the published data may be incomplete. Third-party data providers should also be made aware that their information may be missing items.",
+            "source": "similar report",
+            "cited_acns": [
+              2037018
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 0
+      },
+      {
+        "acn": 2258704,
+        "incident_date": "2025-06",
+        "summary": "During a taxi turn onto the runway, the aircraft lost directional control and veered left, with the left main gear leaving the paved taxiway into the grass despite right brake and right engine power inputs. Inspection found the left rudder pedal had jammed against the cabin wall lining/carpet; after cleaning and adjusting the interior and testing from both seats, the aircraft flew normally.",
+        "fixes": [
+          {
+            "idea": "Clean and adjust the cabin interior lining/carpet so it cannot interfere with the rudder pedals, and verify free pedal movement from both the left and right seats before further flight.",
+            "source": "reporter",
+            "cited_acns": [
+              2258704
+            ]
+          },
+          {
+            "idea": "Inspect cockpit pedal installations for interference; one reporter found heel brake pedals swapped during restoration, trapping a foot, and planned to swap them back to remove the interference.",
+            "source": "similar report",
+            "cited_acns": [
+              2153551
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 5
+      },
+      {
+        "acn": 2273399,
+        "incident_date": "2025-08",
+        "summary": "After parking at the gate and shutting down, the aircraft rolled backwards 2-3 feet on a sloped ramp because the parking brake was not set; the Captain briefly mistook the motion for the jet bridge before stopping the aircraft with the toe brakes. The Captain then set the parking brake and ran the shutdown checklist, unsure whether the brake had been forgotten, not fully set, or had disengaged.",
+        "fixes": [
+          {
+            "idea": "Confirm the parking brake light is illuminated before releasing the toe brakes.",
+            "source": "reporter",
+            "cited_acns": [
+              2273399
+            ]
+          },
+          {
+            "idea": "The Captain should give the parking brake hand signal with one hand and set the brake with the other every time, so that setting the brake is not skipped in the shutdown flow.",
+            "source": "similar report",
+            "cited_acns": [
+              2073635
+            ]
+          },
+          {
+            "idea": "The FO should know the Captain's flow, cross-check that the parking brake is set, and keep toes on the brakes until the shutdown checklist is complete.",
+            "source": "similar report",
+            "cited_acns": [
+              2073635,
+              2270541,
+              2075586
+            ]
+          },
+          {
+            "idea": "Listen for and feel the click as the brake handle goes over the detent, and confirm the brake light stays illuminated before shutdown rather than just glancing at it.",
+            "source": "similar report",
+            "cited_acns": [
+              2098167
+            ]
+          },
+          {
+            "idea": "Slow down and do one task at a time so a momentary lapse in attention does not cause the brake to be left unset.",
+            "source": "similar report",
+            "cited_acns": [
+              2098167
+            ]
+          },
+          {
+            "idea": "Both pilots should make sure the aircraft is secured before going heads down. Take care not to bump the parking brake lever when sliding the seat back or reaching for the seat release.",
+            "source": "similar report",
+            "cited_acns": [
+              2075586
+            ]
+          },
+          {
+            "idea": "Do not take your feet off the toe brakes until the parking brake is confirmed set.",
+            "source": "similar report",
+            "cited_acns": [
+              2270541
+            ]
+          },
+          {
+            "idea": "If the parking brake fails to hold after being set, test it repeatedly and write it up for maintenance.",
+            "source": "similar report",
+            "cited_acns": [
+              2031182
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 0
+      }
+    ]
+  },
+  {
+    "family": "Ground Excursion",
+    "plain_name": "Left the runway or taxiway",
+    "means": "The aircraft went off the edge or end of a runway, taxiway or ramp.",
+    "share_2024": 4.3,
+    "ci_low_2024": 3.72,
+    "ci_high_2024": 4.96,
+    "share_2025": 3.74,
+    "ci_low_2025": 3.23,
+    "ci_high_2025": 4.32,
+    "change_points": -0.56,
+    "p_value": 0.1777826714454096,
+    "significant": false,
+    "coding_sensitive": false,
+    "reports": [
+      {
+        "acn": 2200417,
+        "incident_date": "2025-01",
+        "summary": "At night at an uncontrolled field after rain, with a strong gusting tailwind and hot brakes, a crew taxiing on taxiway 1 continued straight across runway XY toward a lit taxiway sign, not realizing the taxiway doglegged 45 degrees left, and slid off the pavement into mud. Wet glistening surfaces hid the lead-off markings, the chart was zoomed away from the intersection, and there was no hot spot designation; no one was injured and a NOTAM was requested.",
+        "fixes": [
+          {
+            "idea": "Designate a hot spot on the airport diagram at the taxiway 1 / runway XY intersection to highlight the offset/dogleg taxiway.",
+            "source": "reporter",
+            "cited_acns": [
+              2200417
+            ]
+          },
+          {
+            "idea": "Install lit taxiway lead-off or centerline lights showing the change of direction across the runway crossing.",
+            "source": "reporter",
+            "cited_acns": [
+              2200417
+            ]
+          },
+          {
+            "idea": "Ensure all relevant charts are displayed and positioned to show upcoming intersections during ground operations, so discrepancies in surface layout are noticed.",
+            "source": "reporter",
+            "cited_acns": [
+              2200417
+            ]
+          },
+          {
+            "idea": "Stop immediately when something on the taxi route does not look right, rather than only slowing down.",
+            "source": "similar report",
+            "cited_acns": [
+              1975038
+            ]
+          },
+          {
+            "idea": "Keep the airport diagram open and review the taxi route before moving, especially at airports where taxiways have been reconfigured.",
+            "source": "similar report",
+            "cited_acns": [
+              1975038
+            ]
+          },
+          {
+            "idea": "Add a sign with an arrow on the side of the taxiway showing the bend and runway destination, to alert pilots to a taxiway that turns.",
+            "source": "similar report",
+            "cited_acns": [
+              1975038
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 5
+      },
+      {
+        "acn": 2206773,
+        "incident_date": "2025-01",
+        "summary": "During a power-off 180 practice, the instructor's student deployed flaps in ground effect to extend float, but the aircraft was too slow and touched down in the grass 5 feet short of the paved runway. The aircraft bounced onto the paved surface with no damage, and the instructor said they should have called a go-around earlier.",
+        "fixes": [
+          {
+            "idea": "The instructor should have called a go-around before the aircraft got into the low, slow situation rather than relying on flaps in ground effect.",
+            "source": "reporter",
+            "cited_acns": [
+              2206773
+            ]
+          },
+          {
+            "idea": "Set strict personal minimums for power-off 180s in the specific aircraft, because the flaps need enough energy and airspeed to work and going around sooner is the safer option.",
+            "source": "similar report",
+            "cited_acns": [
+              1970982
+            ]
+          },
+          {
+            "idea": "Trust your gut and go around much sooner when an approach is going to be short, and know the aircraft's real float characteristics before using flaps in ground effect.",
+            "source": "similar report",
+            "cited_acns": [
+              1970982
+            ]
+          },
+          {
+            "idea": "Instructors should not wait too long to take action or call a go-around when a student is not making the needed inputs, since being late contributed to excursions and bounces.",
+            "source": "similar report",
+            "cited_acns": [
+              2138710,
+              2004090
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 1
+      },
+      {
+        "acn": 2245419,
+        "incident_date": "2025-05",
+        "summary": "During a landing proficiency session in a tailwheel aircraft with gusty crosswinds (130-140 at 6 gusting 12), the pilot made a successful wheel landing but lost directional control as the tail came down, and brakes and rudder could not arrest a yaw to the right. The aircraft departed the runway into the gravel, struck a runway light causing a 6-foot fabric tear on the belly and minor wingtip damage, and the pilot applied full power to go around and then landed successfully.",
+        "fixes": [
+          {
+            "idea": "Adding some power when rudder authority is insufficient at idle can restore directional control, but it must be done carefully because too much power combined with rudder can cause overcorrection and a ground loop the other way.",
+            "source": "similar report",
+            "cited_acns": [
+              2168368,
+              1979223
+            ]
+          },
+          {
+            "idea": "Practice rudder control on touchdown and rollout, and avoid defaulting to heavy braking; use small rudder and aileron corrections instead.",
+            "source": "similar report",
+            "cited_acns": [
+              2106204
+            ]
+          },
+          {
+            "idea": "Have damage inspected by a certified mechanic or IA before further flight.",
+            "source": "similar report",
+            "cited_acns": [
+              2168368,
+              2147908
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 3
+      },
+      {
+        "acn": 2263888,
+        "incident_date": "2025-07",
+        "summary": "The pilot of a Navion Rangemaster landing with full 45-degree flaps got too slow approaching the flare, drifted right in an unexpected crosswind, and deliberately veered onto the grass to avoid a runway light before rejoining the runway with no damage. The airport's weather sensor sits on a mountain 500 feet above the field and reported calm winds, while nearby airports reported 200-210 degrees at 5-8 knots, suggesting a crosswind off the southern mountains.",
+        "fixes": [
+          {
+            "idea": "When using the full 45-degree flap setting in this aircraft, do not let airspeed decay on final and into the flare, because the aircraft develops a high sink rate.",
+            "source": "reporter",
+            "cited_acns": [
+              2263888
+            ]
+          },
+          {
+            "idea": "Relocate weather reporting stations and windsocks that give inaccurate wind information because of terrain or obstructions, such as trees.",
+            "source": "similar report",
+            "cited_acns": [
+              2228712
+            ]
+          },
+          {
+            "idea": "Go around early when airspeed fluctuates unexpectedly on short final or when holding centerline becomes difficult in gusty crosswinds.",
+            "source": "similar report",
+            "cited_acns": [
+              2228712,
+              2130024
+            ]
+          },
+          {
+            "idea": "When the field's own wind reporting is unreliable or missing, cross-check with nearby airports' ATIS and tower, and overfly the windsock to confirm the wind before landing.",
+            "source": "similar report",
+            "cited_acns": [
+              2108074
+            ]
+          },
+          {
+            "idea": "Avoid slow approach speeds in crosswinds, use adequate crosswind correction inputs, and consider fatigue as a contributor.",
+            "source": "similar report",
+            "cited_acns": [
+              2097517
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 1
+      },
+      {
+        "acn": 2291282,
+        "incident_date": "2025-09",
+        "summary": "On the sixth skydiving load of the day, the pilot felt short of breath at about 8,000 ft MSL and dismissed it as a lingering illness; at 9,500 ft MSL they became clammy, nauseous and began losing vision, ordered the four jumpers to bail out, and lost consciousness for about 35 seconds in a dive. With only partial consciousness and severely tunneled vision, the pilot landed on an unintended runway and veered off it, and the cause was later identified as carbon monoxide poisoning.",
+        "fixes": [
+          {
+            "idea": "When an in-flight problem threatens the aircraft, get the jumpers out immediately so they are clear if the situation gets worse.",
+            "source": "similar report",
+            "cited_acns": [
+              2258684,
+              2039768
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 1
+      }
+    ]
+  },
+  {
+    "family": "Ground Incursion",
+    "plain_name": "On a runway or taxiway without permission",
+    "means": "An aircraft, vehicle or person entered a runway, taxiway or ramp without clearance.",
+    "share_2024": 5.88,
+    "ci_low_2024": 5.21,
+    "ci_high_2024": 6.64,
+    "share_2025": 5.21,
+    "ci_low_2025": 4.61,
+    "ci_high_2025": 5.88,
+    "change_points": -0.67,
+    "p_value": 0.1658415042471263,
+    "significant": false,
+    "coding_sensitive": false,
+    "reports": [
+      {
+        "acn": 2237891,
+        "incident_date": "2025-05",
+        "summary": "An aircraft given a hold short of Runway XXL on Taxiway 1, with a correct readback, failed to make its turn and headed toward Runway XYR while traffic was departing; the tower could not reach it and broadcast the hold short on all active frequencies. The aircraft eventually stopped and was found on tower frequency, and the controller warns that pilot non-compliance is becoming common and is going unaddressed.",
+        "fixes": [
+          {
+            "idea": "Hold pilots accountable for not following ATC instructions, so their performance is addressed before a high-energy runway collision occurs.",
+            "source": "reporter",
+            "cited_acns": [
+              2237891
+            ]
+          },
+          {
+            "idea": "Stop the complacency and reluctance to file MORs (Mandatory Occurrence Reports) for pilot deviations and unsafe events.",
+            "source": "reporter",
+            "cited_acns": [
+              2237891
+            ]
+          },
+          {
+            "idea": "Allow controllers to give warnings, or brasher warnings, to aircraft that do not comply with hold-short instructions, so pilots do not become complacent and word gets around.",
+            "source": "similar report",
+            "cited_acns": [
+              2201604,
+              2207770
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 3
+      },
+      {
+        "acn": 2259302,
+        "incident_date": "2025-06",
+        "summary": "A pilot landed at AVX (Catalina) during the attended hours published in the A/FD but was told the airport was closed, because the actual hours differed from the published ones and no NOTAM announced the change. The reporter noted that the airport's unusual rule prohibiting operations when unattended, together with an attendant who has another job, makes its published hours confusing and hard to rely on.",
+        "fixes": [
+          {
+            "idea": "Issue a NOTAM giving the accurate current hours of operation whenever the airport's hours change.",
+            "source": "reporter",
+            "cited_acns": [
+              2259302
+            ]
+          },
+          {
+            "idea": "Encourage the airport to publish the same correct open hours in every source, with no ambiguity.",
+            "source": "reporter",
+            "cited_acns": [
+              2259302
+            ]
+          },
+          {
+            "idea": "Update the A/FD to show AVX's actual closing time, or issue a NOTAM, because pilots can easily gloss over the airport remarks section.",
+            "source": "similar report",
+            "cited_acns": [
+              2013256
+            ]
+          },
+          {
+            "idea": "Read the A/FD airport remarks closely, including attended hours and the UTC-to-local conversion during daylight saving time, before flying to an airport with unique rules.",
+            "source": "similar report",
+            "cited_acns": [
+              2013256
+            ]
+          },
+          {
+            "idea": "Airport personnel should give more notice when filing NOTAMs and stay aware of aircraft that may not have been informed. Pilots can query airport personnel on frequency about closures when the tower is closed.",
+            "source": "similar report",
+            "cited_acns": [
+              2140916
+            ]
+          },
+          {
+            "idea": "Make sure NOTAMs appear consistently across all NOTAM sources and in dispatch paperwork.",
+            "source": "similar report",
+            "cited_acns": [
+              2154447
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 1
+      },
+      {
+        "acn": 2278225,
+        "incident_date": "2025-08",
+        "summary": "A pilot at a non-towered airport announced taking the active runway and began the takeoff roll, when a tour helicopter reported being at taxiway 1 and immediately announced crossing the runway. The pilot rejected the takeoff to avoid the crossing helicopter.",
+        "fixes": [
+          {
+            "idea": "The reporter called for automated systems to help prevent runway incursions caused by human error as airspace gets busier.",
+            "source": "similar report",
+            "cited_acns": [
+              2166040
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 2
+      },
+      {
+        "acn": 2284133,
+        "incident_date": "2025-09",
+        "summary": "A pilot cleared for departure from Runway 27L was told by ATC of only one aircraft on a 10-mile final, with no mention of any other traffic. After departing, the pilot found that a second aircraft, not visible beforehand, had been on short final, and that aircraft side-stepped once it saw the departing aircraft on the runway.",
+        "fixes": [
+          {
+            "idea": "Controllers can use the radar display to help sequence and locate pattern traffic, but transponder data may be unreliable or drop out. They should not rely on it alone when they cannot see the approach end of the runway from the tower.",
+            "source": "similar report",
+            "cited_acns": [
+              2282617
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 2
+      },
+      {
+        "acn": 2285285,
+        "incident_date": "2025-09",
+        "summary": "At night after landing on Runway XXR, the crew was told to expedite to exit Taxiway 1 near the runway end, but the pilot misidentified the exit, rolled past it, and exited at Taxiway 2 while the following aircraft was sent around. The reporter named night conditions as the main factor and noted Tower apparently did not realize they had used Taxiway 2.",
+        "fixes": [
+          {
+            "idea": "At night, tell Tower the aircraft can exit at an earlier taxiway and accept a longer taxi, rather than expediting to a distant exit.",
+            "source": "reporter",
+            "cited_acns": [
+              2285285
+            ]
+          },
+          {
+            "idea": "Recognize that expediting and hunting for an exit at night is harder than in daytime, and plan for it.",
+            "source": "reporter",
+            "cited_acns": [
+              2285285
+            ]
+          },
+          {
+            "idea": "Tower should give the expected runway exit together with the landing clearance, and should not change it late in the rollout without a real safety need.",
+            "source": "similar report",
+            "cited_acns": [
+              2127348,
+              1970251
+            ]
+          },
+          {
+            "idea": "When visibility or conditions make a planned turn unsafe, abandon it and take another route rather than forcing it.",
+            "source": "similar report",
+            "cited_acns": [
+              2109390
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 3
+      }
+    ]
+  },
+  {
+    "family": "Inflight Event / Encounter",
+    "plain_name": "Trouble in the air",
+    "means": "Something went wrong during flight, from bad weather to losing control.",
+    "share_2024": 27.37,
+    "ci_low_2024": 26.04,
+    "ci_high_2024": 28.75,
+    "share_2025": 27.9,
+    "ci_low_2025": 26.63,
+    "ci_high_2025": 29.2,
+    "change_points": 0.53,
+    "p_value": 0.5803693974981525,
+    "significant": false,
+    "coding_sensitive": false,
+    "reports": [
+      {
+        "acn": 2213754,
+        "incident_date": "2025-02",
+        "summary": "While practicing training maneuvers near ZZZ airport, the pilot intended to stay above 1,200 ft AGL but descended to about 700-800 ft AGL, below regulatory minimums. Recognizing the error, the pilot exited the area, climbed, and returned to the home airport.",
+        "fixes": [
+          {
+            "idea": "Avoid debriefing or discussing a previous maneuver while setting up a new one, especially a low-altitude maneuver, and pay close attention to altitude during the setup.",
+            "source": "similar report",
+            "cited_acns": [
+              2110238
+            ]
+          },
+          {
+            "idea": "On noticing a descent below the planned altitude, turn away from built-up areas and climb right away before resuming the maneuver.",
+            "source": "similar report",
+            "cited_acns": [
+              2110238
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 2
+      },
+      {
+        "acn": 2228383,
+        "incident_date": "2025-04",
+        "summary": "A controller told Aircraft X at FL100, about 50nm south of BDN, to expect a visual approach, then turned attention to printed GIs and arrival strips; on looking back, MSAW was alerting and the aircraft was descending through 093 in a 091 MIA. The controller issued a low altitude alert and a climb, the aircraft bottomed at about 084 before climbing back to 100, and a possible pilot deviation was issued.",
+        "fixes": [
+          {
+            "idea": "Expect unfamiliar pilots in unfamiliar aircraft to do unexpected things, and monitor them accordingly.",
+            "source": "similar report",
+            "cited_acns": [
+              2159860
+            ]
+          }
+        ],
+        "causes": [
+          {
+            "idea": "Task saturation from other duties reduced scope watching and let an MSAW alert go unnoticed; the reporter named this as a contributing cause.",
+            "source": "similar report",
+            "cited_acns": [
+              2090112
+            ]
+          }
+        ],
+        "hidden": 3
+      },
+      {
+        "acn": 2266200,
+        "incident_date": "2025-07",
+        "summary": "The reporter encountered GPS interference while transiting the Sofia (LBSR), Istanbul (LTBB), Ankara (LTAA), Tbilisi (UDDD), Baku (UBBA) and Ashgabat (UTAA) FIRs. The report gives no further detail on the effects, crew actions or outcome.",
+        "fixes": [],
+        "causes": [],
+        "hidden": 0
+      },
+      {
+        "acn": 2279046,
+        "incident_date": "2025-08",
+        "summary": "A hot air balloon pilot flying solo on a VFR flight in 6 mph winds landed the basket on a street, and the envelope draped over a power line and then caught on a light. There were no injuries and no property damage or power loss; personnel removed the envelope and reset a breaker within 10 minutes, and the envelope sustained a minor 6-foot tear.",
+        "fixes": [],
+        "causes": [],
+        "hidden": 1
+      },
+      {
+        "acn": 2284602,
+        "incident_date": "2025-09",
+        "summary": "An A320-family crew departed DFW-bound late after the captain refused to move the aircraft until an incorrectly applied seat-belt MEL deferral (wrong seat blocked, missing/incorrect INOP placard, bad balancing entries) was corrected. On arrival near DFW at Flaps 1 and 210 kts, the aircraft encountered a microburst outflow that caused a flap overspeed and uncommanded climb, which led to a TCAS RA with a company aircraft before a visual approach and landing on 13R.",
+        "fixes": [
+          {
+            "idea": "Maintenance must accurately complete MEL deferral procedures, including correct seat blocking, balancing entries, and placarding, to avoid delays and downstream risk.",
+            "source": "reporter",
+            "cited_acns": [
+              2284602
+            ]
+          },
+          {
+            "idea": "Act more quickly to alter course away from suspected microburst weather, disconnecting and turning away even if unable to get a word in with ATC.",
+            "source": "reporter",
+            "cited_acns": [
+              2284602
+            ]
+          },
+          {
+            "idea": "Put more emphasis in training on meteorological factors and weather radar depictions, such as U-shaped cells indicating severe weather and how far microburst effects can reach.",
+            "source": "reporter",
+            "cited_acns": [
+              2284602
+            ]
+          },
+          {
+            "idea": "Consider use of speed brakes to limit airspeed gain during an overspeed encounter.",
+            "source": "reporter",
+            "cited_acns": [
+              2284602
+            ]
+          },
+          {
+            "idea": "When near a microburst, have the pilot monitoring tell ATC an immediate heading away from the weather is needed, and broadcast the encounter so other aircraft are not sent through it.",
+            "source": "similar report",
+            "cited_acns": [
+              2077850
+            ]
+          },
+          {
+            "idea": "Give a wider margin to convective weather, recognize and initiate windshear recovery earlier, and notify ATC as soon as possible when deviating.",
+            "source": "similar report",
+            "cited_acns": [
+              1985714
+            ]
+          },
+          {
+            "idea": "Extend speed brakes and bring thrust to idle to control a sudden overspeed, while ensuring speed brakes are retracted afterward.",
+            "source": "similar report",
+            "cited_acns": [
+              1985714,
+              2279951
+            ]
+          },
+          {
+            "idea": "Request holding to evaluate current weather rather than feeling pressured to beat it, and trust onboard radar and visual cues over ATC weather reports.",
+            "source": "similar report",
+            "cited_acns": [
+              2279951,
+              2207513
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 2
+      }
+    ]
+  },
+  {
+    "family": "No Specific Anomaly Occurred",
+    "plain_name": "Nothing went wrong, but someone was worried",
+    "means": "The reporter flagged an unsafe situation before anything happened.",
+    "share_2024": 1.18,
+    "ci_low_2024": 0.89,
+    "ci_high_2024": 1.55,
+    "share_2025": 1.41,
+    "ci_low_2025": 1.11,
+    "ci_high_2025": 1.79,
+    "change_points": 0.23,
+    "p_value": 0.33550247176969683,
+    "significant": false,
+    "coding_sensitive": false,
+    "reports": [
+      {
+        "acn": 2209458,
+        "incident_date": "2025-02",
+        "summary": "While landing on Runway 19L as pilot flying, the reporter received repeated Tower traffic calls about a helicopter crossing to an FBO but never saw it, and during the flare saw the helicopter over the middle of the runway right in the go-around path. The reporter felt ATC gave the helicopter priority and left the crew with only unsafe go-around options on short final.",
+        "fixes": [
+          {
+            "idea": "The pilot not flying should state explicitly 'traffic NOT in sight' when the crew does not have the traffic.",
+            "source": "reporter",
+            "cited_acns": [
+              2209458
+            ]
+          },
+          {
+            "idea": "ATC should not create traffic conflicts for aircraft on short final, and should have told the helicopter to remain east of Runway 19L until the landing was assured.",
+            "source": "reporter",
+            "cited_acns": [
+              2209458
+            ]
+          },
+          {
+            "idea": "Landing, less maneuverable and lower-altitude traffic should get priority over helicopters crossing the airport.",
+            "source": "reporter",
+            "cited_acns": [
+              2209458
+            ]
+          },
+          {
+            "idea": "ATC should advise pilots of helicopter positions in time to keep them separated.",
+            "source": "similar report",
+            "cited_acns": [
+              1981001
+            ]
+          }
+        ],
+        "causes": [
+          {
+            "idea": "Pilots should understand that an airplane has the right of way over a more maneuverable aircraft such as a helicopter.",
+            "source": "similar report",
+            "cited_acns": [
+              2085548
+            ]
+          }
+        ],
+        "hidden": 3
+      },
+      {
+        "acn": 2210043,
+        "incident_date": "2025-01",
+        "summary": "A pilot describes SFO parallel visual approaches to 28L/28R where Approach Control routinely pairs aircraft so closely that they fly wingtip to wingtip from the FAF to landing, which risks TCAS RAs, loss of separation in overshooting winds, and heavy crew distraction. The reporter calls this a normalization of deviance and notes that the new 28R approach reduces RAs by delaying the final intercept to about 500 feet, but does nothing about the collision risk from overshoots.",
+        "fixes": [
+          {
+            "idea": "ATC should again provide the minimum 1/4 mile lateral (stagger) separation between paired aircraft that the old parallel visual approach plate called for, instead of vectoring and adjusting speeds to put them as close together as possible.",
+            "source": "reporter",
+            "cited_acns": [
+              2210043
+            ]
+          },
+          {
+            "idea": "The new 28R approach design should be reconsidered, because its late (~500 ft) intercept abeam 28L traffic leaves overshooting winds as an unmitigated mid-air collision risk.",
+            "source": "reporter",
+            "cited_acns": [
+              2210043
+            ]
+          },
+          {
+            "idea": "The crew briefed the threat of the parallel traffic and the crosswind, stayed strictly on the 28L centerline and briefly flew left of centerline for extra margin, and held the assigned speed longer to try to build in-trail stagger. The reporter also questioned ATC's speed assignment, which reduced the stagger.",
+            "source": "similar report",
+            "cited_acns": [
+              2027803
+            ]
+          },
+          {
+            "idea": "A captain identified the RNAV course intercept on the 28L Tip Toe visual as causing overshoots, said overshoots never happened when intercepting the localizer, and refused to fly the RNAV version.",
+            "source": "similar report",
+            "cited_acns": [
+              2007673
+            ]
+          }
+        ],
+        "causes": [
+          {
+            "idea": "Wingtip-to-wingtip flying on the final segment should stop being accepted as normal and should not happen at all.",
+            "source": "reporter",
+            "cited_acns": [
+              2210043
+            ]
+          },
+          {
+            "idea": "Crews selected TA-only or followed company guidance (SFO 10-7A page) to mitigate nuisance RAs from parallel traffic at night.",
+            "source": "similar report",
+            "cited_acns": [
+              2027803,
+              2161080
+            ]
+          },
+          {
+            "idea": "One reporter suspected that the other aircraft being in TA-only mode caused their descending RA near the ground, and said full TA/RA mode would have given a level-off or climb with more margin.",
+            "source": "similar report",
+            "cited_acns": [
+              2137320
+            ]
+          }
+        ],
+        "hidden": 1
+      },
+      {
+        "acn": 2215710,
+        "incident_date": "2025-02",
+        "summary": "An oceanic controller working combined sectors 5 and 6 with about 30 aircraft was distracted by crowds and unrelated conversations in the control room after HR emailed staff asking what they did last week, with a short reply deadline. The commotion caused the controller to turn away from the sector, and they stayed on position for two hours without a break because colleagues who could have relieved them were busy answering the email.",
+        "fixes": [
+          {
+            "idea": "HR, OPM and agency leadership should not send unnecessary emails that cause confusion, concern and distraction from air traffic control priorities.",
+            "source": "reporter",
+            "cited_acns": [
+              2215710
+            ]
+          },
+          {
+            "idea": "The control room should be kept a sterile environment, free of crowds and conversations unrelated to air traffic control, because of the safety-critical work done there.",
+            "source": "reporter",
+            "cited_acns": [
+              2215710
+            ]
+          },
+          {
+            "idea": "A CIC used a rest plan that limited time on position during complex traffic, and said that with more staff they would assign a handoff controller as well as a trainer.",
+            "source": "similar report",
+            "cited_acns": [
+              1999997
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 2
+      },
+      {
+        "acn": 2219208,
+        "incident_date": "2025-03",
+        "summary": "During blizzard IROPS, a first officer's flight was delayed by a flap/stall test maintenance issue, gate deicing, and an APU shutdown attributed to anti-ice fluid ingestion, after which the crew refused the aircraft and a gate agent nearly caused a slide deployment by opening an armed door. After closing out 7.5 hours late and landing at ZZZ1 exhausted, missing radio calls and irritable, the reporter called in fatigued and was released from duty.",
+        "fixes": [
+          {
+            "idea": "The reporter recognized fatigue from the extended blizzard day (missed radio calls and switches, irritability) and called in fatigued, asking for a hotel with a report time allowing a full circadian night of sleep rather than continuing, even as a deadhead passenger.",
+            "source": "reporter",
+            "cited_acns": [
+              2219208
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 6
+      },
+      {
+        "acn": 2240997,
+        "incident_date": "2025-05",
+        "summary": "The reporter warns that ATC communication failures at EWR pose a grave midair collision risk because FAA regulations and the company FOM address aircraft radio failures, not ATC equipment failures affecting many aircraft at once. They argue the FOM guidance to contact Dispatch via ACARS and to hold at PATRN or KILMA is unrealistic at low altitude with multiple aircraft, especially since the ILS 22L, ILS 4R and Stadium Visual 29 approaches depict no hold or procedure turn.",
+        "fixes": [
+          {
+            "idea": "Company management should provide better guidance or establish new protocols specifically for ATC equipment communication failures affecting multiple aircraft, rather than relying on existing aircraft-radio-failure procedures.",
+            "source": "reporter",
+            "cited_acns": [
+              2240997
+            ]
+          },
+          {
+            "idea": "The FOM procedure should not rely on contacting Dispatch through ACARS for aircraft below 10,000 feet that have been vectored for an approach.",
+            "source": "reporter",
+            "cited_acns": [
+              2240997
+            ]
+          },
+          {
+            "idea": "The lost-communication procedure should account for the lack of a depicted hold or procedure turn on the EWR ILS 22L, ILS 4R and Stadium Visual 29 approaches, and for several aircraft holding at the same fix and altitude.",
+            "source": "reporter",
+            "cited_acns": [
+              2240997
+            ]
+          }
+        ],
+        "causes": [],
+        "hidden": 0
+      }
+    ]
+  }
+]

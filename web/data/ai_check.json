@@ -1,0 +1,3464 @@
+{
+  "ideas": [
+    {
+      "family": "ATC Issue",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "ATC Issue",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "ATC Issue",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "reporter",
+      "supported": "partly",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "reporter",
+      "supported": "partly",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "reporter",
+      "supported": "partly",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Airspace Violation",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Conflict",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Conflict",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Conflict",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Conflict",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Conflict",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Conflict",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Conflict",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "reporter",
+      "supported": "partly",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Altitude",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Speed",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "reporter",
+      "supported": "partly",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Excursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Ground Incursion",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "no",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "partly",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "reporter",
+      "supported": "partly",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "yes",
+      "shown": false
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "similar report",
+      "supported": "yes",
+      "relevant": "no",
+      "actionable": "no",
+      "shown": false
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "source": "reporter",
+      "supported": "yes",
+      "relevant": "yes",
+      "actionable": "yes",
+      "shown": true
+    }
+  ],
+  "totals_by_source": {
+    "reporter": {
+      "ideas": 98,
+      "shown": 84,
+      "fixes": 74,
+      "causes": 10,
+      "hidden": 14
+    },
+    "similar report": {
+      "ideas": 330,
+      "shown": 171,
+      "fixes": 163,
+      "causes": 8,
+      "hidden": 159
+    }
+  },
+  "model_comparison": {
+    "reports": 10,
+    "rule": "supported = yes and relevant = yes",
+    "models": [
+      {
+        "dataset": "sample",
+        "model": "claude-haiku-5-5",
+        "ideas": 30,
+        "strict_passes": 14,
+        "rate": 46.67
+      },
+      {
+        "dataset": "sample-opus",
+        "model": "claude-opus-5-5",
+        "ideas": 53,
+        "strict_passes": 25,
+        "rate": 47.17
+      }
+    ]
+  }
+}
