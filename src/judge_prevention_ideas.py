@@ -2,7 +2,7 @@
 
 Three steps, run in this order:
 
-  judge    grade every row of results/prevention_ideas_review.csv
+  judge    grade the review sheet, or finish grading one left part-done
   sample   draw 10 rows for me to grade by hand, with no verdicts shown
   compare  read my filled sample and count how often we agree
 
@@ -10,6 +10,11 @@ The point of the third step is that a model grading a model's work is not
 evidence on its own. The hand-graded sample is the only thing here that says
 whether the judge can be believed, so the sample is drawn from the review
 sheet rather than from the judge's output, and it never shows its verdicts.
+
+The judge step is safe to stop and restart. Each verdict is saved the moment
+it arrives, and a rerun grades only the ideas that are not in the judged file
+yet, so a run cut short by spent credits or a dropped connection loses nothing
+but the one idea it was waiting on.
 
 Reads the database; writes only to results/.
 """
@@ -19,6 +24,8 @@ import json
 import random
 import sys
 from pathlib import Path
+
+import anthropic
 
 from find_similar_reports import fetch_reports
 from generate_prevention_ideas import (
@@ -249,7 +256,7 @@ def write_rows(path, rows):
             writer.writerow({column: row.get(column, "") for column in columns})
 
 
-def confirm_before_spending(questions, judged_file):
+def confirm_before_spending(questions, judged_file, already_graded=0):
     """Show what grading will send and cost, and wait for a typed y.
 
     The input estimate is measured from the questions themselves, which are
@@ -271,8 +278,10 @@ def confirm_before_spending(questions, judged_file):
     print()
     print("about to send:")
     print(f"  {len(questions)} ideas, one request each")
+    if already_graded:
+        print(f"  skipping {already_graded} already graded, which cost nothing")
     print(f"  model {MODEL}, effort {EFFORT}")
-    print(f"  writing to {judged_file}")
+    print(f"  {'adding to' if already_graded else 'writing to'} {judged_file}")
     print()
     print(
         f"estimated {input_tokens:,} input tokens and {output_tokens:,} output tokens"
@@ -294,38 +303,159 @@ def confirm_before_spending(questions, judged_file):
     return answer == "y"
 
 
-def run_judge(paths):
-    """Grade every row of the review sheet and save the verdicts."""
+def start_judged_file(path, columns):
+    """Create the judged file with its header row, unless it is already there.
+
+    Writing the header before any verdict arrives is what makes the file
+    readable at every moment of a run, instead of only after the last row.
+    """
+    path.parent.mkdir(exist_ok=True)
+    if path.exists():
+        return
+    with open(path, "w", encoding="utf-8", newline="") as handle:
+        csv.DictWriter(handle, fieldnames=columns).writeheader()
+
+
+def append_judged_row(path, columns, row):
+    """Add one graded row to the judged file and close it again.
+
+    Opened and closed around the single row on purpose: a run that is killed
+    between two ideas then has every grade it paid for already on disk, with
+    no half-written row and nothing waiting in a buffer.
+    """
+    with open(path, "a", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore")
+        writer.writerow({column: row.get(column, "") for column in columns})
+
+
+def load_graded_so_far(judged_file, columns, rows):
+    """Read the verdicts an earlier run saved, so they are not paid for twice.
+
+    Returns an empty list when there is no file yet. Anything that cannot be
+    matched up with this review sheet is refused rather than worked around:
+    two different runs sharing one file would make every number in it
+    meaningless, and that is worse than having to move a file aside.
+    """
+    if not judged_file.exists():
+        return []
+
+    with open(judged_file, encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        found_columns = reader.fieldnames or []
+        existing = list(reader)
+
+    if found_columns != columns:
+        raise ValueError(
+            f"{judged_file} has the columns {found_columns}, but this review "
+            f"sheet needs {columns}. Move the old file aside before grading."
+        )
+    if len(existing) > len(rows):
+        raise ValueError(
+            f"{judged_file} holds {len(existing)} rows but the review sheet "
+            f"has only {len(rows)}. Move the old file aside before grading."
+        )
+
+    # Grading runs in review-sheet order and stops at the first failed call,
+    # so a saved file always holds rows 1..N with no gaps. Checking that here
+    # is what lets the rest of the run simply append and still come out in
+    # the right order.
+    for position, graded_row in enumerate(existing, start=1):
+        if graded_row["row_number"] != str(position):
+            raise ValueError(
+                f"{judged_file} has row {graded_row['row_number']} where row "
+                f"{position} belongs. Grading always runs in order, so a gap "
+                "means the file was edited by hand. Move it aside and start "
+                "again."
+            )
+        review_row = rows[position - 1]
+        if (
+            graded_row["idea"] != review_row["idea"]
+            or graded_row["query_acn"] != str(review_row["query_acn"])
+        ):
+            raise ValueError(
+                f"row {position} of {judged_file} is a different idea "
+                f"from row {position} of the review sheet, so the two files "
+                "come from different runs. Move the old judged file aside "
+                "before grading."
+            )
+
+    return existing
+
+
+def run_judge(paths, dataset):
+    """Grade the ideas that are not graded yet, saving each verdict at once.
+
+    Every graded row is appended to the judged file as soon as it comes back,
+    so a run that stops partway keeps everything it has paid for. A rerun
+    reads that file, skips the rows already in it, and sends only the rest.
+    """
     rows = load_review_rows(paths["review"])
-    narratives = load_query_narratives(rows)
+
+    # Worked out from the whole review sheet rather than from the graded rows,
+    # because the header has to be written before the first verdict exists.
+    columns = columns_for(rows)
+
+    graded_so_far = load_graded_so_far(paths["judged"], columns, rows)
+    already_done = {row["row_number"] for row in graded_so_far}
+    remaining = [row for row in rows if str(row["row_number"]) not in already_done]
+
+    if graded_so_far:
+        print()
+        print(
+            f"{len(graded_so_far)} of {len(rows)} ideas are already graded in "
+            f"{paths['judged']}"
+        )
+
+    if not remaining:
+        print("nothing left to grade. Nothing was sent and nothing was written.")
+        print_judge_totals(graded_so_far)
+        print_family_totals(graded_so_far)
+        return
+
+    narratives = load_query_narratives(remaining)
 
     # Built before anything is sent, so the estimate below is measured from
     # the real text rather than guessed at.
     questions = [
-        build_question(row, narratives.get(int(row["query_acn"]), "")) for row in rows
+        build_question(row, narratives.get(int(row["query_acn"]), ""))
+        for row in remaining
     ]
 
-    if not confirm_before_spending(questions, paths["judged"]):
-        print("stopped. Nothing was sent and no file was written.")
+    if not confirm_before_spending(questions, paths["judged"], len(graded_so_far)):
+        print("stopped. Nothing was sent and the judged file is unchanged.")
         return
 
     client = make_client()
+    start_judged_file(paths["judged"], columns)
 
-    judged = []
-    failures = 0
+    judged = list(graded_so_far)
     input_tokens = 0
     output_tokens = 0
+    stopped_early = ""
 
     print()
-    print(f"grading {len(rows)} ideas with {MODEL}, effort {EFFORT}")
-    for row, question in zip(rows, questions):
-        verdicts, usage, problem = ask_judge(client, question)
+    print(f"grading {len(remaining)} ideas with {MODEL}, effort {EFFORT}")
+    for row, question in zip(remaining, questions):
+        try:
+            verdicts, usage, problem = ask_judge(client, question)
+        except KeyboardInterrupt:
+            stopped_early = "stopped by Ctrl-C"
+            break
+        except anthropic.APIError as error:
+            # Out of credits, a dropped connection, a bad key: the row was
+            # never answered, so nothing is written for it and the next run
+            # will ask for it again.
+            stopped_early = f"the API call failed: {error}"
+            break
+
         input_tokens += usage["input_tokens"]
         output_tokens += usage["output_tokens"]
 
         judged_row = dict(row)
         if verdicts is None:
-            failures += 1
+            # The call was answered and billed, but the answer is unusable.
+            # It is still saved, with the problem in place of a reason, so a
+            # rerun does not quietly pay for it a second time.
             for column in VERDICT_COLUMNS:
                 judged_row[column] = ""
             judged_row["reason"] = problem
@@ -338,12 +468,12 @@ def run_judge(paths):
                 f"{column}={verdicts[column]}" for column in VERDICT_COLUMNS
             )
             print(f"  row {row['row_number']:>2}  {row['list']:<8} {marks}")
+
+        append_judged_row(paths["judged"], columns, judged_row)
         judged.append(judged_row)
 
-    write_rows(paths["judged"], judged)
     print()
-    print(f"wrote {paths['judged']} with {len(judged)} rows, {failures} ungraded")
-    print(f"{input_tokens:,} input tokens, {output_tokens:,} output tokens")
+    print(f"{input_tokens:,} input tokens, {output_tokens:,} output tokens this run")
     prices = MODEL_PRICES_PER_MILLION.get(MODEL)
     if prices is not None:
         spent = (
@@ -351,6 +481,19 @@ def run_judge(paths):
             + output_tokens / 1_000_000 * prices["output"]
         )
         print(f"about ${spent:.2f} at list prices")
+
+    if stopped_early:
+        print()
+        print(stopped_early)
+        print(f"{len(judged)} of {len(rows)} ideas are graded and saved in {paths['judged']}")
+        print(f"{len(rows) - len(judged)} left. Resume with:")
+        print(f"  .venv\\Scripts\\python src\\judge_prevention_ideas.py judge {dataset}")
+        # No totals here: this run did not finish, so counting its verdicts
+        # would read like a result when it is a part of one.
+        return
+
+    ungraded = sum(1 for row in judged if not row.get("supported"))
+    print(f"wrote {paths['judged']} with {len(judged)} rows, {ungraded} ungraded")
     print_judge_totals(judged)
     print_family_totals(judged)
 
@@ -429,7 +572,7 @@ def print_family_totals(rows):
     )
 
 
-def run_sample(paths):
+def run_sample(paths, dataset):
     """Draw rows for hand grading, with the verdict columns left empty."""
     human_sample_file = paths["human_sample"]
     if human_sample_file.exists():
@@ -476,7 +619,7 @@ def normalize_verdict(value, column):
     return cleaned
 
 
-def run_compare(paths):
+def run_compare(paths, dataset):
     """Count how often my verdicts and the judge's verdicts match."""
     for path in (paths["judged"], paths["human_sample"]):
         if not path.exists():
@@ -543,6 +686,8 @@ def run_compare(paths):
     print_family_totals(list(judged.values()))
 
 
+# All three take (paths, dataset) so one line can dispatch any of them. Only
+# the judge uses the name, to print the command that resumes it.
 STEPS = {"judge": run_judge, "sample": run_sample, "compare": run_compare}
 
 if __name__ == "__main__":
@@ -556,7 +701,8 @@ if __name__ == "__main__":
             + "] [" + " | ".join(sorted(DATASETS)) + "]"
         )
         print()
-        print("  judge    grade every idea in the review sheet with Claude")
+        print("  judge    grade the review sheet with Claude, skipping rows")
+        print("           already graded, so a stopped run can be resumed")
         print("  sample   draw 10 rows for you to grade by hand")
         print("  compare  count how often your verdicts match the judge's")
         print()
@@ -566,4 +712,4 @@ if __name__ == "__main__":
         sys.exit(1)
 
     print(f"dataset {dataset}")
-    STEPS[step](paths_for(dataset))
+    STEPS[step](paths_for(dataset), dataset)
