@@ -1,0 +1,128 @@
+/*
+ * The design system, as defined in DESIGN.md at the repository root.
+ *
+ * Every colour, size and spacing step the site uses is declared here. No
+ * component invents one. If a choice is not covered, DESIGN.md says to pick
+ * the quieter option and write the rule down.
+ */
+
+:root {
+  /* Colour. The comments are the meanings DESIGN.md gives each value. */
+  --paper: #f4f5f2;        /* page background */
+  --ink: #17191a;          /* main text */
+  --ink-2: #484d50;        /* secondary text */
+  --ink-3: #5c6266;        /* labels, captions, axis text */
+  --rule: #d5d8d2;         /* section dividers */
+  --rule-light: #e3e5e0;   /* row dividers */
+  --rule-dark: #26292b;    /* dividers on the dark header and footer */
+  --amber-text: #8a5200;   /* text for "changed" on paper */
+  --amber-mark: #b06f00;   /* dots, bars and lines for "changed" on paper */
+  --amber-bright: #ffb000; /* only on dark: alert display, primary button */
+  --dark: #101213;         /* header and footer */
+  --bezel: #1c1f20;        /* alert display frame */
+  --screen: #08090a;       /* alert display screen */
+  --on-dark: #edefeb;      /* text on dark */
+  --on-dark-2: #b3b9b4;    /* secondary text on dark */
+  --grey-mark: #9aa09b;    /* "no real change" bars */
+  --empty: #dde0da;        /* empty cells, chart tracks */
+
+  /* Spacing: a 4px base, and only these steps. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-22: 88px;
+
+  /* Shape. */
+  --radius-button: 2px;
+  --radius-panel: 4px;
+  --radius-bezel: 10px;
+
+  /* Layout. */
+  --content-max: 1200px;
+  --page-padding: 40px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-padding: 20px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Anchor links land below the sticky-free header without hiding a heading. */
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-public-sans), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  /* DESIGN.md: numbers in tables, charts and stats use tabular figures.
+     Setting it on the body keeps a figure the same width everywhere. */
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+figure {
+  margin: 0;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--amber-text);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--amber-mark);
+  outline-offset: 3px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Browser surfaces, taken from the palette rather than left to the browser. */
+::selection {
+  background: var(--amber-bright);
+  color: var(--ink);
+}
+
+/* The one wrapper every section shares: 1200px wide, 40px of side padding. */
+.pageWidth {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding-inline: var(--page-padding);
+}

@@ -1,0 +1,70 @@
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12) var(--space-16);
+  padding: 72px 0 var(--space-16);
+}
+
+.copy {
+  flex: 1 1 460px;
+  min-width: 0;
+}
+
+.headline {
+  font-size: 52px;
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  /* Keeps the last line of the headline from stranding a single word. */
+  text-wrap: balance;
+}
+
+.standfirst {
+  /* More space above a heading than below it, and a measure short enough
+     to read: about 60 characters at this size. */
+  margin-top: var(--space-6);
+  max-width: 520px;
+  color: var(--on-dark-2);
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  /* DESIGN.md: 48px minimum for the main call to action. */
+  min-height: 48px;
+  margin-top: 36px;
+  padding-inline: 22px;
+  border-radius: var(--radius-button);
+  background: var(--amber-bright);
+  /* DESIGN.md: the primary button is amber on dark, with ink text. */
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cta:hover {
+  /* The button is already the brightest thing on the header, so it does not
+     change colour; the underline is the whole hover state. */
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    padding-top: var(--space-12);
+  }
+
+  .headline {
+    /* 52px would break mid-word at 390px wide. */
+    font-size: 38px;
+    line-height: 1.1;
+  }
+
+  .standfirst {
+    font-size: 17px;
+  }
+}

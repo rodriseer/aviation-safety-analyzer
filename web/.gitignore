@@ -1,0 +1,9 @@
+# Installed packages: rebuilt by running "npm install" in this folder.
+node_modules/
+
+# Next.js build output and the static export it writes.
+.next/
+out/
+
+# Written by Next.js on first run; not hand-edited.
+next-env.d.ts

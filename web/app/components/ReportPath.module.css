@@ -1,0 +1,27 @@
+.strip {
+  border-top: 1px solid var(--rule-dark);
+  padding: 28px 0 var(--space-12);
+}
+
+.heading {
+  color: var(--on-dark);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.steps {
+  list-style: none;
+  margin-top: var(--space-4);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 20px var(--space-8);
+  color: var(--on-dark-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.number {
+  color: var(--amber-bright);
+  font-weight: 700;
+}

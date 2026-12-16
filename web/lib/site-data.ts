@@ -1,0 +1,112 @@
+/**
+ * The only place the website reads data.
+ *
+ * Every file here is read from web/data/, which src/export_site_data.py
+ * writes from the analysis results. Nothing is computed from the reports
+ * themselves, so a number on the site cannot drift away from a number in
+ * results/.
+ *
+ * These functions use the file system, so they only run while the site is
+ * being built. That is on purpose: the finished site is plain HTML and has
+ * no server to call.
+ */
+
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+/** One of the 14 anomaly families, as families.json stores it. */
+export type Family = {
+  /** NASA's own label, e.g. "Deviation / Discrepancy - Procedural". */
+  family: string;
+  /** The plain English name shown to readers first. */
+  plain_name: string;
+  means: string;
+  /** Percent of 2024 reports that mentioned this family. */
+  share_2024: number;
+  /** Percent of 2025 reports that mentioned this family. */
+  share_2025: number;
+  /** share_2025 minus share_2024, in percentage points. */
+  change_points: number;
+  p_value: number;
+  /** True when the change beat chance after the Bonferroni correction. */
+  significant: boolean;
+  /** True when NASA's tagging change makes this family untrustworthy to compare. */
+  coding_sensitive: boolean;
+};
+
+/** One year of the escape slide keyword count. */
+export type SlideYear = {
+  year: number;
+  /** Every report in that year. */
+  reports: number;
+  /** How many of them mentioned an escape slide phrase. */
+  mentions: number;
+  /** mentions as a percent of reports. */
+  share: number;
+};
+
+export type EscapeSlides = {
+  phrases: string[];
+  years: SlideYear[];
+};
+
+/** The facts about the dataset as a whole, from site_summary.json. */
+export type SiteSummary = {
+  total_reports: number;
+  reports_per_year: { year: number; reports: number }[];
+  study_window: {
+    years: number[];
+    first_month: number;
+    last_month: number;
+    compared_years: number[];
+  };
+};
+
+const DATA_FOLDER = join(process.cwd(), "data");
+
+function readData<T>(fileName: string): T {
+  return JSON.parse(readFileSync(join(DATA_FOLDER, fileName), "utf8")) as T;
+}
+
+export function getFamilies(): Family[] {
+  return readData<Family[]>("families.json");
+}
+
+export function getEscapeSlides(): EscapeSlides {
+  return readData<EscapeSlides>("escape_slides.json");
+}
+
+export function getSiteSummary(): SiteSummary {
+  return readData<SiteSummary>("site_summary.json");
+}
+
+/* ---------------------------------------------------------------------- */
+/* Shared formatting, so every page writes a number the same way.          */
+/* ---------------------------------------------------------------------- */
+
+/** 12317 -> "12,317". */
+export function formatCount(value: number): string {
+  return value.toLocaleString("en-US");
+}
+
+/** 5.67 -> "5.7". Shares are already percentages in the data. */
+export function formatShare(value: number): string {
+  return value.toFixed(1);
+}
+
+/** The months covered, e.g. "January to September". */
+export function formatStudyMonths(summary: SiteSummary): string {
+  const monthName = (month: number) =>
+    new Date(Date.UTC(2000, month - 1, 1)).toLocaleString("en-US", {
+      month: "long",
+      timeZone: "UTC",
+    });
+  const { first_month, last_month } = summary.study_window;
+  return `${monthName(first_month)} to ${monthName(last_month)}`;
+}
+
+/** The years covered, e.g. "2023–2025" (an en dash, as DESIGN.md requires). */
+export function formatStudyYears(summary: SiteSummary): string {
+  const years = summary.study_window.years;
+  return `${years[0]}–${years[years.length - 1]}`;
+}

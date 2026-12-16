@@ -1,0 +1,21 @@
+.footer {
+  background: var(--dark);
+  color: var(--on-dark-2);
+  font-size: 14px;
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-8);
+  padding-block: var(--space-8);
+}
+
+.link {
+  color: var(--on-dark);
+}
+
+.link:hover {
+  color: var(--on-dark);
+}

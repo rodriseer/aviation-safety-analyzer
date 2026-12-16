@@ -1,0 +1,38 @@
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-8);
+  min-height: 72px;
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.wordmark {
+  padding-block: var(--space-3);
+  color: var(--on-dark);
+  font-size: 19px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+  font-size: 15px;
+}
+
+.links a {
+  padding-block: var(--space-3);
+  color: var(--on-dark-2);
+  text-decoration: none;
+}
+
+/* On dark, hovering towards amber-text would drop below 4.5:1, so links
+   brighten towards the main text colour instead. */
+.wordmark:hover,
+.links a:hover {
+  color: var(--on-dark);
+  text-decoration: underline;
+}

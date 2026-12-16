@@ -11,5 +11,8 @@ __pycache__/
 # Editor settings, specific to my machine
 .vscode/
 
+# Screenshots taken while checking the design; rebuilt whenever they're needed
+.impeccable/shots/
+
 # Trained models: rebuilt by running src/train_problem_classifier.py
 models/

@@ -1,0 +1,103 @@
+.figure {
+  flex: 0 1 460px;
+  min-width: 0;
+}
+
+/* The only 10px radius on the site, per DESIGN.md. */
+.bezel {
+  padding: 14px;
+  border-radius: var(--radius-bezel);
+  background: var(--bezel);
+}
+
+.screen {
+  padding: var(--space-4) 22px 18px;
+  border-radius: 3px;
+  background: var(--screen);
+  /* B612 was drawn for cockpit displays. Allowed here only. */
+  font-family: var(--font-b612), sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.screenHeading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--on-dark-2);
+  font-size: 13px;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* A rule separates the alerts above from the information below. */
+.newGroup {
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--rule-dark);
+  padding-top: var(--space-2);
+}
+
+.rowInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  /* DESIGN.md: touch targets at least 44px. */
+  min-height: 44px;
+  text-decoration: none;
+}
+
+/* A reading on an instrument never splits across two lines. */
+.rowInner > span {
+  white-space: nowrap;
+}
+
+.attention .rowInner {
+  color: var(--amber-bright);
+}
+
+.information .rowInner {
+  color: var(--on-dark);
+}
+
+/* An instrument does not change colour when a mouse passes over it; the
+   underline is enough to show a row is a link. */
+a.rowInner:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.caption {
+  margin-top: 14px;
+  color: var(--on-dark-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/*
+ * On a phone the screen is about 280px wide inside its padding, which is not
+ * enough for "RULES NOT FOLLOWED" and "LABELS CHANGED" on one line at 15px.
+ * The readout tightens rather than wrapping: 13px is the smallest size
+ * DESIGN.md allows, and the letter-spacing comes back towards normal.
+ */
+@media (max-width: 560px) {
+  .bezel {
+    padding: 10px;
+  }
+
+  .screen {
+    padding-inline: var(--space-4);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+
+  .rowInner {
+    gap: var(--space-3);
+  }
+}
