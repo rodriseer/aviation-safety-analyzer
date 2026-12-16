@@ -11,6 +11,8 @@ Four files land in web/data/:
                       the two models compared on the same ten reports
   site_summary.json   the size of the data, the study window, the classifier
                       against its baseline, and which models did the work
+  co_occurrence.json  the 14 by 14 grid of how often two families are named
+                      in the same report
 
 Nothing is computed here that another script already computes. The shares come
 from the trends table, the escape slide matching from inspect_other_unknown,
@@ -22,6 +24,7 @@ Reads the database and results/; writes only to web/data/.
 
 import csv
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -41,6 +44,18 @@ from inspect_other_unknown import (
     build_door_slide_month_table,
     fetch_reports as fetch_reports_for_slide_check,
 )
+# explain_increases is the script that already splits a flight phase cell and
+# attaches each anomaly label's family. Importing its helpers rather than
+# writing them again is what keeps the site's phase counts identical to the
+# analysis's own. It costs a few seconds, because it loads matplotlib to draw
+# its chart, which nothing here uses.
+from explain_increases import (
+    ANOMALY_SQL_COLUMN,
+    FLIGHT_PHASE_SQL_COLUMN,
+    MISSING_VALUE_LABEL,
+    add_families,
+    split_cell_into_rows,
+)
 from judge_prevention_ideas import MODEL as JUDGE_MODEL
 from judge_prevention_ideas import is_strictly_good, paths_for
 from load_to_postgres import REPORTS_TABLE_NAME, make_database_engine
@@ -48,6 +63,9 @@ from load_to_postgres import REPORTS_TABLE_NAME, make_database_engine
 PROJECT_FOLDER = Path(__file__).resolve().parent.parent
 WEB_DATA_FOLDER = PROJECT_FOLDER / "web" / "data"
 PLAIN_LANGUAGE_FILE = PROJECT_FOLDER / "reference" / "family_plain_language.csv"
+ANOMALY_FAMILIES_FILE = PROJECT_FOLDER / "reference" / "anomaly_families.csv"
+REPORTER_ROLES_FILE = PROJECT_FOLDER / "reference" / "reporter_roles.csv"
+FLIGHT_PHASES_FILE = PROJECT_FOLDER / "reference" / "flight_phases.csv"
 FAMILY_SHARES_FILE = RESULTS_FOLDER / "anomaly_family_shares_by_year.csv"
 CLASSIFIER_METRICS_FILE = RESULTS_FOLDER / "classifier_metrics.json"
 
@@ -65,6 +83,11 @@ ESCAPE_SLIDE_GROUP = "escape slide"
 # from a family one of them has never heard of.
 EXPECTED_FAMILY_COUNT = 14
 
+# NASA gives a family this sub-label when it has no sub-divisions at all.
+# Printing "Includes: All Types" would tell a reader nothing, so families
+# whose only sub-label is this one get no "Includes" line.
+EMPTY_SUB_LABEL = "All Types"
+
 # What the review sheet's short list names are called on the site. "similar"
 # is too terse to read as a source on a page.
 SOURCE_LABELS = {"reporter": "reporter", "similar": "similar report"}
@@ -72,6 +95,36 @@ SOURCE_LABELS = {"reporter": "reporter", "similar": "similar report"}
 # Percentages are rounded for the site; p values and the classifier's scores
 # are not, because rounding 5.6e-07 to two decimals would print it as 0.
 SHARE_DECIMALS = 2
+
+# Who reported it: ASRS records the first reporter's job here.
+PERSON_FUNCTION_SQL_COLUMN = "person_1_function"
+
+# How many other families the "often named with" list keeps.
+OFTEN_WITH_COUNT = 3
+
+# The family the export prints in full at the end, so the months and phases
+# can be read straight off against the figures quoted in README.md.
+CHECK_FAMILY = "Deviation - Speed"
+
+# ASRS lets one report name several flight phases and several reporter
+# functions, and a report can carry labels from several anomaly families. Each
+# report is counted once per group, but it can land in more than one group, so
+# a set of these shares can add up to more than 100%. It is not a rounding
+# error and it should not be "fixed" by scaling the shares down.
+#
+# This sentence is carried into the JSON as well, so the site can repeat it to
+# a reader who notices the same thing.
+MULTI_VALUE_NOTE = (
+    "A report can name more than one of these, so a report is counted once in "
+    "each group it names and these shares can add up to more than 100%."
+)
+
+# Reports that recorded nothing are left out of the shares, so the groups can
+# be compared with each other, and counted separately as not_recorded.
+NOT_RECORDED_NOTE = (
+    "Reports that recorded nothing here are left out of the shares and counted "
+    "as not_recorded."
+)
 
 
 def check_share(value, description):
@@ -102,6 +155,49 @@ def load_plain_language():
     return {
         row["family"]: {"plain_name": row["plain_name"], "means": row["means"]}
         for row in rows
+    }
+
+
+def load_sub_labels():
+    """Read the sub-labels NASA divides each family into.
+
+    anomaly_families.csv maps every anomaly label to its family, so a label
+    starts with its family's name: "Ground Incursion Runway" belongs to
+    "Ground Incursion". Cutting that prefix off leaves the part that says
+    what the sub-label actually is ("Runway").
+
+    The labels come back most common first, because report_count says how
+    many reports carry each one, and a reader skimming an "Includes" line
+    should meet the usual cases before the rare ones.
+    """
+    if not ANOMALY_FAMILIES_FILE.exists():
+        raise ValueError(f"{ANOMALY_FAMILIES_FILE} does not exist.")
+    with open(ANOMALY_FAMILIES_FILE, encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+
+    sub_labels = {}
+    for row in rows:
+        family = row["anomaly_family"]
+        label = row["anomaly_label"]
+        if not label.startswith(family):
+            raise ValueError(
+                f"{ANOMALY_FAMILIES_FILE.name} maps {label!r} to family "
+                f"{family!r}, but the label does not start with the family "
+                "name, so the sub-label cannot be read off it."
+            )
+        sub_label = label[len(family):].strip()
+        if sub_label == EMPTY_SUB_LABEL:
+            # Keep the family, drop the label: the family still has to appear
+            # in the check below even when it has nothing to list.
+            sub_labels.setdefault(family, [])
+            continue
+        sub_labels.setdefault(family, []).append(
+            (int(row["report_count"]), sub_label)
+        )
+
+    return {
+        family: [label for _, label in sorted(labels, reverse=True)]
+        for family, labels in sub_labels.items()
     }
 
 
@@ -225,17 +321,386 @@ def report_entry(record, ideas_by_acn):
     return entry
 
 
-def check_family_lists(shares, plain_language):
-    """Refuse to export unless both reference files name the same 14 families.
+def load_reporter_roles():
+    """Read the plain role each ASRS reporter function belongs to.
 
-    These two are the authoritative lists: the trends table says how each
-    family moved, the plain-language file says what it means. Counting to 14
-    is not enough on its own, because a family misspelled in one of them would
-    still count and would then be exported with the other's numbers missing.
+    ASRS records the reporter's job as free text drawn from a long list: 83
+    different values across the two compared years, from "Pilot Flying" to
+    "Student Pillot". reporter_roles.csv maps every one of them to one of
+    seven plain roles.
+
+    Two of those decisions were checked against the data rather than guessed:
+
+      * "Instructor" (1,025 reports) and "Trainee" (122) exist for both pilots
+        and controllers. Their location column puts 96.0% and 96.7% of them in
+        an aircraft, and only 1.5% and 1.6% in an ATC facility, so both map to
+        Pilot.
+      * "Inspector" (18 reports) could be a company inspector or a government
+        one. None of the 18 reports comes from a government or FAA
+        organization: 9 are Air Carrier and 3 Contracted Service, and 17 of
+        the 18 sit in a hangar, a repair facility or on the ramp. So it maps
+        to Maintenance.
+
+    The roles come back in the order the site should show them, commonest
+    first, worked out from the counts in the file rather than typed in.
+    """
+    if not REPORTER_ROLES_FILE.exists():
+        raise ValueError(f"{REPORTER_ROLES_FILE} does not exist.")
+    with open(REPORTER_ROLES_FILE, encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+
+    by_value = {row["function_value"]: row["plain_role"] for row in rows}
+
+    reports_per_role = {}
+    for row in rows:
+        reports_per_role[row["plain_role"]] = reports_per_role.get(
+            row["plain_role"], 0
+        ) + int(row["report_count"])
+    order = sorted(reports_per_role, key=lambda role: (-reports_per_role[role], role))
+
+    return by_value, order
+
+
+def load_flight_phases():
+    """Read the phase group each raw flight phase value belongs to.
+
+    The groups come back in flight order (parked, taxi, takeoff, climb,
+    cruise, descent, approach, landing, drone operations, other), which the
+    file carries as sort_order so the order is data rather than code.
+    """
+    if not FLIGHT_PHASES_FILE.exists():
+        raise ValueError(f"{FLIGHT_PHASES_FILE} does not exist.")
+    with open(FLIGHT_PHASES_FILE, encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+
+    by_value = {row["flight_phase_value"]: row["phase_group"] for row in rows}
+
+    order_of_group = {}
+    for row in rows:
+        group = row["phase_group"]
+        position = int(row["sort_order"])
+        if order_of_group.setdefault(group, position) != position:
+            raise ValueError(
+                f"{FLIGHT_PHASES_FILE.name} gives {group!r} two different "
+                "sort_order values, so the phases cannot be put in order."
+            )
+    order = sorted(order_of_group, key=lambda group: order_of_group[group])
+
+    return by_value, order
+
+
+def make_slug(plain_name):
+    """Turn a plain name into an id for a URL: "Wrong speed" -> "wrong-speed"."""
+    slug = re.sub(r"[^a-z0-9]+", "-", plain_name.lower()).strip("-")
+    if not slug:
+        raise ValueError(
+            f"{plain_name!r} has no letters or digits in it, so it cannot "
+            "become an id for a web address."
+        )
+    return slug
+
+
+def build_slugs(plain_language):
+    """One id per family, refusing to continue if two families share one.
+
+    Two families with the same id would give the site two different pages at
+    the same address, and whichever loaded second would win.
+    """
+    slugs = {
+        family: make_slug(info["plain_name"])
+        for family, info in plain_language.items()
+    }
+
+    families_by_slug = {}
+    for family, slug in sorted(slugs.items()):
+        if slug in families_by_slug:
+            raise ValueError(
+                f"{family!r} and {families_by_slug[slug]!r} both turn into the "
+                f"id {slug!r}. Change one of their plain names in "
+                f"{PLAIN_LANGUAGE_FILE.name}."
+            )
+        families_by_slug[slug] = family
+
+    return slugs
+
+
+def fetch_report_attributes():
+    """Read one row per report of the two compared years.
+
+    The three multi-value cells are left whole, for split_cell_into_rows to
+    open up, so the splitting matches the analysis exactly.
+    """
+    engine = make_database_engine()
+    with engine.connect() as connection:
+        # PostgreSQL itself refuses any write for the rest of this transaction.
+        connection.execute(text("SET TRANSACTION READ ONLY"))
+        return pd.read_sql(
+            text(
+                f"SELECT acn, incident_year, incident_month, "
+                f"{ANOMALY_SQL_COLUMN} AS anomaly_cell, "
+                f"{FLIGHT_PHASE_SQL_COLUMN} AS phase_cell, "
+                f"{PERSON_FUNCTION_SQL_COLUMN} AS function_cell "
+                f"FROM {REPORTS_TABLE_NAME} "
+                # = ANY of an array, rather than IN, so the two years travel
+                # as one parameter instead of being written into the query.
+                f"WHERE incident_year = ANY(:years)"
+            ),
+            connection,
+            params={"years": list(COMPARISON_YEARS)},
+        )
+
+
+def build_report_families(reports):
+    """One row per report per family it belongs to.
+
+    A report naming two labels from the same family belongs to that family
+    once, so every count built on this frame counts reports, not labels.
+    """
+    anomaly_rows = add_families(
+        split_cell_into_rows(reports, "anomaly_cell", "anomaly_label")
+    )
+    return anomaly_rows.drop_duplicates(subset=["acn", "anomaly_family"])
+
+
+def check_months_complete(family, monthly):
+    """Refuse a family missing a month, which would leave a hole in a chart."""
+    expected = {
+        (year, month) for year in COMPARISON_YEARS for month in STUDY_MONTHS
+    }
+    present = {(row["year"], row["month"]) for row in monthly}
+    if present != expected:
+        missing = sorted(expected - present)
+        extra = sorted(present - expected)
+        raise ValueError(
+            f"the monthly table for {family!r} does not cover the study "
+            f"window exactly. Missing: {missing}. Unexpected: {extra}."
+        )
+
+
+def build_monthly(report_families, family, reports_per_year_month):
+    """This family's reports, every month's reports, and the share, per month."""
+    in_family = report_families[report_families["anomaly_family"] == family]
+
+    monthly = []
+    for year in COMPARISON_YEARS:
+        for month in STUDY_MONTHS:
+            in_month = in_family[
+                (in_family["incident_year"] == year)
+                & (in_family["incident_month"] == month)
+            ]
+            reports = in_month["acn"].nunique()
+            all_reports = reports_per_year_month[(year, month)]
+            share = reports / all_reports * 100
+            check_share(share, f"{family!r} in {year}-{month:02d}")
+            monthly.append(
+                {
+                    "year": int(year),
+                    "month": int(month),
+                    "reports": int(reports),
+                    "all_reports": int(all_reports),
+                    "share": round_share(share),
+                }
+            )
+    return monthly
+
+
+def build_breakdown(
+    reports, family, family_acns, cell_column, value_column, mapping, order,
+    group_key, reference_name,
+):
+    """Share of one family's reports in each group, for both years.
+
+    The denominator is the family's reports that recorded something, not all
+    of its reports, so the groups can be compared with each other. The reports
+    that recorded nothing are counted as not_recorded instead of vanishing.
+    """
+    in_family = reports[reports["acn"].isin(family_acns)]
+    rows = split_cell_into_rows(in_family, cell_column, value_column)
+
+    unmapped = sorted(
+        set(rows[value_column]) - set(mapping) - {MISSING_VALUE_LABEL}
+    )
+    if unmapped:
+        raise ValueError(
+            f"{reference_name} has never heard of {unmapped}, found on reports "
+            f"for {family!r}. Add them to that file, or nothing is exported."
+        )
+
+    rows = rows.assign(group=rows[value_column].map(mapping))
+    recorded = rows[rows[value_column] != MISSING_VALUE_LABEL]
+
+    years = []
+    for year in COMPARISON_YEARS:
+        year_reports = in_family.loc[
+            in_family["incident_year"] == year, "acn"
+        ].nunique()
+        in_year = recorded[recorded["incident_year"] == year]
+        with_a_value = in_year["acn"].nunique()
+
+        groups = []
+        for group in order:
+            group_reports = in_year.loc[in_year["group"] == group, "acn"].nunique()
+            share = group_reports / with_a_value * 100 if with_a_value else None
+            check_share(share, f"{group!r} of {family!r} in {year}")
+            groups.append(
+                {
+                    group_key: group,
+                    "reports": int(group_reports),
+                    "share": round_share(share),
+                }
+            )
+
+        years.append(
+            {
+                "year": int(year),
+                "reports": int(year_reports),
+                "reports_counted": int(with_a_value),
+                "not_recorded": int(year_reports - with_a_value),
+                "groups": groups,
+            }
+        )
+
+    return {"note": f"{MULTI_VALUE_NOTE} {NOT_RECORDED_NOTE}", "order": list(order), "years": years}
+
+
+def build_often_with(report_families, family, plain_language, slugs):
+    """The families most often named in the same report as this one.
+
+    Read as: of the reports carrying this family, this percent also carry that
+    one. Both compared years together, because this says how two kinds of
+    problem go together rather than how either one moved.
+    """
+    family_acns = set(
+        report_families.loc[report_families["anomaly_family"] == family, "acn"]
+    )
+    if not family_acns:
+        return []
+
+    others = report_families[
+        report_families["acn"].isin(family_acns)
+        & (report_families["anomaly_family"] != family)
+    ]
+    counts = others.groupby("anomaly_family")["acn"].nunique()
+
+    entries = []
+    for other, reports in counts.items():
+        share = reports / len(family_acns) * 100
+        check_share(share, f"{other!r} alongside {family!r}")
+        entries.append(
+            {
+                "family": other,
+                "plain_name": plain_language[other]["plain_name"],
+                "slug": slugs[other],
+                "reports": int(reports),
+                "share": round_share(share),
+            }
+        )
+
+    entries.sort(key=lambda entry: (-entry["reports"], entry["family"]))
+    return entries[:OFTEN_WITH_COUNT]
+
+
+def build_co_occurrence(report_families, plain_language, slugs):
+    """The whole 14 by 14 grid of how often two families share a report.
+
+    Every cell is the share of the ROW family's reports that also carry the
+    column family, with the counts behind it. The grid is deliberately not
+    symmetric: a small family can sit inside a large one most of the time
+    while barely denting the large one's share.
+    """
+    acns_by_family = {
+        family: set(
+            report_families.loc[report_families["anomaly_family"] == family, "acn"]
+        )
+        for family in sorted(plain_language)
+    }
+
+    rows = []
+    for row_family in sorted(plain_language):
+        row_acns = acns_by_family[row_family]
+        cells = []
+        for column_family in sorted(plain_language):
+            both = len(row_acns & acns_by_family[column_family])
+            share = both / len(row_acns) * 100 if row_acns else None
+            check_share(share, f"{column_family!r} alongside {row_family!r}")
+            cells.append(
+                {
+                    "family": column_family,
+                    "slug": slugs[column_family],
+                    "both": int(both),
+                    "share": round_share(share),
+                }
+            )
+        rows.append(
+            {
+                "family": row_family,
+                "plain_name": plain_language[row_family]["plain_name"],
+                "slug": slugs[row_family],
+                "reports": len(row_acns),
+                "cells": cells,
+            }
+        )
+
+    return {
+        "note": (
+            "Each cell is the share of the row family's reports that also "
+            f"carry the column family. {MULTI_VALUE_NOTE} The grid is not "
+            "symmetric: a small family can sit inside a large one most of the "
+            "time while barely moving the large one's share."
+        ),
+        "compared_years": [int(year) for year in COMPARISON_YEARS],
+        "rows": rows,
+    }
+
+
+def build_family_views(reports, report_families, plain_language, slugs, roles, phases):
+    """The four new views, per family: id, months, phases, roles, neighbours."""
+    role_by_value, role_order = roles
+    phase_by_value, phase_order = phases
+
+    reports_per_year_month = (
+        reports.groupby(["incident_year", "incident_month"])["acn"].nunique().to_dict()
+    )
+
+    views = {}
+    for family in sorted(plain_language):
+        family_acns = set(
+            report_families.loc[report_families["anomaly_family"] == family, "acn"]
+        )
+        monthly = build_monthly(report_families, family, reports_per_year_month)
+        check_months_complete(family, monthly)
+
+        views[family] = {
+            "slug": slugs[family],
+            "monthly": monthly,
+            "phases": build_breakdown(
+                reports, family, family_acns, "phase_cell", "flight_phase",
+                phase_by_value, phase_order, "phase", FLIGHT_PHASES_FILE.name,
+            ),
+            "reporter_roles": build_breakdown(
+                reports, family, family_acns, "function_cell", "reporter_function",
+                role_by_value, role_order, "role", REPORTER_ROLES_FILE.name,
+            ),
+            "often_with": build_often_with(
+                report_families, family, plain_language, slugs
+            ),
+        }
+    return views
+
+
+def check_family_lists(shares, plain_language, sub_labels):
+    """Refuse to export unless all three reference files name the same 14 families.
+
+    These three are the authoritative lists: the trends table says how each
+    family moved, the plain-language file says what it means, and the anomaly
+    file says which sub-labels it covers. Counting to 14 is not enough on its
+    own, because a family misspelled in one of them would still count and
+    would then be exported with the others' values missing.
     """
     sources = {
         FAMILY_SHARES_FILE.name: set(shares),
         PLAIN_LANGUAGE_FILE.name: set(plain_language),
+        ANOMALY_FAMILIES_FILE.name: set(sub_labels),
     }
     for name, families in sources.items():
         if len(families) != EXPECTED_FAMILY_COUNT:
@@ -259,9 +724,9 @@ def check_family_lists(shares, plain_language):
         )
 
 
-def build_families(run, ideas_by_acn, shares, plain_language):
+def build_families(run, ideas_by_acn, shares, plain_language, sub_labels, views):
     """Build one entry per family: its trend, its meaning, and its five reports."""
-    check_family_lists(shares, plain_language)
+    check_family_lists(shares, plain_language, sub_labels)
 
     records_by_family = {}
     for record in run["reports"]:
@@ -289,9 +754,15 @@ def build_families(run, ideas_by_acn, shares, plain_language):
         families.append(
             {
                 "family": family,
+                "slug": views[family]["slug"],
                 "plain_name": plain_language[family]["plain_name"],
                 "means": plain_language[family]["means"],
+                "sub_labels": sub_labels[family],
                 **shares[family],
+                "monthly": views[family]["monthly"],
+                "phases": views[family]["phases"],
+                "reporter_roles": views[family]["reporter_roles"],
+                "often_with": views[family]["often_with"],
                 "reports": [report_entry(record, ideas_by_acn) for record in records],
             }
         )
@@ -521,16 +992,94 @@ def print_family_totals(families):
     )
 
 
+def print_check_family(families, family_name):
+    """Print one family's months and phases, for checking against README.md.
+
+    Prints the months where the later year sits above the earlier one, and
+    both years' phase shares, because those are the two claims the README
+    makes about this family in words.
+    """
+    entry = next((f for f in families if f["family"] == family_name), None)
+    if entry is None:
+        raise ValueError(
+            f"{family_name!r} is not one of the exported families, so the "
+            "check at the end of the export cannot run."
+        )
+
+    first_year, last_year = COMPARISON_YEARS
+    by_year_month = {(row["year"], row["month"]): row for row in entry["monthly"]}
+
+    print()
+    print(f"check: {entry['plain_name']} ({family_name}, id {entry['slug']})")
+    print(f"  share of each month's reports, {first_year} against {last_year}")
+    higher = []
+    for month in STUDY_MONTHS:
+        earlier = by_year_month[(first_year, month)]
+        later = by_year_month[(last_year, month)]
+        rose = later["share"] > earlier["share"]
+        if rose:
+            higher.append(month)
+        print(
+            f"    month {month:>2}  {earlier['share']:>5.2f}%  "
+            f"{later['share']:>5.2f}%  {'higher' if rose else '':>6}"
+            f"   ({earlier['reports']:>3} of {earlier['all_reports']:>4}, "
+            f"{later['reports']:>3} of {later['all_reports']:>4})"
+        )
+    print(
+        f"  {last_year} is higher in {len(higher)} of {len(STUDY_MONTHS)} "
+        f"months: {higher}"
+    )
+
+    print()
+    print(f"  flight phase, share of this family's reports in each year")
+    phases = entry["phases"]
+    counted = {year["year"]: year for year in phases["years"]}
+    header = f"    {'phase':<20} {first_year:>16} {last_year:>16}"
+    print(header)
+    print("    " + "-" * (len(header) - 4))
+    for position, phase in enumerate(phases["order"]):
+        cells = []
+        for year in COMPARISON_YEARS:
+            group = counted[year]["groups"][position]
+            cells.append(f"{group['share']:>6.2f}% ({group['reports']:>4})")
+        print(f"    {phase:<20} {cells[0]:>16} {cells[1]:>16}")
+    for year in COMPARISON_YEARS:
+        counts = counted[year]
+        print(
+            f"    {year}: {counts['reports_counted']} of {counts['reports']} "
+            f"reports recorded a phase, {counts['not_recorded']} did not"
+        )
+    print(f"    {MULTI_VALUE_NOTE}")
+
+
 if __name__ == "__main__":
     plain_language = load_plain_language()
+    sub_labels = load_sub_labels()
     shares = load_family_shares()
+    slugs = build_slugs(plain_language)
+
+    # One read of the two compared years feeds the months, the phases, the
+    # roles and the whole co-occurrence grid.
+    report_attributes = fetch_report_attributes()
+    report_families = build_report_families(report_attributes)
+    views = build_family_views(
+        report_attributes,
+        report_families,
+        plain_language,
+        slugs,
+        load_reporter_roles(),
+        load_flight_phases(),
+    )
+    co_occurrence = build_co_occurrence(report_families, plain_language, slugs)
 
     family_run = load_ideas_run(FAMILY_DATASET)
     family_rows, family_ideas_by_acn = load_judged_ideas(FAMILY_DATASET)
     slide_run = load_ideas_run(LATER_MODEL_DATASET)
     _slide_rows, slide_ideas_by_acn = load_judged_ideas(LATER_MODEL_DATASET)
 
-    families = build_families(family_run, family_ideas_by_acn, shares, plain_language)
+    families = build_families(
+        family_run, family_ideas_by_acn, shares, plain_language, sub_labels, views
+    )
     escape_slides = build_escape_slides(slide_run, slide_ideas_by_acn)
     ai_check = build_ai_check(family_rows, build_model_comparison())
     site_summary = build_site_summary(
@@ -547,9 +1096,11 @@ if __name__ == "__main__":
         ("escape_slides.json", escape_slides),
         ("ai_check.json", ai_check),
         ("site_summary.json", site_summary),
+        ("co_occurrence.json", co_occurrence),
     ):
         path = write_json(name, data)
         print(f"  wrote {path.name:<20} {path.stat().st_size:>9,} bytes")
 
     print_escape_slide_totals(escape_slides)
     print_family_totals(families)
+    print_check_family(families, CHECK_FAMILY)

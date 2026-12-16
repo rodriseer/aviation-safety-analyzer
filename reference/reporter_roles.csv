@@ -1,0 +1,84 @@
+function_value,plain_role,report_count
+Enroute,Air traffic controller,135
+Approach,Air traffic controller,118
+Local,Air traffic controller,88
+Departure,Air traffic controller,29
+Ground,Air traffic controller,27
+Supervisor / CIC,Air traffic controller,18
+Flight Data / Clearance Delivery,Air traffic controller,4
+Flight Service,Air traffic controller,2
+Handoff / Assist,Air traffic controller,1
+Oceanic,Air traffic controller,1
+Ramp Tower,Air traffic controller,1
+Traffic Management,Air traffic controller,1
+Flight Attendant (On Duty),Cabin crew,195
+Flight Attendant In Charge,Cabin crew,18
+Dispatcher,Dispatcher,38
+Dispatching instructor,Dispatcher,1
+Ramp,Ground and ramp,195
+Vehicle Driver,Ground and ramp,42
+Gate Agent / CSR,Ground and ramp,15
+Airport Personnel,Ground and ramp,9
+Airline Personnel,Ground and ramp,1
+Airport Manager,Ground and ramp,1
+Airport Ops manager,Ground and ramp,1
+FBO Personnel,Ground and ramp,1
+Technician,Maintenance,147
+Inspector,Maintenance,18
+Lead Technician,Maintenance,18
+Parts / Stores Personnel,Maintenance,8
+Other / Unknown,Other,80
+Observer,Other,20
+Passenger,Other,10
+Off Duty,Other,2
+Safety Investigator,Other,2
+Aviation Safety Officer,Other,1
+Mission Coordinator,Other,1
+Quality Assurance / Audit,Other,1
+Safety Manager,Other,1
+Safety Officer,Other,1
+Pilot Flying,Pilot,4053
+Captain,Pilot,3080
+Pilot Not Flying,Pilot,2217
+First Officer,Pilot,1443
+Single Pilot,Pilot,1264
+Instructor,Pilot,1025
+Person Manipulating Controls (UAS),Pilot,186
+Remote PIC (UAS),Pilot,128
+Trainee,Pilot,122
+Check Pilot,Pilot,76
+Relief Pilot,Pilot,36
+Flight Engineer / Second Officer,Pilot,23
+Visual Observer (UAS),Pilot,12
+Student Pilot,Pilot,4
+Line Check Airman,Pilot,3
+Student,Pilot,3
+CAP student pilot,Pilot,1
+CFI student,Pilot,1
+Commercial Student W/ CFI,Pilot,1
+Deadheading Pilot,Pilot,1
+Designated Pilot Examiner,Pilot,1
+DPE,Pilot,1
+Dual flight instruction,Pilot,1
+Dual ops,Pilot,1
+Exam PIC,Pilot,1
+Flying with instructor,Pilot,1
+Instrument Student,Pilot,1
+IPC Dual Received,Pilot,1
+Mil' Aircraft Commander,Pilot,1
+PIC/ DUAL TB FLT,Pilot,1
+PIC of dual pilot EMS,Pilot,1
+PIC on a checkride,Pilot,1
+PIC receiving instruction,Pilot,1
+Pilot not acting as PIC.,Pilot,1
+Pilot Reciving Type Trn,Pilot,1
+Private Pilot,Pilot,1
+safety pilot,Pilot,1
+Safety Pilot,Pilot,1
+SIC Pilot Monitoring,Pilot,1
+student,Pilot,1
+Student Pillot,Pilot,1
+Student pilot,Pilot,1
+Student Pilot with CFI,Pilot,1
+Student with instructor,Pilot,1
+with safety pilot,Pilot,1

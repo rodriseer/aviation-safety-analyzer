@@ -1,0 +1,29 @@
+flight_phase_value,phase_group,sort_order,report_count
+Parked,Parked,1,770
+Taxi,Taxi,2,1263
+Takeoff / Launch,Takeoff,3,803
+Climb,Climb,4,824
+Initial Climb,Climb,4,564
+Cruise,Cruise,5,1570
+Descent,Descent,6,548
+Final Approach,Approach,7,896
+Initial Approach,Approach,7,857
+Landing,Landing,8,842
+Hovering (UAS),Drone operations,9,57
+Ground / Preflight (UAS),Drone operations,9,7
+Return to Home (UAS),Drone operations,9,2
+Other Maneuvering,Other,10,5
+Other Traffic Pattern,Other,10,3
+Other VFR Traffic Pattern,Other,10,3
+Other Holding Pattern,Other,10,2
+Other 45 entry pattern,Other,10,1
+Other All,Other,10,1
+Other Deicing,Other,10,1
+Other Entering pattern,Other,10,1
+Other Maneuvers,Other,10,1
+Other Other,Other,10,1
+Other Search,Other,10,1
+Other Simulated Engine Out,Other,10,1
+Other Spraying,Other,10,1
+Other Tactical,Other,10,1
+Other VFR Arrival (45Âº Entry),Other,10,1

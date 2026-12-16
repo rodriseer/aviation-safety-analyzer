@@ -1,0 +1,1297 @@
+{
+  "note": "Each cell is the share of the row family's reports that also carry the column family. A report can name more than one of these, so a report is counted once in each group it names and these shares can add up to more than 100%. The grid is not symmetric: a small family can sit inside a large one most of the time while barely moving the large one's share.",
+  "compared_years": [
+    2024,
+    2025
+  ],
+  "rows": [
+    {
+      "family": "ATC Issue",
+      "plain_name": "Air traffic control problem",
+      "slug": "air-traffic-control-problem",
+      "reports": 1304,
+      "cells": [
+        {
+          "family": "ATC Issue",
+          "slug": "air-traffic-control-problem",
+          "both": 1304,
+          "share": 100.0
+        },
+        {
+          "family": "Aircraft Equipment Problem",
+          "slug": "something-on-the-aircraft-broke",
+          "both": 140,
+          "share": 10.74
+        },
+        {
+          "family": "Airspace Violation",
+          "slug": "entered-airspace-without-permission",
+          "both": 40,
+          "share": 3.07
+        },
+        {
+          "family": "Conflict",
+          "slug": "too-close-to-another-aircraft",
+          "both": 638,
+          "share": 48.93
+        },
+        {
+          "family": "Deviation - Altitude",
+          "slug": "wrong-altitude",
+          "both": 197,
+          "share": 15.11
+        },
+        {
+          "family": "Deviation - Speed",
+          "slug": "wrong-speed",
+          "both": 36,
+          "share": 2.76
+        },
+        {
+          "family": "Deviation - Track / Heading",
+          "slug": "off-course",
+          "both": 151,
+          "share": 11.58
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "slug": "rules-or-procedures-not-followed",
+          "both": 877,
+          "share": 67.25
+        },
+        {
+          "family": "Flight Deck / Cabin / Aircraft Event",
+          "slug": "problems-inside-the-aircraft",
+          "both": 13,
+          "share": 1.0
+        },
+        {
+          "family": "Ground Event / Encounter",
+          "slug": "trouble-on-the-ground",
+          "both": 113,
+          "share": 8.67
+        },
+        {
+          "family": "Ground Excursion",
+          "slug": "left-the-runway-or-taxiway",
+          "both": 6,
+          "share": 0.46
+        },
+        {
+          "family": "Ground Incursion",
+          "slug": "on-a-runway-or-taxiway-without-permission",
+          "both": 140,
+          "share": 10.74
+        },
+        {
+          "family": "Inflight Event / Encounter",
+          "slug": "trouble-in-the-air",
+          "both": 515,
+          "share": 39.49
+        },
+        {
+          "family": "No Specific Anomaly Occurred",
+          "slug": "nothing-went-wrong-but-someone-was-worried",
+          "both": 25,
+          "share": 1.92
+        }
+      ]
+    },
+    {
+      "family": "Aircraft Equipment Problem",
+      "plain_name": "Something on the aircraft broke",
+      "slug": "something-on-the-aircraft-broke",
+      "reports": 3872,
+      "cells": [
+        {
+          "family": "ATC Issue",
+          "slug": "air-traffic-control-problem",
+          "both": 140,
+          "share": 3.62
+        },
+        {
+          "family": "Aircraft Equipment Problem",
+          "slug": "something-on-the-aircraft-broke",
+          "both": 3872,
+          "share": 100.0
+        },
+        {
+          "family": "Airspace Violation",
+          "slug": "entered-airspace-without-permission",
+          "both": 49,
+          "share": 1.27
+        },
+        {
+          "family": "Conflict",
+          "slug": "too-close-to-another-aircraft",
+          "both": 107,
+          "share": 2.76
+        },
+        {
+          "family": "Deviation - Altitude",
+          "slug": "wrong-altitude",
+          "both": 139,
+          "share": 3.59
+        },
+        {
+          "family": "Deviation - Speed",
+          "slug": "wrong-speed",
+          "both": 83,
+          "share": 2.14
+        },
+        {
+          "family": "Deviation - Track / Heading",
+          "slug": "off-course",
+          "both": 140,
+          "share": 3.62
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "slug": "rules-or-procedures-not-followed",
+          "both": 1596,
+          "share": 41.22
+        },
+        {
+          "family": "Flight Deck / Cabin / Aircraft Event",
+          "slug": "problems-inside-the-aircraft",
+          "both": 428,
+          "share": 11.05
+        },
+        {
+          "family": "Ground Event / Encounter",
+          "slug": "trouble-on-the-ground",
+          "both": 661,
+          "share": 17.07
+        },
+        {
+          "family": "Ground Excursion",
+          "slug": "left-the-runway-or-taxiway",
+          "both": 141,
+          "share": 3.64
+        },
+        {
+          "family": "Ground Incursion",
+          "slug": "on-a-runway-or-taxiway-without-permission",
+          "both": 48,
+          "share": 1.24
+        },
+        {
+          "family": "Inflight Event / Encounter",
+          "slug": "trouble-in-the-air",
+          "both": 812,
+          "share": 20.97
+        },
+        {
+          "family": "No Specific Anomaly Occurred",
+          "slug": "nothing-went-wrong-but-someone-was-worried",
+          "both": 30,
+          "share": 0.77
+        }
+      ]
+    },
+    {
+      "family": "Airspace Violation",
+      "plain_name": "Entered airspace without permission",
+      "slug": "entered-airspace-without-permission",
+      "reports": 376,
+      "cells": [
+        {
+          "family": "ATC Issue",
+          "slug": "air-traffic-control-problem",
+          "both": 40,
+          "share": 10.64
+        },
+        {
+          "family": "Aircraft Equipment Problem",
+          "slug": "something-on-the-aircraft-broke",
+          "both": 49,
+          "share": 13.03
+        },
+        {
+          "family": "Airspace Violation",
+          "slug": "entered-airspace-without-permission",
+          "both": 376,
+          "share": 100.0
+        },
+        {
+          "family": "Conflict",
+          "slug": "too-close-to-another-aircraft",
+          "both": 152,
+          "share": 40.43
+        },
+        {
+          "family": "Deviation - Altitude",
+          "slug": "wrong-altitude",
+          "both": 10,
+          "share": 2.66
+        },
+        {
+          "family": "Deviation - Speed",
+          "slug": "wrong-speed",
+          "both": 2,
+          "share": 0.53
+        },
+        {
+          "family": "Deviation - Track / Heading",
+          "slug": "off-course",
+          "both": 8,
+          "share": 2.13
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "slug": "rules-or-procedures-not-followed",
+          "both": 368,
+          "share": 97.87
+        },
+        {
+          "family": "Flight Deck / Cabin / Aircraft Event",
+          "slug": "problems-inside-the-aircraft",
+          "both": 2,
+          "share": 0.53
+        },
+        {
+          "family": "Ground Event / Encounter",
+          "slug": "trouble-on-the-ground",
+          "both": 3,
+          "share": 0.8
+        },
+        {
+          "family": "Ground Excursion",
+          "slug": "left-the-runway-or-taxiway",
+          "both": 0,
+          "share": 0.0
+        },
+        {
+          "family": "Ground Incursion",
+          "slug": "on-a-runway-or-taxiway-without-permission",
+          "both": 1,
+          "share": 0.27
+        },
+        {
+          "family": "Inflight Event / Encounter",
+          "slug": "trouble-in-the-air",
+          "both": 62,
+          "share": 16.49
+        },
+        {
+          "family": "No Specific Anomaly Occurred",
+          "slug": "nothing-went-wrong-but-someone-was-worried",
+          "both": 3,
+          "share": 0.8
+        }
+      ]
+    },
+    {
+      "family": "Conflict",
+      "plain_name": "Too close to another aircraft",
+      "slug": "too-close-to-another-aircraft",
+      "reports": 2193,
+      "cells": [
+        {
+          "family": "ATC Issue",
+          "slug": "air-traffic-control-problem",
+          "both": 638,
+          "share": 29.09
+        },
+        {
+          "family": "Aircraft Equipment Problem",
+          "slug": "something-on-the-aircraft-broke",
+          "both": 107,
+          "share": 4.88
+        },
+        {
+          "family": "Airspace Violation",
+          "slug": "entered-airspace-without-permission",
+          "both": 152,
+          "share": 6.93
+        },
+        {
+          "family": "Conflict",
+          "slug": "too-close-to-another-aircraft",
+          "both": 2193,
+          "share": 100.0
+        },
+        {
+          "family": "Deviation - Altitude",
+          "slug": "wrong-altitude",
+          "both": 78,
+          "share": 3.56
+        },
+        {
+          "family": "Deviation - Speed",
+          "slug": "wrong-speed",
+          "both": 19,
+          "share": 0.87
+        },
+        {
+          "family": "Deviation - Track / Heading",
+          "slug": "off-course",
+          "both": 110,
+          "share": 5.02
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "slug": "rules-or-procedures-not-followed",
+          "both": 1246,
+          "share": 56.82
+        },
+        {
+          "family": "Flight Deck / Cabin / Aircraft Event",
+          "slug": "problems-inside-the-aircraft",
+          "both": 26,
+          "share": 1.19
+        },
+        {
+          "family": "Ground Event / Encounter",
+          "slug": "trouble-on-the-ground",
+          "both": 261,
+          "share": 11.9
+        },
+        {
+          "family": "Ground Excursion",
+          "slug": "left-the-runway-or-taxiway",
+          "both": 15,
+          "share": 0.68
+        },
+        {
+          "family": "Ground Incursion",
+          "slug": "on-a-runway-or-taxiway-without-permission",
+          "both": 340,
+          "share": 15.5
+        },
+        {
+          "family": "Inflight Event / Encounter",
+          "slug": "trouble-in-the-air",
+          "both": 160,
+          "share": 7.3
+        },
+        {
+          "family": "No Specific Anomaly Occurred",
+          "slug": "nothing-went-wrong-but-someone-was-worried",
+          "both": 9,
+          "share": 0.41
+        }
+      ]
+    },
+    {
+      "family": "Deviation - Altitude",
+      "plain_name": "Wrong altitude",
+      "slug": "wrong-altitude",
+      "reports": 709,
+      "cells": [
+        {
+          "family": "ATC Issue",
+          "slug": "air-traffic-control-problem",
+          "both": 197,
+          "share": 27.79
+        },
+        {
+          "family": "Aircraft Equipment Problem",
+          "slug": "something-on-the-aircraft-broke",
+          "both": 139,
+          "share": 19.61
+        },
+        {
+          "family": "Airspace Violation",
+          "slug": "entered-airspace-without-permission",
+          "both": 10,
+          "share": 1.41
+        },
+        {
+          "family": "Conflict",
+          "slug": "too-close-to-another-aircraft",
+          "both": 78,
+          "share": 11.0
+        },
+        {
+          "family": "Deviation - Altitude",
+          "slug": "wrong-altitude",
+          "both": 709,
+          "share": 100.0
+        },
+        {
+          "family": "Deviation - Speed",
+          "slug": "wrong-speed",
+          "both": 99,
+          "share": 13.96
+        },
+        {
+          "family": "Deviation - Track / Heading",
+          "slug": "off-course",
+          "both": 90,
+          "share": 12.69
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "slug": "rules-or-procedures-not-followed",
+          "both": 588,
+          "share": 82.93
+        },
+        {
+          "family": "Flight Deck / Cabin / Aircraft Event",
+          "slug": "problems-inside-the-aircraft",
+          "both": 20,
+          "share": 2.82
+        },
+        {
+          "family": "Ground Event / Encounter",
+          "slug": "trouble-on-the-ground",
+          "both": 30,
+          "share": 4.23
+        },
+        {
+          "family": "Ground Excursion",
+          "slug": "left-the-runway-or-taxiway",
+          "both": 0,
+          "share": 0.0
+        },
+        {
+          "family": "Ground Incursion",
+          "slug": "on-a-runway-or-taxiway-without-permission",
+          "both": 2,
+          "share": 0.28
+        },
+        {
+          "family": "Inflight Event / Encounter",
+          "slug": "trouble-in-the-air",
+          "both": 617,
+          "share": 87.02
+        },
+        {
+          "family": "No Specific Anomaly Occurred",
+          "slug": "nothing-went-wrong-but-someone-was-worried",
+          "both": 2,
+          "share": 0.28
+        }
+      ]
+    },
+    {
+      "family": "Deviation - Speed",
+      "plain_name": "Wrong speed",
+      "slug": "wrong-speed",
+      "reports": 282,
+      "cells": [
+        {
+          "family": "ATC Issue",
+          "slug": "air-traffic-control-problem",
+          "both": 36,
+          "share": 12.77
+        },
+        {
+          "family": "Aircraft Equipment Problem",
+          "slug": "something-on-the-aircraft-broke",
+          "both": 83,
+          "share": 29.43
+        },
+        {
+          "family": "Airspace Violation",
+          "slug": "entered-airspace-without-permission",
+          "both": 2,
+          "share": 0.71
+        },
+        {
+          "family": "Conflict",
+          "slug": "too-close-to-another-aircraft",
+          "both": 19,
+          "share": 6.74
+        },
+        {
+          "family": "Deviation - Altitude",
+          "slug": "wrong-altitude",
+          "both": 99,
+          "share": 35.11
+        },
+        {
+          "family": "Deviation - Speed",
+          "slug": "wrong-speed",
+          "both": 282,
+          "share": 100.0
+        },
+        {
+          "family": "Deviation - Track / Heading",
+          "slug": "off-course",
+          "both": 26,
+          "share": 9.22
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "slug": "rules-or-procedures-not-followed",
+          "both": 216,
+          "share": 76.6
+        },
+        {
+          "family": "Flight Deck / Cabin / Aircraft Event",
+          "slug": "problems-inside-the-aircraft",
+          "both": 11,
+          "share": 3.9
+        },
+        {
+          "family": "Ground Event / Encounter",
+          "slug": "trouble-on-the-ground",
+          "both": 27,
+          "share": 9.57
+        },
+        {
+          "family": "Ground Excursion",
+          "slug": "left-the-runway-or-taxiway",
+          "both": 7,
+          "share": 2.48
+        },
+        {
+          "family": "Ground Incursion",
+          "slug": "on-a-runway-or-taxiway-without-permission",
+          "both": 3,
+          "share": 1.06
+        },
+        {
+          "family": "Inflight Event / Encounter",
+          "slug": "trouble-in-the-air",
+          "both": 246,
+          "share": 87.23
+        },
+        {
+          "family": "No Specific Anomaly Occurred",
+          "slug": "nothing-went-wrong-but-someone-was-worried",
+          "both": 2,
+          "share": 0.71
+        }
+      ]
+    },
+    {
+      "family": "Deviation - Track / Heading",
+      "plain_name": "Off course",
+      "slug": "off-course",
+      "reports": 456,
+      "cells": [
+        {
+          "family": "ATC Issue",
+          "slug": "air-traffic-control-problem",
+          "both": 151,
+          "share": 33.11
+        },
+        {
+          "family": "Aircraft Equipment Problem",
+          "slug": "something-on-the-aircraft-broke",
+          "both": 140,
+          "share": 30.7
+        },
+        {
+          "family": "Airspace Violation",
+          "slug": "entered-airspace-without-permission",
+          "both": 8,
+          "share": 1.75
+        },
+        {
+          "family": "Conflict",
+          "slug": "too-close-to-another-aircraft",
+          "both": 110,
+          "share": 24.12
+        },
+        {
+          "family": "Deviation - Altitude",
+          "slug": "wrong-altitude",
+          "both": 90,
+          "share": 19.74
+        },
+        {
+          "family": "Deviation - Speed",
+          "slug": "wrong-speed",
+          "both": 26,
+          "share": 5.7
+        },
+        {
+          "family": "Deviation - Track / Heading",
+          "slug": "off-course",
+          "both": 456,
+          "share": 100.0
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "slug": "rules-or-procedures-not-followed",
+          "both": 394,
+          "share": 86.4
+        },
+        {
+          "family": "Flight Deck / Cabin / Aircraft Event",
+          "slug": "problems-inside-the-aircraft",
+          "both": 8,
+          "share": 1.75
+        },
+        {
+          "family": "Ground Event / Encounter",
+          "slug": "trouble-on-the-ground",
+          "both": 16,
+          "share": 3.51
+        },
+        {
+          "family": "Ground Excursion",
+          "slug": "left-the-runway-or-taxiway",
+          "both": 2,
+          "share": 0.44
+        },
+        {
+          "family": "Ground Incursion",
+          "slug": "on-a-runway-or-taxiway-without-permission",
+          "both": 5,
+          "share": 1.1
+        },
+        {
+          "family": "Inflight Event / Encounter",
+          "slug": "trouble-in-the-air",
+          "both": 257,
+          "share": 56.36
+        },
+        {
+          "family": "No Specific Anomaly Occurred",
+          "slug": "nothing-went-wrong-but-someone-was-worried",
+          "both": 1,
+          "share": 0.22
+        }
+      ]
+    },
+    {
+      "family": "Deviation / Discrepancy - Procedural",
+      "plain_name": "Rules or procedures not followed",
+      "slug": "rules-or-procedures-not-followed",
+      "reports": 4911,
+      "cells": [
+        {
+          "family": "ATC Issue",
+          "slug": "air-traffic-control-problem",
+          "both": 877,
+          "share": 17.86
+        },
+        {
+          "family": "Aircraft Equipment Problem",
+          "slug": "something-on-the-aircraft-broke",
+          "both": 1596,
+          "share": 32.5
+        },
+        {
+          "family": "Airspace Violation",
+          "slug": "entered-airspace-without-permission",
+          "both": 368,
+          "share": 7.49
+        },
+        {
+          "family": "Conflict",
+          "slug": "too-close-to-another-aircraft",
+          "both": 1246,
+          "share": 25.37
+        },
+        {
+          "family": "Deviation - Altitude",
+          "slug": "wrong-altitude",
+          "both": 588,
+          "share": 11.97
+        },
+        {
+          "family": "Deviation - Speed",
+          "slug": "wrong-speed",
+          "both": 216,
+          "share": 4.4
+        },
+        {
+          "family": "Deviation - Track / Heading",
+          "slug": "off-course",
+          "both": 394,
+          "share": 8.02
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "slug": "rules-or-procedures-not-followed",
+          "both": 4911,
+          "share": 100.0
+        },
+        {
+          "family": "Flight Deck / Cabin / Aircraft Event",
+          "slug": "problems-inside-the-aircraft",
+          "both": 372,
+          "share": 7.57
+        },
+        {
+          "family": "Ground Event / Encounter",
+          "slug": "trouble-on-the-ground",
+          "both": 938,
+          "share": 19.1
+        },
+        {
+          "family": "Ground Excursion",
+          "slug": "left-the-runway-or-taxiway",
+          "both": 130,
+          "share": 2.65
+        },
+        {
+          "family": "Ground Incursion",
+          "slug": "on-a-runway-or-taxiway-without-permission",
+          "both": 411,
+          "share": 8.37
+        },
+        {
+          "family": "Inflight Event / Encounter",
+          "slug": "trouble-in-the-air",
+          "both": 1515,
+          "share": 30.85
+        },
+        {
+          "family": "No Specific Anomaly Occurred",
+          "slug": "nothing-went-wrong-but-someone-was-worried",
+          "both": 59,
+          "share": 1.2
+        }
+      ]
+    },
+    {
+      "family": "Flight Deck / Cabin / Aircraft Event",
+      "plain_name": "Problems inside the aircraft",
+      "slug": "problems-inside-the-aircraft",
+      "reports": 621,
+      "cells": [
+        {
+          "family": "ATC Issue",
+          "slug": "air-traffic-control-problem",
+          "both": 13,
+          "share": 2.09
+        },
+        {
+          "family": "Aircraft Equipment Problem",
+          "slug": "something-on-the-aircraft-broke",
+          "both": 428,
+          "share": 68.92
+        },
+        {
+          "family": "Airspace Violation",
+          "slug": "entered-airspace-without-permission",
+          "both": 2,
+          "share": 0.32
+        },
+        {
+          "family": "Conflict",
+          "slug": "too-close-to-another-aircraft",
+          "both": 26,
+          "share": 4.19
+        },
+        {
+          "family": "Deviation - Altitude",
+          "slug": "wrong-altitude",
+          "both": 20,
+          "share": 3.22
+        },
+        {
+          "family": "Deviation - Speed",
+          "slug": "wrong-speed",
+          "both": 11,
+          "share": 1.77
+        },
+        {
+          "family": "Deviation - Track / Heading",
+          "slug": "off-course",
+          "both": 8,
+          "share": 1.29
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "slug": "rules-or-procedures-not-followed",
+          "both": 372,
+          "share": 59.9
+        },
+        {
+          "family": "Flight Deck / Cabin / Aircraft Event",
+          "slug": "problems-inside-the-aircraft",
+          "both": 621,
+          "share": 100.0
+        },
+        {
+          "family": "Ground Event / Encounter",
+          "slug": "trouble-on-the-ground",
+          "both": 94,
+          "share": 15.14
+        },
+        {
+          "family": "Ground Excursion",
+          "slug": "left-the-runway-or-taxiway",
+          "both": 2,
+          "share": 0.32
+        },
+        {
+          "family": "Ground Incursion",
+          "slug": "on-a-runway-or-taxiway-without-permission",
+          "both": 11,
+          "share": 1.77
+        },
+        {
+          "family": "Inflight Event / Encounter",
+          "slug": "trouble-in-the-air",
+          "both": 69,
+          "share": 11.11
+        },
+        {
+          "family": "No Specific Anomaly Occurred",
+          "slug": "nothing-went-wrong-but-someone-was-worried",
+          "both": 9,
+          "share": 1.45
+        }
+      ]
+    },
+    {
+      "family": "Ground Event / Encounter",
+      "plain_name": "Trouble on the ground",
+      "slug": "trouble-on-the-ground",
+      "reports": 1660,
+      "cells": [
+        {
+          "family": "ATC Issue",
+          "slug": "air-traffic-control-problem",
+          "both": 113,
+          "share": 6.81
+        },
+        {
+          "family": "Aircraft Equipment Problem",
+          "slug": "something-on-the-aircraft-broke",
+          "both": 661,
+          "share": 39.82
+        },
+        {
+          "family": "Airspace Violation",
+          "slug": "entered-airspace-without-permission",
+          "both": 3,
+          "share": 0.18
+        },
+        {
+          "family": "Conflict",
+          "slug": "too-close-to-another-aircraft",
+          "both": 261,
+          "share": 15.72
+        },
+        {
+          "family": "Deviation - Altitude",
+          "slug": "wrong-altitude",
+          "both": 30,
+          "share": 1.81
+        },
+        {
+          "family": "Deviation - Speed",
+          "slug": "wrong-speed",
+          "both": 27,
+          "share": 1.63
+        },
+        {
+          "family": "Deviation - Track / Heading",
+          "slug": "off-course",
+          "both": 16,
+          "share": 0.96
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "slug": "rules-or-procedures-not-followed",
+          "both": 938,
+          "share": 56.51
+        },
+        {
+          "family": "Flight Deck / Cabin / Aircraft Event",
+          "slug": "problems-inside-the-aircraft",
+          "both": 94,
+          "share": 5.66
+        },
+        {
+          "family": "Ground Event / Encounter",
+          "slug": "trouble-on-the-ground",
+          "both": 1660,
+          "share": 100.0
+        },
+        {
+          "family": "Ground Excursion",
+          "slug": "left-the-runway-or-taxiway",
+          "both": 315,
+          "share": 18.98
+        },
+        {
+          "family": "Ground Incursion",
+          "slug": "on-a-runway-or-taxiway-without-permission",
+          "both": 103,
+          "share": 6.2
+        },
+        {
+          "family": "Inflight Event / Encounter",
+          "slug": "trouble-in-the-air",
+          "both": 261,
+          "share": 15.72
+        },
+        {
+          "family": "No Specific Anomaly Occurred",
+          "slug": "nothing-went-wrong-but-someone-was-worried",
+          "both": 22,
+          "share": 1.33
+        }
+      ]
+    },
+    {
+      "family": "Ground Excursion",
+      "plain_name": "Left the runway or taxiway",
+      "slug": "left-the-runway-or-taxiway",
+      "reports": 354,
+      "cells": [
+        {
+          "family": "ATC Issue",
+          "slug": "air-traffic-control-problem",
+          "both": 6,
+          "share": 1.69
+        },
+        {
+          "family": "Aircraft Equipment Problem",
+          "slug": "something-on-the-aircraft-broke",
+          "both": 141,
+          "share": 39.83
+        },
+        {
+          "family": "Airspace Violation",
+          "slug": "entered-airspace-without-permission",
+          "both": 0,
+          "share": 0.0
+        },
+        {
+          "family": "Conflict",
+          "slug": "too-close-to-another-aircraft",
+          "both": 15,
+          "share": 4.24
+        },
+        {
+          "family": "Deviation - Altitude",
+          "slug": "wrong-altitude",
+          "both": 0,
+          "share": 0.0
+        },
+        {
+          "family": "Deviation - Speed",
+          "slug": "wrong-speed",
+          "both": 7,
+          "share": 1.98
+        },
+        {
+          "family": "Deviation - Track / Heading",
+          "slug": "off-course",
+          "both": 2,
+          "share": 0.56
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "slug": "rules-or-procedures-not-followed",
+          "both": 130,
+          "share": 36.72
+        },
+        {
+          "family": "Flight Deck / Cabin / Aircraft Event",
+          "slug": "problems-inside-the-aircraft",
+          "both": 2,
+          "share": 0.56
+        },
+        {
+          "family": "Ground Event / Encounter",
+          "slug": "trouble-on-the-ground",
+          "both": 315,
+          "share": 88.98
+        },
+        {
+          "family": "Ground Excursion",
+          "slug": "left-the-runway-or-taxiway",
+          "both": 354,
+          "share": 100.0
+        },
+        {
+          "family": "Ground Incursion",
+          "slug": "on-a-runway-or-taxiway-without-permission",
+          "both": 14,
+          "share": 3.95
+        },
+        {
+          "family": "Inflight Event / Encounter",
+          "slug": "trouble-in-the-air",
+          "both": 83,
+          "share": 23.45
+        },
+        {
+          "family": "No Specific Anomaly Occurred",
+          "slug": "nothing-went-wrong-but-someone-was-worried",
+          "both": 1,
+          "share": 0.28
+        }
+      ]
+    },
+    {
+      "family": "Ground Incursion",
+      "plain_name": "On a runway or taxiway without permission",
+      "slug": "on-a-runway-or-taxiway-without-permission",
+      "reports": 489,
+      "cells": [
+        {
+          "family": "ATC Issue",
+          "slug": "air-traffic-control-problem",
+          "both": 140,
+          "share": 28.63
+        },
+        {
+          "family": "Aircraft Equipment Problem",
+          "slug": "something-on-the-aircraft-broke",
+          "both": 48,
+          "share": 9.82
+        },
+        {
+          "family": "Airspace Violation",
+          "slug": "entered-airspace-without-permission",
+          "both": 1,
+          "share": 0.2
+        },
+        {
+          "family": "Conflict",
+          "slug": "too-close-to-another-aircraft",
+          "both": 340,
+          "share": 69.53
+        },
+        {
+          "family": "Deviation - Altitude",
+          "slug": "wrong-altitude",
+          "both": 2,
+          "share": 0.41
+        },
+        {
+          "family": "Deviation - Speed",
+          "slug": "wrong-speed",
+          "both": 3,
+          "share": 0.61
+        },
+        {
+          "family": "Deviation - Track / Heading",
+          "slug": "off-course",
+          "both": 5,
+          "share": 1.02
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "slug": "rules-or-procedures-not-followed",
+          "both": 411,
+          "share": 84.05
+        },
+        {
+          "family": "Flight Deck / Cabin / Aircraft Event",
+          "slug": "problems-inside-the-aircraft",
+          "both": 11,
+          "share": 2.25
+        },
+        {
+          "family": "Ground Event / Encounter",
+          "slug": "trouble-on-the-ground",
+          "both": 103,
+          "share": 21.06
+        },
+        {
+          "family": "Ground Excursion",
+          "slug": "left-the-runway-or-taxiway",
+          "both": 14,
+          "share": 2.86
+        },
+        {
+          "family": "Ground Incursion",
+          "slug": "on-a-runway-or-taxiway-without-permission",
+          "both": 489,
+          "share": 100.0
+        },
+        {
+          "family": "Inflight Event / Encounter",
+          "slug": "trouble-in-the-air",
+          "both": 21,
+          "share": 4.29
+        },
+        {
+          "family": "No Specific Anomaly Occurred",
+          "slug": "nothing-went-wrong-but-someone-was-worried",
+          "both": 2,
+          "share": 0.41
+        }
+      ]
+    },
+    {
+      "family": "Inflight Event / Encounter",
+      "plain_name": "Trouble in the air",
+      "slug": "trouble-in-the-air",
+      "reports": 2447,
+      "cells": [
+        {
+          "family": "ATC Issue",
+          "slug": "air-traffic-control-problem",
+          "both": 515,
+          "share": 21.05
+        },
+        {
+          "family": "Aircraft Equipment Problem",
+          "slug": "something-on-the-aircraft-broke",
+          "both": 812,
+          "share": 33.18
+        },
+        {
+          "family": "Airspace Violation",
+          "slug": "entered-airspace-without-permission",
+          "both": 62,
+          "share": 2.53
+        },
+        {
+          "family": "Conflict",
+          "slug": "too-close-to-another-aircraft",
+          "both": 160,
+          "share": 6.54
+        },
+        {
+          "family": "Deviation - Altitude",
+          "slug": "wrong-altitude",
+          "both": 617,
+          "share": 25.21
+        },
+        {
+          "family": "Deviation - Speed",
+          "slug": "wrong-speed",
+          "both": 246,
+          "share": 10.05
+        },
+        {
+          "family": "Deviation - Track / Heading",
+          "slug": "off-course",
+          "both": 257,
+          "share": 10.5
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "slug": "rules-or-procedures-not-followed",
+          "both": 1515,
+          "share": 61.91
+        },
+        {
+          "family": "Flight Deck / Cabin / Aircraft Event",
+          "slug": "problems-inside-the-aircraft",
+          "both": 69,
+          "share": 2.82
+        },
+        {
+          "family": "Ground Event / Encounter",
+          "slug": "trouble-on-the-ground",
+          "both": 261,
+          "share": 10.67
+        },
+        {
+          "family": "Ground Excursion",
+          "slug": "left-the-runway-or-taxiway",
+          "both": 83,
+          "share": 3.39
+        },
+        {
+          "family": "Ground Incursion",
+          "slug": "on-a-runway-or-taxiway-without-permission",
+          "both": 21,
+          "share": 0.86
+        },
+        {
+          "family": "Inflight Event / Encounter",
+          "slug": "trouble-in-the-air",
+          "both": 2447,
+          "share": 100.0
+        },
+        {
+          "family": "No Specific Anomaly Occurred",
+          "slug": "nothing-went-wrong-but-someone-was-worried",
+          "both": 11,
+          "share": 0.45
+        }
+      ]
+    },
+    {
+      "family": "No Specific Anomaly Occurred",
+      "plain_name": "Nothing went wrong, but someone was worried",
+      "slug": "nothing-went-wrong-but-someone-was-worried",
+      "reports": 115,
+      "cells": [
+        {
+          "family": "ATC Issue",
+          "slug": "air-traffic-control-problem",
+          "both": 25,
+          "share": 21.74
+        },
+        {
+          "family": "Aircraft Equipment Problem",
+          "slug": "something-on-the-aircraft-broke",
+          "both": 30,
+          "share": 26.09
+        },
+        {
+          "family": "Airspace Violation",
+          "slug": "entered-airspace-without-permission",
+          "both": 3,
+          "share": 2.61
+        },
+        {
+          "family": "Conflict",
+          "slug": "too-close-to-another-aircraft",
+          "both": 9,
+          "share": 7.83
+        },
+        {
+          "family": "Deviation - Altitude",
+          "slug": "wrong-altitude",
+          "both": 2,
+          "share": 1.74
+        },
+        {
+          "family": "Deviation - Speed",
+          "slug": "wrong-speed",
+          "both": 2,
+          "share": 1.74
+        },
+        {
+          "family": "Deviation - Track / Heading",
+          "slug": "off-course",
+          "both": 1,
+          "share": 0.87
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "slug": "rules-or-procedures-not-followed",
+          "both": 59,
+          "share": 51.3
+        },
+        {
+          "family": "Flight Deck / Cabin / Aircraft Event",
+          "slug": "problems-inside-the-aircraft",
+          "both": 9,
+          "share": 7.83
+        },
+        {
+          "family": "Ground Event / Encounter",
+          "slug": "trouble-on-the-ground",
+          "both": 22,
+          "share": 19.13
+        },
+        {
+          "family": "Ground Excursion",
+          "slug": "left-the-runway-or-taxiway",
+          "both": 1,
+          "share": 0.87
+        },
+        {
+          "family": "Ground Incursion",
+          "slug": "on-a-runway-or-taxiway-without-permission",
+          "both": 2,
+          "share": 1.74
+        },
+        {
+          "family": "Inflight Event / Encounter",
+          "slug": "trouble-in-the-air",
+          "both": 11,
+          "share": 9.57
+        },
+        {
+          "family": "No Specific Anomaly Occurred",
+          "slug": "nothing-went-wrong-but-someone-was-worried",
+          "both": 115,
+          "share": 100.0
+        }
+      ]
+    }
+  ]
+}
