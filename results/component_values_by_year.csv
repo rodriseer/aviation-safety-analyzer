@@ -1,0 +1,359 @@
+value,reports_first,reports_last,reports_both
+Engine,190,233,423
+Turbine Engine,107,117,224
+GPS & Other Satellite Navigation,92,96,188
+Door,11,114,125
+Hydraulic System,54,63,117
+Pressurization System,54,44,98
+Cockpit Window,45,40,85
+Landing Gear,46,39,85
+Electrical Power,31,35,66
+Autopilot,24,38,62
+Brake System,31,31,62
+Air Conditioning and Pressurization Pack,25,36,61
+Nosewheel Steering,27,23,50
+Parking Brake,28,22,50
+Fuel System,22,26,48
+Unknown,27,21,48
+Autoflight System,25,19,44
+Main Gear Tire,21,23,44
+Reciprocating Engine Assembly,26,18,44
+Wheels/Tires/Brakes,14,29,43
+Normal Brake System,18,23,41
+Escape Slide,5,30,35
+Navigational Equipment and Processing,20,15,35
+FMS/FMC,14,19,33
+Airspeed Indicator,16,16,32
+APU,18,14,32
+Exterior Pax/Crew Door,12,20,32
+Nose Gear,10,22,32
+Horizontal Stabilizer Trim,18,12,30
+Engine Control,9,20,29
+AC Generator/Alternator,11,17,28
+Hydraulic Main System,11,17,28
+Aeroplane Flight Control,9,18,27
+Flap Control (Trailing & Leading Edge),9,17,26
+Landing Gear Indicating System,9,17,26
+Cargo Door,15,10,25
+Communication Systems,13,11,24
+Throttle/Power Lever,8,16,24
+GPWS,11,11,22
+Rudder Control System,11,11,22
+Generator Drive,14,6,20
+Weather Radar,8,11,19
+Air/Ground Communication,7,11,18
+Connectors,10,8,18
+Flap/Slat Control System,11,7,18
+Lubrication Oil,6,12,18
+Pitot-Static System,6,12,18
+Pneumatic Valve/Bleed Valve,7,11,18
+Fittings,9,8,17
+Hydraulic System Pump,9,7,16
+Elevator Trim System,8,7,15
+PFD,7,8,15
+AHRS/ND,2,12,14
+Electrical Wiring & Connectors,8,6,14
+Pressurization Control System,6,8,14
+Tires,8,6,14
+Main Gear,9,4,13
+Navigation Database,7,6,13
+Rudder,4,9,13
+Rudder Pedal,8,5,13
+Transponder,4,9,13
+Air Data Computer,5,7,12
+Cargo Compartment Fire/Overheat Warning,7,5,12
+FADEC / TCC,1,11,12
+Fuel Quantity-Pressure Indication,7,5,12
+Gear Extend/Retract Mechanism,6,6,12
+Hydraulic System Lines,7,5,12
+Oil Filler Cap,7,5,12
+Trailing Edge Flap,7,5,12
+Elevator ControlSystem,4,7,11
+Engine Air Anti-Ice,4,7,11
+Fuel Booster Pump,6,5,11
+Fuel Selector,7,4,11
+Fuel Tank Cap,6,5,11
+Hydraulic Fluid,9,2,11
+ILS/VOR,6,5,11
+Oil Pressure Indication,7,4,11
+Service/Access Door,6,5,11
+Spoiler System,7,4,11
+Aileron Control System,5,5,10
+Autothrottle/Speed Control,3,7,10
+Cowling,3,7,10
+Oil Filter,6,4,10
+Propeller,9,1,10
+Rudder Trim System,2,8,10
+Speedbrake/Spoiler,2,8,10
+Traffic Collision Avoidance System (TCAS),5,5,10
+ADS-B (Automatic Dependent Surveillance - Broadcast),5,4,9
+DC Battery,4,5,9
+Fire/Overheat Warning,1,8,9
+Fuel Crossfeed,3,6,9
+Fuel Distribution System,7,2,9
+INS / IRS / IRU,5,4,9
+Nose Gear Tire,4,5,9
+Propeller Blade,3,6,9
+Turbine Engine Thrust Reverser,7,2,9
+Ice/Rain Protection System,5,3,8
+Oxygen System/Crew,5,3,8
+Pneumatic Ducting,2,6,8
+AC Generation,4,3,7
+Cabin Furnishing,1,6,7
+Engine Vibration Indication,6,1,7
+Flight Director,1,6,7
+Fuel Tank,3,4,7
+Nose Gear Wheel,4,3,7
+Pneumatic System,1,6,7
+Powerplant Fire/Overheat Warning,2,5,7
+Radio Altimeter,4,3,7
+ACARS,4,2,6
+Aileron,3,3,6
+Altimeter,3,3,6
+Cowling/Nacelle Fasteners,3,3,6
+DC Generator,3,3,6
+Engine Temperature Indication,4,2,6
+Flight Dynamics Navigation and Safety,5,1,6
+Hydraulic Syst Reservoir Tank,3,3,6
+Latches,3,3,6
+Magneto/Distributor,1,5,6
+Transmitter (UAS),2,4,6
+UAS Component Unknown / Undifferentiated,0,6,6
+Aileron Trim System,3,2,5
+Air Conditioning Distribution Ducting,2,3,5
+Air Conditioning Distribution System,2,3,5
+Angle of Attack Vane,2,3,5
+any cooling fan,2,3,5
+Battery (UAS),1,4,5
+Cabin Crew Seat,3,2,5
+Cargo Restraint/Tie Down,2,3,5
+Clamps,2,3,5
+Compressor Stator/Vane,1,4,5
+Cooling Fan,2,3,5
+EICAS/EAD/ECAM,2,3,5
+Electrical Distribution,2,3,5
+Electrical Distribution Busbar,3,2,5
+Emergency Exit,1,4,5
+Engine Exhaust System,2,3,5
+Engine Starting System,1,4,5
+Fire Protection System,3,2,5
+Flap/Slat Indication,2,3,5
+Galley Furnishing,1,4,5
+Horizontal Stabilizer Control,3,2,5
+Hydraulic Syst Pressure/Temp Indication,2,3,5
+Indicating and Warning - Fuel System,3,2,5
+Indicating and Warning - Landing Gear,3,2,5
+Instrument and Control Panels,2,3,5
+Oil Indicating System,2,3,5
+Propeller Pitch Change Mechanism,0,5,5
+Receiver (UAS),3,2,5
+Turbine Assemb Blade,3,2,5
+Airframe,1,3,4
+Attitude Indicator(Gyro/Horizon/ADI),4,0,4
+Carburetor,2,2,4
+Coalescer Bag,3,1,4
+Cockpit Door,3,1,4
+& Connectors,1,3,4
+Electronic Flt Bag (EFB),1,3,4
+Elevator,1,3,4
+Engine Fuel Filter,2,2,4
+Engine Indications,1,3,4
+FCC (Flight Control Computer),2,2,4
+Flap Fairing,2,2,4
+Fuel,4,0,4
+Fuel Line,1,3,4
+Gear Down Lock,1,3,4
+GPS Module (UAS),1,3,4
+Horizontal Stabilizer Trim Motor,2,2,4
+Indicating and Warning - Flight & Navigation Systems,3,1,4
+Indicating and Warning - Hydraulics,3,1,4
+Performance/Thrust Management Computer,0,4,4
+Pilot Seat,3,1,4
+PMC,0,4,4
+Pneumatic System - Indicating and Warning,1,3,4
+Stall Protection System,3,1,4
+Wheel Assemblies,1,3,4
+Window,1,3,4
+Altitude Hold/Capture,2,1,3
+Cylinder,2,1,3
+Emergency Extension System,2,1,3
+Engine Air Pneumatic Ducting,2,1,3
+Engine Oil Seals,2,1,3
+Exhaust Turbo Charger,1,2,3
+Fan Blade,0,3,3
+FCU (Flight Control Unit),2,1,3
+Fire Detectors & Warning,1,2,3
+Fire Extinguishing,1,2,3
+Ground Control Station (UAS),1,2,3
+Ice/Rain Protection System Indicating & Warning,1,2,3
+Leading Edge Flap,1,2,3
+Leading Edge Slat,1,2,3
+Main Gear Door,1,2,3
+Main Gear Wheel,2,1,3
+Motor / Engine Unit (UAS),0,3,3
+Oil Distribution,2,1,3
+Oil Line,0,3,3
+Oil Storage,3,0,3
+Overheat,1,2,3
+Powerplant Lubrication System,0,3,3
+Propeller Control,1,2,3
+Thrust Reverser Control,1,2,3
+Toilet Smoke,1,2,3
+Valve/Oil System,3,0,3
+Wing,2,1,3
+Wing Leading Edge,1,2,3
+Wingtip,2,1,3
+Aerofoil Ice System,1,1,2
+Air Conditioning Compressor,1,1,2
+Aircraft Cooling System,1,1,2
+Aircraft Documentation,1,1,2
+Aircraft Heating System,1,1,2
+Air Cycle Machine,1,1,2
+Altitude Alert,0,2,2
+Antiskid System,0,2,2
+APU Fire/Overheat Warning,1,1,2
+APU Pneumatic System & Ducting,0,2,2
+Autoflight Yaw Damper,1,1,2
+Cabin Entertainment,1,1,2
+Cargo Equipment,2,0,2
+Cargo Pit Compartment,1,1,2
+Compressor Blade,1,1,2
+Compressor Bleed Valve,1,1,2
+Door Warning System,0,2,2
+Electronic Library (other than Nav database),0,2,2
+Engine Air,1,1,2
+Engine Air Starter,2,0,2
+Engine Torque Indication,0,2,2
+Exhaust Manifold,1,1,2
+Exhaust Pipe,0,2,2
+Flight Control System (UAS),0,2,2
+Fuel Contents Indication,1,1,2
+Fuel Control Computer,0,2,2
+Fuel Pressure Indication,0,2,2
+Fuel Storage System,0,2,2
+Fuselage Skin,2,0,2
+Fuselage Tail Cone,0,2,2
+Ground Control Module (UAS),0,2,2
+Helicopter Gearbox and Drive,0,2,2
+Horizontal Stabilizer,0,2,2
+Hydraulic Syst Valve,0,2,2
+Ignition System,0,2,2
+Nose Gear Door,0,2,2
+Oil Contents Indication,2,0,2
+Oil Cooler,1,1,2
+Other Fire Extinguishing System,1,1,2
+Oxygen System/General,1,1,2
+Pax Seat,2,0,2
+Pitot/Static Ice System,2,0,2
+Pneumatic Duct Fire/Overheat Warning,2,0,2
+Powerplant Fuel Control,1,1,2
+Pressurization Outflow Valve,1,1,2
+Propeller Assembly,1,1,2
+Propeller Spinner,1,1,2
+Remote ID Broadcast Module,0,2,2
+Reverser Lockout,0,2,2
+System Monitor: Indicating and Warning,1,1,2
+Tail Wheel,0,2,2
+Toilet Furnishing,1,1,2
+Turbine Assembly,2,0,2
+Turbine Assembly Stator/Vane,0,2,2
+VHF,1,1,2
+Window Ice/Rain System,1,1,2
+Accessory Drive Section,0,1,1
+Aero Charts,1,0,1
+Aircraft Auto Temperature System,1,0,1
+Aircraft Furnishing,1,0,1
+Anticollision Light,1,0,1
+Approach Coupler,0,1,1
+Autoland,0,1,1
+Battery Management System (UAS),0,1,1
+Battery Mount (UAS),1,0,1
+Cabin Lighting,1,0,1
+Cabin Window,1,0,1
+Carburetor Heat Control,1,0,1
+Cargo/Baggage,0,1,1
+Central Computer,0,1,1
+Circuit Breaker / Fuse / Thermocouple,0,1,1
+Cockpit/Cabin Communication,0,1,1
+Compass (HSI/ETC),0,1,1
+control,1,0,1
+DC Generation Indicating and Warning System,0,1,1
+De-Icing Fluid,0,1,1
+DME,0,1,1
+Door Window,1,0,1
+ELB / ELT,0,1,1
+Electrical/Electronic Panel & Parts,0,1,1
+Electronic Speed Controllers / Motherboard,0,1,1
+Elevator Control Column,0,1,1
+Elevator Tab,1,0,1
+Emergency Brake System,1,0,1
+Engine Borescope Plug,1,0,1
+Engine Driven Pump,1,0,1
+External Power,0,1,1
+Fire Extinguishing Indication System,1,0,1
+First Aid Equipment,1,0,1
+Flight Dynamics,1,0,1
+Fuel Flow Indication,0,1,1
+Fuel Temp Indication,0,1,1
+Fuselage,0,1,1
+Fuselage Main Frame,1,0,1
+Fuselage Panel,1,0,1
+Galley Fire/Overheat Warning,0,1,1
+Gearbox,1,0,1
+Gear Float,0,1,1
+Gear Pins,1,0,1
+Generator Drive Indicators and Warning System,0,1,1
+Ground Spoiler,0,1,1
+Hydraulic Actuator,1,0,1
+Hydraulic Lines,1,0,1
+Igniter Plug,1,0,1
+including Medical Kit & Defibrillator,1,0,1
+Indicating and Warning - Air Conditioning and Press.,1,0,1
+Indicating and Warning - Lighting Systems,0,1,1
+indication,1,0,1
+Intake Assembly,1,0,1
+Intake Ice System,0,1,1
+Interior Door,0,1,1
+Inverter,0,1,1
+Lifevest/Jacket,0,1,1
+Mach Trim,1,0,1
+Main Rotor,0,1,1
+Main Rotor Blade,0,1,1
+Main Rotor Brake,0,1,1
+Manifold Pressure Indication,1,0,1
+MCP,0,1,1
+Motor Controller (UAS),0,1,1
+Nacelle Fire/Overheat Warning,1,0,1
+Nacelle/Pylon Fairing,1,0,1
+Oil Temperature Indication,1,0,1
+Oxygen System/Portable,0,1,1
+Piston,0,1,1
+Pneumatic Control Valves,0,1,1
+Portable Extinguisher,1,0,1
+Potable Water Storage,1,0,1
+Powerplant Accessory Gearbox,1,0,1
+Powerplant Fuel Control Unit,1,0,1
+Powerplant Fuel System,1,0,1
+Powerplant Fuel Valve,1,0,1
+Powerplant Mounting,0,1,1
+Propeller Autofeather System,0,1,1
+Propeller Ice System,0,1,1
+Rain Repellent System,0,1,1
+RPM/N1/N2/Etc Indication,0,1,1
+Safety Instrumentation & Information,0,1,1
+Speed (Rate Sensing),0,1,1
+Standby Magnetic Compass,0,1,1
+Static Wick,0,1,1
+Supplemental Landing Gear,1,0,1
+Tail Rotor Drive Gearbox,1,0,1
+Turbine Assemb Disc,0,1,1
+Turbine Reverser,0,1,1
+Turn/Bank Indicator,0,1,1
+UHF,1,0,1
+Video Transmitter (UAS),1,0,1
+Waste Water Disposal System,0,1,1
+Windshield Wiper System,1,0,1
+Wing Access Panel,0,1,1
+Wing Flight Control Surface,0,1,1
+Wing Skin,0,1,1
+Yaw Control,0,1,1

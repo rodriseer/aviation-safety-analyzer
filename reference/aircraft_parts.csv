@@ -1,0 +1,359 @@
+component_value,part_group,sort_order,report_count
+Landing Gear,"Landing gear, wheels and brakes",1,85
+Brake System,"Landing gear, wheels and brakes",1,62
+Nosewheel Steering,"Landing gear, wheels and brakes",1,50
+Parking Brake,"Landing gear, wheels and brakes",1,50
+Main Gear Tire,"Landing gear, wheels and brakes",1,44
+Wheels/Tires/Brakes,"Landing gear, wheels and brakes",1,43
+Normal Brake System,"Landing gear, wheels and brakes",1,41
+Nose Gear,"Landing gear, wheels and brakes",1,32
+Landing Gear Indicating System,"Landing gear, wheels and brakes",1,26
+Tires,"Landing gear, wheels and brakes",1,14
+Main Gear,"Landing gear, wheels and brakes",1,13
+Gear Extend/Retract Mechanism,"Landing gear, wheels and brakes",1,12
+Nose Gear Tire,"Landing gear, wheels and brakes",1,9
+Nose Gear Wheel,"Landing gear, wheels and brakes",1,7
+Indicating and Warning - Landing Gear,"Landing gear, wheels and brakes",1,5
+Gear Down Lock,"Landing gear, wheels and brakes",1,4
+Wheel Assemblies,"Landing gear, wheels and brakes",1,4
+Emergency Extension System,"Landing gear, wheels and brakes",1,3
+Main Gear Door,"Landing gear, wheels and brakes",1,3
+Main Gear Wheel,"Landing gear, wheels and brakes",1,3
+Antiskid System,"Landing gear, wheels and brakes",1,2
+Nose Gear Door,"Landing gear, wheels and brakes",1,2
+Tail Wheel,"Landing gear, wheels and brakes",1,2
+Emergency Brake System,"Landing gear, wheels and brakes",1,1
+Supplemental Landing Gear,"Landing gear, wheels and brakes",1,1
+Door,Doors and escape slides,2,125
+Escape Slide,Doors and escape slides,2,35
+Exterior Pax/Crew Door,Doors and escape slides,2,32
+Cargo Door,Doors and escape slides,2,25
+Service/Access Door,Doors and escape slides,2,11
+Latches,Doors and escape slides,2,6
+Emergency Exit,Doors and escape slides,2,5
+Cockpit Door,Doors and escape slides,2,4
+Door Warning System,Doors and escape slides,2,2
+Interior Door,Doors and escape slides,2,1
+Engine,Engines and thrust,3,423
+Turbine Engine,Engines and thrust,3,224
+Reciprocating Engine Assembly,Engines and thrust,3,44
+APU,Engines and thrust,3,32
+Engine Control,Engines and thrust,3,29
+Throttle/Power Lever,Engines and thrust,3,24
+Lubrication Oil,Engines and thrust,3,18
+FADEC / TCC,Engines and thrust,3,12
+Oil Filler Cap,Engines and thrust,3,12
+Engine Air Anti-Ice,Engines and thrust,3,11
+Oil Pressure Indication,Engines and thrust,3,11
+Cowling,Engines and thrust,3,10
+Oil Filter,Engines and thrust,3,10
+Propeller,Engines and thrust,3,10
+Propeller Blade,Engines and thrust,3,9
+Turbine Engine Thrust Reverser,Engines and thrust,3,9
+Engine Vibration Indication,Engines and thrust,3,7
+Powerplant Fire/Overheat Warning,Engines and thrust,3,7
+Cowling/Nacelle Fasteners,Engines and thrust,3,6
+Engine Temperature Indication,Engines and thrust,3,6
+Magneto/Distributor,Engines and thrust,3,6
+Compressor Stator/Vane,Engines and thrust,3,5
+Engine Exhaust System,Engines and thrust,3,5
+Engine Starting System,Engines and thrust,3,5
+Oil Indicating System,Engines and thrust,3,5
+Propeller Pitch Change Mechanism,Engines and thrust,3,5
+Turbine Assemb Blade,Engines and thrust,3,5
+Carburetor,Engines and thrust,3,4
+Coalescer Bag,Engines and thrust,3,4
+Engine Fuel Filter,Engines and thrust,3,4
+Engine Indications,Engines and thrust,3,4
+PMC,Engines and thrust,3,4
+Performance/Thrust Management Computer,Engines and thrust,3,4
+Cylinder,Engines and thrust,3,3
+Engine Air Pneumatic Ducting,Engines and thrust,3,3
+Engine Oil Seals,Engines and thrust,3,3
+Exhaust Turbo Charger,Engines and thrust,3,3
+Fan Blade,Engines and thrust,3,3
+Motor / Engine Unit (UAS),Engines and thrust,3,3
+Oil Distribution,Engines and thrust,3,3
+Oil Line,Engines and thrust,3,3
+Oil Storage,Engines and thrust,3,3
+Powerplant Lubrication System,Engines and thrust,3,3
+Propeller Control,Engines and thrust,3,3
+Thrust Reverser Control,Engines and thrust,3,3
+Valve/Oil System,Engines and thrust,3,3
+APU Fire/Overheat Warning,Engines and thrust,3,2
+APU Pneumatic System & Ducting,Engines and thrust,3,2
+Air Conditioning Compressor,Engines and thrust,3,2
+Compressor Blade,Engines and thrust,3,2
+Compressor Bleed Valve,Engines and thrust,3,2
+Engine Air,Engines and thrust,3,2
+Engine Air Starter,Engines and thrust,3,2
+Engine Torque Indication,Engines and thrust,3,2
+Exhaust Manifold,Engines and thrust,3,2
+Exhaust Pipe,Engines and thrust,3,2
+Helicopter Gearbox and Drive,Engines and thrust,3,2
+Ignition System,Engines and thrust,3,2
+Oil Contents Indication,Engines and thrust,3,2
+Oil Cooler,Engines and thrust,3,2
+Powerplant Fuel Control,Engines and thrust,3,2
+Propeller Assembly,Engines and thrust,3,2
+Propeller Spinner,Engines and thrust,3,2
+Reverser Lockout,Engines and thrust,3,2
+Turbine Assembly,Engines and thrust,3,2
+Turbine Assembly Stator/Vane,Engines and thrust,3,2
+Carburetor Heat Control,Engines and thrust,3,1
+Engine Borescope Plug,Engines and thrust,3,1
+Engine Driven Pump,Engines and thrust,3,1
+Gearbox,Engines and thrust,3,1
+Nacelle Fire/Overheat Warning,Engines and thrust,3,1
+Nacelle/Pylon Fairing,Engines and thrust,3,1
+Oil Temperature Indication,Engines and thrust,3,1
+Powerplant Accessory Gearbox,Engines and thrust,3,1
+Powerplant Fuel Control Unit,Engines and thrust,3,1
+Powerplant Fuel System,Engines and thrust,3,1
+Powerplant Fuel Valve,Engines and thrust,3,1
+Powerplant Mounting,Engines and thrust,3,1
+Propeller Autofeather System,Engines and thrust,3,1
+Propeller Ice System,Engines and thrust,3,1
+Tail Rotor Drive Gearbox,Engines and thrust,3,1
+Turbine Assemb Disc,Engines and thrust,3,1
+Turbine Reverser,Engines and thrust,3,1
+Horizontal Stabilizer Trim,Wings and flight controls,4,30
+Aeroplane Flight Control,Wings and flight controls,4,27
+Flap Control (Trailing & Leading Edge),Wings and flight controls,4,26
+Rudder Control System,Wings and flight controls,4,22
+Flap/Slat Control System,Wings and flight controls,4,18
+Elevator Trim System,Wings and flight controls,4,15
+Rudder,Wings and flight controls,4,13
+Rudder Pedal,Wings and flight controls,4,13
+Trailing Edge Flap,Wings and flight controls,4,12
+Elevator ControlSystem,Wings and flight controls,4,11
+Spoiler System,Wings and flight controls,4,11
+Aileron Control System,Wings and flight controls,4,10
+Rudder Trim System,Wings and flight controls,4,10
+Speedbrake/Spoiler,Wings and flight controls,4,10
+Aileron,Wings and flight controls,4,6
+Hydraulic Syst Reservoir Tank,Wings and flight controls,4,6
+Aileron Trim System,Wings and flight controls,4,5
+Angle of Attack Vane,Wings and flight controls,4,5
+Flap/Slat Indication,Wings and flight controls,4,5
+Horizontal Stabilizer Control,Wings and flight controls,4,5
+Elevator,Wings and flight controls,4,4
+Flap Fairing,Wings and flight controls,4,4
+Horizontal Stabilizer Trim Motor,Wings and flight controls,4,4
+Stall Protection System,Wings and flight controls,4,4
+Leading Edge Flap,Wings and flight controls,4,3
+Leading Edge Slat,Wings and flight controls,4,3
+Wing,Wings and flight controls,4,3
+Wing Leading Edge,Wings and flight controls,4,3
+Wingtip,Wings and flight controls,4,3
+Horizontal Stabilizer,Wings and flight controls,4,2
+Elevator Control Column,Wings and flight controls,4,1
+Elevator Tab,Wings and flight controls,4,1
+Ground Spoiler,Wings and flight controls,4,1
+Mach Trim,Wings and flight controls,4,1
+Wing Access Panel,Wings and flight controls,4,1
+Wing Flight Control Surface,Wings and flight controls,4,1
+Wing Skin,Wings and flight controls,4,1
+Yaw Control,Wings and flight controls,4,1
+GPS & Other Satellite Navigation,Cockpit instruments and avionics,5,188
+Autopilot,Cockpit instruments and avionics,5,62
+Autoflight System,Cockpit instruments and avionics,5,44
+Navigational Equipment and Processing,Cockpit instruments and avionics,5,35
+FMS/FMC,Cockpit instruments and avionics,5,33
+Airspeed Indicator,Cockpit instruments and avionics,5,32
+Communication Systems,Cockpit instruments and avionics,5,24
+GPWS,Cockpit instruments and avionics,5,22
+Weather Radar,Cockpit instruments and avionics,5,19
+Air/Ground Communication,Cockpit instruments and avionics,5,18
+Pitot-Static System,Cockpit instruments and avionics,5,18
+PFD,Cockpit instruments and avionics,5,15
+AHRS/ND,Cockpit instruments and avionics,5,14
+Navigation Database,Cockpit instruments and avionics,5,13
+Transponder,Cockpit instruments and avionics,5,13
+Air Data Computer,Cockpit instruments and avionics,5,12
+Cargo Compartment Fire/Overheat Warning,Cockpit instruments and avionics,5,12
+Fuel Quantity-Pressure Indication,Cockpit instruments and avionics,5,12
+ILS/VOR,Cockpit instruments and avionics,5,11
+Autothrottle/Speed Control,Cockpit instruments and avionics,5,10
+Traffic Collision Avoidance System (TCAS),Cockpit instruments and avionics,5,10
+ADS-B (Automatic Dependent Surveillance - Broadcast),Cockpit instruments and avionics,5,9
+Fire/Overheat Warning,Cockpit instruments and avionics,5,9
+INS / IRS / IRU,Cockpit instruments and avionics,5,9
+Flight Director,Cockpit instruments and avionics,5,7
+Radio Altimeter,Cockpit instruments and avionics,5,7
+ACARS,Cockpit instruments and avionics,5,6
+Altimeter,Cockpit instruments and avionics,5,6
+Flight Dynamics Navigation and Safety,Cockpit instruments and avionics,5,6
+EICAS/EAD/ECAM,Cockpit instruments and avionics,5,5
+Hydraulic Syst Pressure/Temp Indication,Cockpit instruments and avionics,5,5
+Indicating and Warning - Fuel System,Cockpit instruments and avionics,5,5
+Instrument and Control Panels,Cockpit instruments and avionics,5,5
+Attitude Indicator(Gyro/Horizon/ADI),Cockpit instruments and avionics,5,4
+Electronic Flt Bag (EFB),Cockpit instruments and avionics,5,4
+FCC (Flight Control Computer),Cockpit instruments and avionics,5,4
+GPS Module (UAS),Cockpit instruments and avionics,5,4
+Indicating and Warning - Flight & Navigation Systems,Cockpit instruments and avionics,5,4
+Indicating and Warning - Hydraulics,Cockpit instruments and avionics,5,4
+Pneumatic System - Indicating and Warning,Cockpit instruments and avionics,5,4
+Altitude Hold/Capture,Cockpit instruments and avionics,5,3
+FCU (Flight Control Unit),Cockpit instruments and avionics,5,3
+Fire Detectors & Warning,Cockpit instruments and avionics,5,3
+Ice/Rain Protection System Indicating & Warning,Cockpit instruments and avionics,5,3
+Altitude Alert,Cockpit instruments and avionics,5,2
+Autoflight Yaw Damper,Cockpit instruments and avionics,5,2
+Electronic Library (other than Nav database),Cockpit instruments and avionics,5,2
+Fuel Contents Indication,Cockpit instruments and avionics,5,2
+Fuel Control Computer,Cockpit instruments and avionics,5,2
+Fuel Pressure Indication,Cockpit instruments and avionics,5,2
+Pitot/Static Ice System,Cockpit instruments and avionics,5,2
+Pneumatic Duct Fire/Overheat Warning,Cockpit instruments and avionics,5,2
+System Monitor: Indicating and Warning,Cockpit instruments and avionics,5,2
+Central Computer,Cockpit instruments and avionics,5,1
+Cockpit/Cabin Communication,Cockpit instruments and avionics,5,1
+Compass (HSI/ETC),Cockpit instruments and avionics,5,1
+DC Generation Indicating and Warning System,Cockpit instruments and avionics,5,1
+DME,Cockpit instruments and avionics,5,1
+Fire Extinguishing Indication System,Cockpit instruments and avionics,5,1
+Fuel Flow Indication,Cockpit instruments and avionics,5,1
+Fuel Temp Indication,Cockpit instruments and avionics,5,1
+Galley Fire/Overheat Warning,Cockpit instruments and avionics,5,1
+Generator Drive Indicators and Warning System,Cockpit instruments and avionics,5,1
+Indicating and Warning - Air Conditioning and Press.,Cockpit instruments and avionics,5,1
+Indicating and Warning - Lighting Systems,Cockpit instruments and avionics,5,1
+MCP,Cockpit instruments and avionics,5,1
+Manifold Pressure Indication,Cockpit instruments and avionics,5,1
+RPM/N1/N2/Etc Indication,Cockpit instruments and avionics,5,1
+Safety Instrumentation & Information,Cockpit instruments and avionics,5,1
+Standby Magnetic Compass,Cockpit instruments and avionics,5,1
+Static Wick,Cockpit instruments and avionics,5,1
+Turn/Bank Indicator,Cockpit instruments and avionics,5,1
+indication,Cockpit instruments and avionics,5,1
+Electrical Power,Electrical system,6,66
+AC Generator/Alternator,Electrical system,6,28
+Generator Drive,Electrical system,6,20
+Connectors,Electrical system,6,18
+Electrical Wiring & Connectors,Electrical system,6,14
+DC Battery,Electrical system,6,9
+AC Generation,Electrical system,6,7
+DC Generator,Electrical system,6,6
+Battery (UAS),Electrical system,6,5
+Clamps,Electrical system,6,5
+Electrical Distribution,Electrical system,6,5
+Electrical Distribution Busbar,Electrical system,6,5
+& Connectors,Electrical system,6,4
+Anticollision Light,Electrical system,6,1
+Battery Management System (UAS),Electrical system,6,1
+Battery Mount (UAS),Electrical system,6,1
+Cabin Lighting,Electrical system,6,1
+Circuit Breaker / Fuse / Thermocouple,Electrical system,6,1
+Electrical/Electronic Panel & Parts,Electrical system,6,1
+Inverter,Electrical system,6,1
+Hydraulic System,Fuel and hydraulic systems,7,117
+Fuel System,Fuel and hydraulic systems,7,48
+Hydraulic Main System,Fuel and hydraulic systems,7,28
+Fittings,Fuel and hydraulic systems,7,17
+Hydraulic System Pump,Fuel and hydraulic systems,7,16
+Hydraulic System Lines,Fuel and hydraulic systems,7,12
+Fuel Booster Pump,Fuel and hydraulic systems,7,11
+Fuel Selector,Fuel and hydraulic systems,7,11
+Fuel Tank Cap,Fuel and hydraulic systems,7,11
+Hydraulic Fluid,Fuel and hydraulic systems,7,11
+Fuel Crossfeed,Fuel and hydraulic systems,7,9
+Fuel Distribution System,Fuel and hydraulic systems,7,9
+Fuel Tank,Fuel and hydraulic systems,7,7
+Fuel,Fuel and hydraulic systems,7,4
+Fuel Line,Fuel and hydraulic systems,7,4
+Fuel Storage System,Fuel and hydraulic systems,7,2
+Hydraulic Syst Valve,Fuel and hydraulic systems,7,2
+Hydraulic Actuator,Fuel and hydraulic systems,7,1
+Hydraulic Lines,Fuel and hydraulic systems,7,1
+Pressurization System,"Cabin, cargo and pressurization",8,98
+Air Conditioning and Pressurization Pack,"Cabin, cargo and pressurization",8,61
+Pneumatic Valve/Bleed Valve,"Cabin, cargo and pressurization",8,18
+Pressurization Control System,"Cabin, cargo and pressurization",8,14
+Oxygen System/Crew,"Cabin, cargo and pressurization",8,8
+Pneumatic Ducting,"Cabin, cargo and pressurization",8,8
+Cabin Furnishing,"Cabin, cargo and pressurization",8,7
+Pneumatic System,"Cabin, cargo and pressurization",8,7
+Air Conditioning Distribution Ducting,"Cabin, cargo and pressurization",8,5
+Air Conditioning Distribution System,"Cabin, cargo and pressurization",8,5
+Cabin Crew Seat,"Cabin, cargo and pressurization",8,5
+Cargo Restraint/Tie Down,"Cabin, cargo and pressurization",8,5
+Cooling Fan,"Cabin, cargo and pressurization",8,5
+Fire Protection System,"Cabin, cargo and pressurization",8,5
+Galley Furnishing,"Cabin, cargo and pressurization",8,5
+any cooling fan,"Cabin, cargo and pressurization",8,5
+Pilot Seat,"Cabin, cargo and pressurization",8,4
+Fire Extinguishing,"Cabin, cargo and pressurization",8,3
+Overheat,"Cabin, cargo and pressurization",8,3
+Toilet Smoke,"Cabin, cargo and pressurization",8,3
+Air Cycle Machine,"Cabin, cargo and pressurization",8,2
+Cabin Entertainment,"Cabin, cargo and pressurization",8,2
+Cargo Equipment,"Cabin, cargo and pressurization",8,2
+Cargo Pit Compartment,"Cabin, cargo and pressurization",8,2
+Other Fire Extinguishing System,"Cabin, cargo and pressurization",8,2
+Oxygen System/General,"Cabin, cargo and pressurization",8,2
+Pax Seat,"Cabin, cargo and pressurization",8,2
+Pressurization Outflow Valve,"Cabin, cargo and pressurization",8,2
+Cargo/Baggage,"Cabin, cargo and pressurization",8,1
+Oxygen System/Portable,"Cabin, cargo and pressurization",8,1
+Pneumatic Control Valves,"Cabin, cargo and pressurization",8,1
+Portable Extinguisher,"Cabin, cargo and pressurization",8,1
+Waste Water Disposal System,"Cabin, cargo and pressurization",8,1
+Cockpit Window,Airframe and structure,9,85
+Ice/Rain Protection System,Airframe and structure,9,8
+Airframe,Airframe and structure,9,4
+Window,Airframe and structure,9,4
+Fuselage Skin,Airframe and structure,9,2
+Fuselage Tail Cone,Airframe and structure,9,2
+Window Ice/Rain System,Airframe and structure,9,2
+Cabin Window,Airframe and structure,9,1
+Door Window,Airframe and structure,9,1
+Fuselage,Airframe and structure,9,1
+Fuselage Main Frame,Airframe and structure,9,1
+Fuselage Panel,Airframe and structure,9,1
+Windshield Wiper System,Airframe and structure,9,1
+Unknown,Other or unknown,10,48
+Transmitter (UAS),Other or unknown,10,6
+UAS Component Unknown / Undifferentiated,Other or unknown,10,6
+Receiver (UAS),Other or unknown,10,5
+Ground Control Station (UAS),Other or unknown,10,3
+Aerofoil Ice System,Other or unknown,10,2
+Aircraft Cooling System,Other or unknown,10,2
+Aircraft Documentation,Other or unknown,10,2
+Aircraft Heating System,Other or unknown,10,2
+Flight Control System (UAS),Other or unknown,10,2
+Ground Control Module (UAS),Other or unknown,10,2
+Remote ID Broadcast Module,Other or unknown,10,2
+Toilet Furnishing,Other or unknown,10,2
+VHF,Other or unknown,10,2
+Accessory Drive Section,Other or unknown,10,1
+Aero Charts,Other or unknown,10,1
+Aircraft Auto Temperature System,Other or unknown,10,1
+Aircraft Furnishing,Other or unknown,10,1
+Approach Coupler,Other or unknown,10,1
+Autoland,Other or unknown,10,1
+De-Icing Fluid,Other or unknown,10,1
+ELB / ELT,Other or unknown,10,1
+Electronic Speed Controllers / Motherboard,Other or unknown,10,1
+External Power,Other or unknown,10,1
+First Aid Equipment,Other or unknown,10,1
+Flight Dynamics,Other or unknown,10,1
+Gear Float,Other or unknown,10,1
+Gear Pins,Other or unknown,10,1
+Igniter Plug,Other or unknown,10,1
+Intake Assembly,Other or unknown,10,1
+Intake Ice System,Other or unknown,10,1
+Lifevest/Jacket,Other or unknown,10,1
+Main Rotor,Other or unknown,10,1
+Main Rotor Blade,Other or unknown,10,1
+Main Rotor Brake,Other or unknown,10,1
+Motor Controller (UAS),Other or unknown,10,1
+Piston,Other or unknown,10,1
+Potable Water Storage,Other or unknown,10,1
+Rain Repellent System,Other or unknown,10,1
+Speed (Rate Sensing),Other or unknown,10,1
+UHF,Other or unknown,10,1
+Video Transmitter (UAS),Other or unknown,10,1
+control,Other or unknown,10,1
+including Medical Kit & Defibrillator,Other or unknown,10,1
