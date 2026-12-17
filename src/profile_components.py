@@ -173,23 +173,112 @@ def print_part_values(connection):
 # Mapping the 358 component values onto parts someone can point at.
 # ---------------------------------------------------------------------------
 
-# Ordered front to back, the way the drawing comes apart. The first pattern a
-# value matches wins, so a specific rule has to come before a general one:
-# "Main Gear Door" is landing gear, not a door.
-PART_RULES = [
-    ("Landing gear, wheels and brakes", r"landing gear|gear door|nose gear|main gear|gear extend|gear retract|gear down|gear up|emergency extension|wheel|tire|brake|strut|nosewheel|gear indicat|gear position|gear handle|gear warning|shock|axle|antiskid|anti-?skid|skid control"),
-    ("Doors and escape slides", r"door|escape slide|slide|emergency exit|\bexit\b|evacuat|hatch|latch"),
-    ("Engines and thrust", r"engine|turbine|propeller|\bprop\b|\bapu\b|thrust|nacelle|cowl|pylon|reverser|throttle|power lever|fadec|ignition|starter|magneto|distributor|\boil\b|exhaust|compressor|fan blade|powerplant|turbocharger|carburet|governor|gearbox|\bpmc\b|cylinder|coalescer"),
-    ("Wings and flight controls", r"flight control|flap|slat|aileron|rudder|elevator|stabilizer|spoiler|speed ?brake|trim|yoke|control column|control surface|wing|aerodynamic|\bstall\b|control cable|servo|angle of attack|autobrake"),
-    ("Cockpit instruments and avionics", r"gps|satellite nav|navigation|\bnav\b|\bfms\b|\bfmc\b|autopilot|autoflight|autothrottle|flight director|airspeed|altimeter|altitude|attitude|air data|pitot|\bstatic\b|indicat|display|instrument|\bpfd\b|\bnd\b|\bahrs\b|\bins\b|\birs\b|\biru\b|gpws|tcas|ads-?b|warning|caution|annunciat|radar|transponder|communicat|radio|acars|\bils\b|\bvor\b|\badf\b|\bdme\b|compass|gyro|flight manage|avionic|computer|efis|ecam|eicas|recorder|clock|\bcdu\b|\bmcp\b|datalink|antenna|weather|audio|intercom|microphone|headset|speaker|flt bag|\befb\b"),
-    ("Electrical system", r"electric|generator|alternator|battery|wiring|\bwire|circuit|\bbus\b|inverter|\bac power|\bdc power|ac generation|dc generation|lighting|\blight\b|lamp|power supply|transformer|rectifier|relay|switch|contactor|connector"),
-    ("Fuel and hydraulic systems", r"fuel|hydraulic|\bpump\b|reservoir|\bvalve\b|accumulator|actuator|fitting|\bline[s]?\b|\bhose|plumbing|filter"),
-    ("Cabin, cargo and pressurization", r"pressuriz|air condition|\bpack\b|cabin|cargo|galley|lavatory|\bseat|oxygen|passenger|overhead bin|interior|water system|waste|smoke|\bfire\b|overheat|extinguish|ventilat|environmental|air cycle|heater|humidif|pneumatic|bleed|duct|cooling fan|\bfan\b|conditioning"),
-    ("Airframe and structure", r"window|windshield|windscreen|fuselage|airframe|structure|skin|\bframe\b|panel|floor|bulkhead|radome|drain|fairing|empennage|\btail\b|\bnose\b|anti-?ice|de-?ice|ice protect|ice/rain|rain removal|wiper|\bmount|bracket|hinge|seal|placard|paint|corrosion"),
-    ("Other or unknown", r".*"),
+# Each part's vocabulary, as whole words.
+#
+# These were regular expressions until "servo" matched inside "reservoir" and
+# filed a hydraulic reservoir tank under wings. Every term is now matched on
+# word boundaries, so a term can only match a word, never a fragment of one.
+#
+# A trailing * means the term is a stem and any ending is allowed:
+# "indicat*" matches indicating, indicator and indication, while "oil" on its
+# own matches only the word oil.
+#
+# Order matters. The first part whose vocabulary matches wins, so the
+# specific comes before the general: "nose gear" is read by landing gear
+# before "nose" is read by airframe.
+PART_TERMS = [
+    ("Landing gear, wheels and brakes", [
+        "landing gear", "gear door*", "nose gear", "main gear", "gear extend*",
+        "gear retract*", "gear down", "gear up", "emergency extension",
+        "wheel*", "tire*", "brake*", "strut*", "nosewheel*", "gear indicat*",
+        "gear position", "gear handle", "gear warning", "shock*", "axle*",
+        "antiskid*", "anti-skid*", "skid control",
+    ]),
+    ("Doors and escape slides", [
+        "door*", "escape slide*", "slide*", "emergency exit*", "exit*",
+        "evacuat*", "hatch*", "latch*",
+    ]),
+    ("Engines and thrust", [
+        "engine*", "turbine*", "propeller*", "prop", "apu", "thrust*",
+        "nacelle*", "cowl*", "pylon*", "reverser*", "reverser lockout",
+        "throttle*", "power lever*", "fadec", "ignition*", "starter*",
+        "magneto*", "distributor*", "oil", "exhaust*", "compressor*",
+        "fan blade*", "powerplant*", "turbocharger*", "carburet*",
+        "governor*", "gearbox*", "pmc", "cylinder*", "coalescer*",
+    ]),
+    ("Wings and flight controls", [
+        "flight control*", "flap*", "slat*", "aileron*", "rudder*",
+        "elevator*", "stabilizer*", "spoiler*", "speedbrake*", "speed brake*",
+        "trim*", "yoke*", "control column*", "control surface*", "wing*",
+        "aerodynamic*", "stall*", "control cable*", "servo*",
+        "angle of attack", "autobrake*",
+    ]),
+    ("Cockpit instruments and avionics", [
+        "gps", "satellite nav*", "navigation*", "nav", "fms", "fmc",
+        "autopilot*", "autoflight*", "autothrottle*", "flight director*",
+        "airspeed*", "altimeter*", "altitude*", "attitude*", "air data",
+        "pitot*", "static", "indicat*", "display*", "instrument*", "pfd",
+        "nd", "ahrs", "ins", "irs", "iru", "gpws", "egpws", "tcas", "ads-b",
+        "adsb", "warning*", "caution*", "annunciat*", "radar*",
+        "transponder*", "communicat*", "radio*", "acars", "ils", "vor",
+        "adf", "dme", "compass*", "gyro*", "flight manage*", "avionic*",
+        "computer*", "efis", "ecam", "eicas", "recorder*", "clock*", "cdu",
+        "mcp", "datalink*", "antenna*", "weather*", "audio*", "intercom*",
+        "microphone*", "headset*", "speaker*", "flt bag", "efb",
+    ]),
+    ("Electrical system", [
+        "electric*", "generator*", "generation", "alternator*", "batter*",
+        "wiring", "wire*", "circuit*", "bus*", "inverter*", "ac power",
+        "dc power", "lighting", "light*", "lamp*", "power supply",
+        "transformer*", "rectifier*", "relay*", "switch*", "contactor*",
+        "connector*",
+    ]),
+    ("Fuel and hydraulic systems", [
+        "fuel*", "hydraulic*", "pump*", "reservoir*", "valve*",
+        "accumulator*", "actuator*", "fitting*", "line", "lines", "hose*",
+        "plumbing", "filter*",
+    ]),
+    ("Cabin, cargo and pressurization", [
+        "pressuriz*", "air condition*", "conditioning", "pack*", "cabin*",
+        "cargo*", "galley*", "lavator*", "seat*", "oxygen*", "passenger*",
+        "overhead bin*", "interior*", "water system*", "waste*", "smoke*",
+        "fire*", "overheat*", "extinguish*", "ventilat*", "environmental",
+        "air cycle", "heater*", "humidif*", "pneumatic*", "bleed*", "duct*",
+        "cooling fan*", "fan*",
+    ]),
+    ("Airframe and structure", [
+        "window*", "windshield*", "windscreen*", "fuselage*", "airframe*",
+        "structur*", "skin*", "frame*", "panel*", "floor*", "bulkhead*",
+        "radome*", "drain*", "fairing*", "empennage*", "tail*", "nose*",
+        "anti-ice*", "antiice*", "de-ice*", "deice*", "ice protect*",
+        "ice/rain*", "rain removal", "wiper*", "mount*", "bracket*",
+        "hinge*", "seal*", "placard*", "paint*", "corrosion*",
+    ]),
+    ("Other or unknown", []),
 ]
 
-PART_ORDER = [name for name, _pattern in PART_RULES]
+PART_ORDER = [name for name, _terms in PART_TERMS]
+
+
+def build_term_pattern(terms):
+    """Turn a part's vocabulary into one whole-word regular expression.
+
+    A term ending in * becomes a stem that may run on into the rest of its
+    word; every other term has to be the whole word. Both are anchored on
+    word boundaries, which is what stops "servo" matching "reservoir".
+    """
+    pieces = []
+    for term in terms:
+        if term.endswith("*"):
+            pieces.append(re.escape(term[:-1]) + r"\w*")
+        else:
+            pieces.append(re.escape(term))
+    return re.compile(r"\b(?:" + "|".join(pieces) + r")\b")
+
+
+PART_PATTERNS = [
+    (name, build_term_pattern(terms)) for name, terms in PART_TERMS if terms
+]
 
 # Words that appear in more than one part's vocabulary. Every value carrying
 # one of these was read by hand, because a keyword alone cannot tell a
@@ -199,7 +288,7 @@ AMBIGUOUS_WORDS = [
 ]
 
 # Where a keyword put a value in the wrong place, with the reason. These win
-# over PART_RULES.
+# over the vocabularies above.
 PART_OVERRIDES = {
     # "brake", but a wing surface rather than a wheel brake.
     "Speedbrake/Spoiler": "Wings and flight controls",
@@ -222,6 +311,7 @@ PART_OVERRIDES = {
     # Pneumatic and bleed air are air, not fluid, so they belong with
     # pressurization rather than with fuel and hydraulics.
     "Pneumatic Valve/Bleed Valve": "Cabin, cargo and pressurization",
+    "Pneumatic Control Valves": "Cabin, cargo and pressurization",
     "Pressurization Outflow Valve": "Cabin, cargo and pressurization",
     # Yaw is the rudder's job.
     "Yaw Control": "Wings and flight controls",
@@ -233,8 +323,8 @@ def part_for(value):
     if value in PART_OVERRIDES:
         return PART_OVERRIDES[value]
     lowered = value.lower()
-    for name, pattern in PART_RULES:
-        if re.search(pattern, lowered):
+    for name, pattern in PART_PATTERNS:
+        if pattern.search(lowered):
             return name
     return "Other or unknown"
 
@@ -296,7 +386,7 @@ def print_ambiguous_review(table):
     print()
     for value, part in PART_OVERRIDES.items():
         was = next(
-            (name for name, p in PART_RULES if re.search(p, value.lower())),
+            (name for name, p in PART_PATTERNS if p.search(value.lower())),
             "Other or unknown",
         )
         print(f"   {value:<34} {was}")

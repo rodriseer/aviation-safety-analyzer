@@ -132,7 +132,6 @@ Aileron Control System,Wings and flight controls,4,10
 Rudder Trim System,Wings and flight controls,4,10
 Speedbrake/Spoiler,Wings and flight controls,4,10
 Aileron,Wings and flight controls,4,6
-Hydraulic Syst Reservoir Tank,Wings and flight controls,4,6
 Aileron Trim System,Wings and flight controls,4,5
 Angle of Attack Vane,Wings and flight controls,4,5
 Flap/Slat Indication,Wings and flight controls,4,5
@@ -237,7 +236,6 @@ DC Battery,Electrical system,6,9
 AC Generation,Electrical system,6,7
 DC Generator,Electrical system,6,6
 Battery (UAS),Electrical system,6,5
-Clamps,Electrical system,6,5
 Electrical Distribution,Electrical system,6,5
 Electrical Distribution Busbar,Electrical system,6,5
 & Connectors,Electrical system,6,4
@@ -261,6 +259,7 @@ Hydraulic Fluid,Fuel and hydraulic systems,7,11
 Fuel Crossfeed,Fuel and hydraulic systems,7,9
 Fuel Distribution System,Fuel and hydraulic systems,7,9
 Fuel Tank,Fuel and hydraulic systems,7,7
+Hydraulic Syst Reservoir Tank,Fuel and hydraulic systems,7,6
 Fuel,Fuel and hydraulic systems,7,4
 Fuel Line,Fuel and hydraulic systems,7,4
 Fuel Storage System,Fuel and hydraulic systems,7,2
@@ -316,6 +315,7 @@ Windshield Wiper System,Airframe and structure,9,1
 Unknown,Other or unknown,10,48
 Transmitter (UAS),Other or unknown,10,6
 UAS Component Unknown / Undifferentiated,Other or unknown,10,6
+Clamps,Other or unknown,10,5
 Receiver (UAS),Other or unknown,10,5
 Ground Control Station (UAS),Other or unknown,10,3
 Aerofoil Ice System,Other or unknown,10,2
