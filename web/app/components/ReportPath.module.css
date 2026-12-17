@@ -21,7 +21,8 @@
   line-height: 1.5;
 }
 
+/* A step number is not a finding, so it is blue rather than amber. */
 .number {
-  color: var(--amber-bright);
+  color: var(--blue-on-dark);
   font-weight: 700;
 }

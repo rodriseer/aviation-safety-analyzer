@@ -14,11 +14,16 @@
   --ink-3: #5c6266;        /* labels, captions, axis text */
   --rule: #d5d8d2;         /* section dividers */
   --rule-light: #e3e5e0;   /* row dividers */
-  --rule-dark: #26292b;    /* dividers on the dark header and footer */
+  --rule-dark: #22314a;    /* dividers on the navy header and footer */
+
+  /* Blue means you can click it, or it is the thing you picked. */
+  --blue: #1f4f8f;         /* links, selected, focus ring on paper */
+  --blue-tint: #e3eaf4;    /* background of a selected row */
+  --blue-on-dark: #a9c2e6; /* links, focus and the primary button on navy */
   --amber-text: #8a5200;   /* text for "changed" on paper */
   --amber-mark: #b06f00;   /* dots, bars and lines for "changed" on paper */
-  --amber-bright: #ffb000; /* only on dark: alert display, primary button */
-  --dark: #101213;         /* header and footer */
+  --amber-bright: #ffb000; /* only on dark: the alert display's amber rows */
+  --dark: #0f1b2d;         /* navy: header and footer */
   --bezel: #1c1f20;        /* alert display frame */
   --screen: #08090a;       /* alert display screen */
   --on-dark: #edefeb;      /* text on dark */
@@ -94,19 +99,33 @@ figure {
 }
 
 a {
-  color: var(--ink);
+  color: var(--blue);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
 a:hover {
-  color: var(--amber-text);
+  color: var(--ink);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--amber-mark);
+  outline: 2px solid var(--blue);
   outline-offset: 3px;
+}
+
+/*
+ * On navy the paper blue is too dark to see, so the focus ring switches to
+ * the lighter one.
+ *
+ * Only the ring. A blanket "a { color }" rule here would beat any single
+ * class in a CSS module, and the first thing it broke was the hero button:
+ * its text turned the same blue as its background. Link colour on navy is
+ * set by each component instead.
+ */
+.onDark a:focus-visible,
+.onDark button:focus-visible {
+  outline-color: var(--blue-on-dark);
 }
 
 button {
@@ -116,8 +135,43 @@ button {
 
 /* Browser surfaces, taken from the palette rather than left to the browser. */
 ::selection {
-  background: var(--amber-bright);
+  background: var(--blue-tint);
   color: var(--ink);
+}
+
+/*
+ * A section fades in and rises 8px the first time it scrolls into view.
+ * Reveal.tsx sets data-revealed once, and never unsets it, so nothing
+ * replays on the way back up.
+ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+}
+
+[data-reveal][data-revealed="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* DESIGN.md: with reduced motion, show the final state and do not animate.
+   That includes the cross-fade between pages. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }
 
 /* The one wrapper every section shares: 1200px wide, 40px of side padding. */

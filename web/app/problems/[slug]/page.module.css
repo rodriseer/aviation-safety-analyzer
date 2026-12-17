@@ -1,0 +1,139 @@
+.masthead {
+  background: var(--dark);
+  color: var(--on-dark);
+}
+
+.main {
+  display: block;
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-22);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: var(--space-4);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+/* ---- often reported with ---- */
+
+.oftenWith {
+  margin-top: var(--space-12);
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+}
+
+.oftenWithHeading {
+  margin: 0;
+  font-size: 15px;
+}
+
+.oftenWithNote {
+  margin-top: var(--space-2);
+  font-size: 15px;
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+
+.related {
+  list-style: none;
+  margin-top: var(--space-3);
+  padding: 0;
+  border-bottom: 1px solid var(--rule-light);
+  max-width: 560px;
+}
+
+.relatedRow {
+  border-top: 1px solid var(--rule-light);
+}
+
+.relatedLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 48px;
+  padding-inline: var(--space-3);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.relatedLink:hover {
+  background: var(--blue-tint);
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.relatedShare {
+  color: var(--ink-3);
+  font-size: 15px;
+}
+
+.relatedLink:hover .relatedShare {
+  color: var(--blue);
+}
+
+/* ---- previous and next ---- */
+
+.nearby {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-top: var(--space-12);
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 44%;
+  min-height: 44px;
+  font-size: 17px;
+  text-decoration: none;
+}
+
+.step:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.stepNext {
+  text-align: right;
+}
+
+.stepLabel {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .relatedLink {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .nearby {
+    flex-direction: column;
+  }
+
+  .step {
+    max-width: none;
+  }
+
+  .stepNext {
+    text-align: left;
+  }
+}

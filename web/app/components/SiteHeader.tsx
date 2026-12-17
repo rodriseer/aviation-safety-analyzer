@@ -24,7 +24,7 @@ export default function SiteHeader({
   comparedYears,
 }: Props) {
   return (
-    <header className={styles.header}>
+    <header className={`onDark ${styles.header}`}>
       <div className="pageWidth">
         <SiteNav familyCount={familyCount} />
         <Hero

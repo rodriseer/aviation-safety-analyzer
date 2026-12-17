@@ -1,14 +1,16 @@
 /**
- * The home page.
+ * The home page: what SkyLens is, and the 14 problems to open.
  *
- * This is a server component, so the three reads below happen while the site
- * is being built and never in a visitor's browser. The finished page is
- * plain HTML.
+ * A server component. The reads below happen while the site is being built
+ * and never in a visitor's browser.
  */
 
+import ProblemList from "./components/ProblemList";
+import Reveal from "./components/Reveal";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
 import { buildAlertRows } from "@/lib/alerts";
+import { getProblemSummaries } from "@/lib/problems";
 import {
   formatStudyMonths,
   formatStudyYears,
@@ -30,6 +32,9 @@ export default function HomePage() {
         alertRows={buildAlertRows(families, slides)}
         comparedYears={summary.study_window.compared_years}
       />
+      <Reveal>
+        <ProblemList problems={getProblemSummaries()} />
+      </Reveal>
       <SiteFooter
         studyMonths={formatStudyMonths(summary)}
         studyYears={formatStudyYears(summary)}

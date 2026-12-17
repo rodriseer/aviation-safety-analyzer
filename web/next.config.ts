@@ -29,6 +29,15 @@ const nextConfig: NextConfig = {
    * is turned off rather than left in the repository.
    */
   agentRules: false,
+
+  /**
+   * agentRules above stops one of the two writers; this stops the other,
+   * which appends upgrade instructions to the same AGENTS.md on every dev
+   * run. Both are needed to keep the file out of the repository.
+   */
+  experimental: {
+    agentUpgrade: false,
+  },
 };
 
 export default nextConfig;

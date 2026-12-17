@@ -5,6 +5,7 @@
 
 import type { Metadata } from "next";
 import { B612, Public_Sans } from "next/font/google";
+import { ViewTransition } from "react";
 
 import "./globals.css";
 
@@ -44,7 +45,26 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${publicSans.variable} ${b612.variable}`}>
-      <body>{children}</body>
+      <head>
+        {/*
+          Sections fade in on scroll, which means they start hidden. Without
+          JavaScript nothing would ever reveal them, so this makes every one
+          visible. It sits in <noscript>, so it costs a reader with
+          JavaScript nothing.
+        */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1 !important;transform:none !important}`}</style>
+        </noscript>
+      </head>
+      <body>
+        {/*
+          A cross-fade between pages. React's ViewTransition needs no
+          configuration from Next.js 16.3 on, and a browser without the View
+          Transitions API simply navigates with no animation.
+          prefers-reduced-motion is handled in globals.css.
+        */}
+        <ViewTransition>{children}</ViewTransition>
+      </body>
     </html>
   );
 }

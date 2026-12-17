@@ -29,8 +29,18 @@
   text-decoration: none;
 }
 
-/* On dark, hovering towards amber-text would drop below 4.5:1, so links
-   brighten towards the main text colour instead. */
+/* The wordmark is the page's name, not a coloured link, so it stays in the
+   main text colour and shows it is clickable by underlining. */
+.wordmark,
+.wordmark:hover {
+  color: var(--on-dark);
+}
+
+/* DESIGN.md: blue-on-dark carries links on navy. */
+.links a {
+  color: var(--blue-on-dark);
+}
+
 .wordmark:hover,
 .links a:hover {
   color: var(--on-dark);

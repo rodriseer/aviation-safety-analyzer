@@ -4,17 +4,29 @@ import { REPOSITORY_URL } from "@/lib/site";
 
 import styles from "./SiteNav.module.css";
 
-export default function SiteNav({ familyCount }: { familyCount: number }) {
+/**
+ * The navigation points at sections of the home page. Away from home those
+ * anchors do not exist, so `away` turns them into links back to it.
+ */
+export default function SiteNav({
+  familyCount,
+  away = false,
+}: {
+  familyCount: number;
+  away?: boolean;
+}) {
+  const section = (anchor: string) => (away ? `/${anchor}` : anchor);
+
   return (
     <nav aria-label="Main" className={styles.nav}>
-      <a href="#top" className={styles.wordmark}>
+      <a href={away ? "/" : "#top"} className={styles.wordmark}>
         SkyLens
       </a>
       <div className={styles.links}>
-        <a href="#problems">The {familyCount} problems</a>
-        <a href="#slides">Escape slides</a>
-        <a href="#ai">How the AI is checked</a>
-        <a href="#method">Method</a>
+        <a href={section("#problems")}>The {familyCount} problems</a>
+        <a href={section("#slides")}>Escape slides</a>
+        <a href={section("#ai")}>How the AI is checked</a>
+        <a href={section("#method")}>Method</a>
         <a href={REPOSITORY_URL}>GitHub</a>
       </div>
     </nav>

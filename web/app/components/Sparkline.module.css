@@ -1,0 +1,20 @@
+.sparkline {
+  display: block;
+  overflow: visible;
+}
+
+.sparkline polyline {
+  fill: none;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* DESIGN.md: 2024 is the hollow grey year, 2025 the filled ink one. */
+.earlier {
+  stroke: var(--grey-mark);
+}
+
+.later {
+  stroke: var(--ink);
+}

@@ -38,9 +38,10 @@
   margin-top: 36px;
   padding-inline: 22px;
   border-radius: var(--radius-button);
-  background: var(--amber-bright);
-  /* DESIGN.md: the primary button is amber on dark, with ink text. */
-  color: var(--ink);
+  /* Amber now means one thing only, "changed by more than chance", so the
+     primary button takes the blue that means "you can click this". */
+  background: var(--blue-on-dark);
+  color: var(--dark);
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;

@@ -1,0 +1,337 @@
+/* Everything one problem's page shows below its title. */
+
+.nasaLabel {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.panelName {
+  margin-top: var(--space-1);
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.means {
+  margin-top: var(--space-3);
+  font-size: 19px;
+  line-height: 1.5;
+  max-width: 62ch;
+}
+
+.includes {
+  margin-top: var(--space-2);
+  font-size: 15px;
+  color: var(--ink-2);
+  max-width: 70ch;
+}
+
+.includesLabel {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.measures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-8) 40px;
+  margin-top: var(--space-12);
+}
+
+.subheading {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* ---- how common is it ---- */
+
+.yearToggle {
+  display: flex;
+  margin-top: 10px;
+}
+
+.yearButton {
+  min-height: 44px;
+  padding-inline: 18px;
+  /* Blue: this is something you can click. */
+  border: 1px solid var(--blue);
+  background: transparent;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.yearButton:first-child {
+  border-radius: var(--radius-button) 0 0 var(--radius-button);
+}
+
+.yearButton:last-child {
+  border-left: 0;
+  border-radius: 0 var(--radius-button) var(--radius-button) 0;
+}
+
+.yearButton:hover {
+  background: var(--blue-tint);
+}
+
+/* Blue also means "the one you picked". */
+.yearButton[aria-pressed="true"] {
+  background: var(--blue);
+  color: var(--paper);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 3px;
+  max-width: 230px;
+  margin-top: 14px;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border-radius: var(--radius-button);
+  background: var(--empty);
+  transition: background-color 0.3s ease;
+}
+
+/* DESIGN.md: amber only for a change that beat chance, grey for one SkyLens
+   is not counting, ink for everything else. */
+.cell_amber {
+  background: var(--amber-mark);
+}
+
+.cell_grey {
+  background: var(--grey-mark);
+}
+
+.cell_ink {
+  background: var(--ink);
+}
+
+.gridSentence {
+  margin-top: var(--space-3);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---- real change, or chance ---- */
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: 14px;
+}
+
+.barLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.barTrack {
+  position: relative;
+  height: 14px;
+  margin-top: var(--space-1);
+  background: var(--empty);
+}
+
+.barFill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transition:
+    left 0.45s,
+    width 0.45s,
+    background-color 0.45s;
+}
+
+.bar_grey {
+  background: var(--grey-mark);
+}
+
+.bar_amber {
+  background: var(--amber-mark);
+}
+
+.bar_ink {
+  background: var(--ink);
+}
+
+.barTick {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 20px;
+  margin-left: -1px;
+  background: var(--ink);
+  transition: left 0.45s;
+}
+
+.verdict {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.barNote {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+/* ---- the note on a family that changed ---- */
+
+.note {
+  margin-top: var(--space-8);
+  border-top: 2px solid var(--amber-mark);
+  padding-top: 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 68ch;
+}
+
+/* ---- causes, fixes and the reports behind them ---- */
+
+.ideaSection {
+  margin-top: var(--space-12);
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+}
+
+.ideaBlock {
+  margin-bottom: var(--space-8);
+}
+
+.ideas {
+  list-style: none;
+  margin-top: var(--space-3);
+  padding: 0;
+}
+
+.idea {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-4);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--rule-light);
+}
+
+.ideaSource {
+  flex: 0 0 120px;
+  padding-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+/* The judge found the reporter's own words far more reliable than borrowed
+   ones, so they are the darker label. */
+.fromReporter {
+  color: var(--ink);
+}
+
+.ideaText {
+  flex: 1 1 260px;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.acn {
+  font-size: 13px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.showAll {
+  min-height: 44px;
+  margin-top: var(--space-3);
+  padding-inline: var(--space-4);
+  border: 1px solid var(--blue);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.showAll:hover {
+  background: var(--blue-tint);
+}
+
+.quiet {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 68ch;
+}
+
+.reportsHeading {
+  margin-top: var(--space-6);
+}
+
+.reports {
+  margin-top: var(--space-3);
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.report {
+  border-top: 1px solid var(--rule-light);
+}
+
+.reportSummary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.reportText {
+  padding-bottom: var(--space-3);
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 68ch;
+}
+
+.report .quiet {
+  padding-bottom: var(--space-3);
+}
+
+/* ---- motion ---- */
+
+/* DESIGN.md: with reduced motion, show the end state and do not animate. */
+@media (prefers-reduced-motion: reduce) {
+  .cell,
+  .barFill,
+  .barTick {
+    transition: none;
+    /* The stagger is set inline on each square, so it is cancelled here. */
+    transition-delay: 0ms !important;
+  }
+}
+
+/* ---- phones ---- */
+
+@media (max-width: 640px) {
+  .panelName {
+    font-size: 30px;
+  }
+
+  .means {
+    font-size: 17px;
+  }
+
+  /* The source label sits above its idea rather than squeezing beside it. */
+  .ideaSource {
+    flex: 0 0 100%;
+  }
+}

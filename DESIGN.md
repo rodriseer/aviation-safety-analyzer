@@ -38,11 +38,14 @@ Defined once as CSS variables in `globals.css`. Nothing else gets a color.
 --ink-3: #5C6266;        /* labels, captions, axis text */
 --rule: #D5D8D2;         /* section dividers */
 --rule-light: #E3E5E0;   /* row dividers */
---rule-dark: #26292B;    /* dividers on the dark header and footer */
+--rule-dark: #22314A;    /* dividers on the navy header and footer */
+--blue: #1F4F8F;         /* clickable or selected on paper: links, selected, focus */
+--blue-tint: #E3EAF4;    /* background of a selected row */
+--blue-on-dark: #A9C2E6; /* links, focus and the primary button on navy */
 --amber-text: #8A5200;   /* text for "changed" on paper */
 --amber-mark: #B06F00;   /* dots, bars and lines for "changed" on paper */
---amber-bright: #FFB000; /* only on dark: alert display, primary button */
---dark: #101213;         /* header and footer */
+--amber-bright: #FFB000; /* only on dark: the alert display's amber rows */
+--dark: #0F1B2D;         /* navy: header and footer */
 --bezel: #1C1F20;        /* alert display frame */
 --screen: #08090A;       /* alert display screen */
 --on-dark: #EDEFEB;      /* text on dark */
@@ -52,9 +55,15 @@ Defined once as CSS variables in `globals.css`. Nothing else gets a color.
 ```
 
 What color means:
-- **Amber** = changed by more than chance, or needs attention.
+- **Amber** = changed by more than chance. Nothing else is amber. Not a button,
+  not a link, not a step number: if it is amber, a test said the change was
+  bigger than chance.
+- **Blue** = you can click it, or it is the thing you picked.
 - **Grey** = no real change.
 - **Ink** = everything else.
+
+The alert display keeps its own dark bezel and near-black screen, which do not
+change with the page around them: it is an instrument, not a panel.
 
 ## Spacing and shape
 
@@ -76,9 +85,24 @@ What color means:
 
 Motion only explains something: the 100-square grid filling, range bars sliding, the door and slide, the AI check dots.
 
+Also allowed:
+
+- A section fading in and rising 8px as it scrolls into view, once.
+- A chart drawing itself the first time it scrolls into view, once.
+- A hover tooltip giving the exact number behind a mark.
+- A cross-fade between pages, where the Next.js version supports view
+  transitions. It does: React's `<ViewTransition>` needs no configuration from
+  Next.js 16.3.
+
+Rules for all of it:
+
 - 300 to 800ms, ease or ease-out, small stagger allowed.
-- Respect `prefers-reduced-motion`: show the end state with no animation.
-- Nothing pulses, glows or loops.
+- Everything runs once. Nothing pulses, glows, loops or replays on scroll.
+- Respect `prefers-reduced-motion`: show the final state with no animation,
+  including page cross-fades (`::view-transition-old`, `-new` and `-group` get
+  `animation-duration: 0s`).
+- Content is never hidden waiting for motion. Without JavaScript, every
+  section that fades in must already be visible.
 
 ## Copy
 
@@ -105,3 +129,4 @@ Inter, cyan, neon glow, glassmorphism, gradient washes, emoji, icon tiles above 
 
 - 2026-12-15: First version, from the approved mockup.
 - 2026-12-16: Added --rule-dark. The dark header and footer need a divider, and --rule is only legible on paper.
+- 2026-12-16: Color direction C. The header and footer go navy (--dark #0F1B2D, --rule-dark #22314A), and --blue, --blue-tint and --blue-on-dark carry everything clickable or selected. Amber is now reserved for one meaning: changed by more than chance. The primary button and the step numbers, which were amber, are blue. Motion gains scroll fade-ins, charts that draw once, hover tooltips and page cross-fades.

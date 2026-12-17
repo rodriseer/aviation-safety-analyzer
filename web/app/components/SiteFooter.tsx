@@ -15,7 +15,7 @@ type Props = {
 
 export default function SiteFooter({ studyMonths, studyYears }: Props) {
   return (
-    <footer className={styles.footer}>
+    <footer className={`onDark ${styles.footer}`}>
       <div className={`pageWidth ${styles.inner}`}>
         <span>
           {INDEPENDENCE_NOTICE} Data from NASA ASRS, {studyMonths}{" "}
