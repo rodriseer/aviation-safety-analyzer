@@ -47,13 +47,18 @@ export default function RootLayout({
     <html lang="en" className={`${publicSans.variable} ${b612.variable}`}>
       <head>
         {/*
-          Sections fade in on scroll, which means they start hidden. Without
-          JavaScript nothing would ever reveal them, so this makes every one
-          visible. It sits in <noscript>, so it costs a reader with
-          JavaScript nothing.
+          Sections fade in on scroll and chart lines draw themselves, which
+          means both start hidden. Without JavaScript nothing would ever
+          reveal them, so this shows the finished state instead. It sits in
+          <noscript>, so it costs a reader with JavaScript nothing.
         */}
         <noscript>
-          <style>{`[data-reveal]{opacity:1 !important;transform:none !important}`}</style>
+          <style>{
+            `[data-reveal]{opacity:1 !important;transform:none !important}` +
+            `[data-draw-sweep]{clip-path:none !important}` +
+            `[data-draw-point]{opacity:1 !important}` +
+            `[data-draw-bar]{transform:none !important}`
+          }</style>
         </noscript>
       </head>
       <body>

@@ -10,11 +10,19 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
-import ProblemPanel from "../../components/ProblemPanel";
+import ProblemIntro from "../../components/ProblemIntro";
+import { ProblemIdeas, ProblemMeasures } from "../../components/ProblemPanel";
 import Reveal from "../../components/Reveal";
 import SiteFooter from "../../components/SiteFooter";
 import SiteNav from "../../components/SiteNav";
-import { getProblem, getProblemSlugs } from "@/lib/problems";
+import FlightPathChart from "../../components/charts/FlightPathChart";
+import MonthChart from "../../components/charts/MonthChart";
+import ReporterChart from "../../components/charts/ReporterChart";
+import {
+  getOverallBreakdowns,
+  getProblem,
+  getProblemSlugs,
+} from "@/lib/problems";
 import {
   formatStudyMonths,
   formatStudyYears,
@@ -55,6 +63,7 @@ export default async function ProblemPage({ params }: PageProps) {
   const { problem, previous, next } = found;
   const summary = getSiteSummary();
   const familyCount = getFamilies().length;
+  const overall = getOverallBreakdowns();
 
   return (
     <div id="top">
@@ -69,7 +78,34 @@ export default async function ProblemPage({ params }: PageProps) {
           &larr; All {familyCount} problems
         </Link>
 
-        <ProblemPanel problem={problem} />
+        <ProblemIntro problem={problem} />
+        <ProblemMeasures problem={problem} />
+
+        {/* Each chart is wrapped on its own, so it fades in and draws itself
+            when the reader reaches it rather than all three at once. Each
+            gets only the slice of this problem it needs. */}
+        <Reveal>
+          <MonthChart
+            monthly={problem.monthly}
+            plainName={problem.plainName}
+            significant={problem.significant}
+          />
+        </Reveal>
+
+        <Reveal>
+          <FlightPathChart
+            phases={problem.phases}
+            plainName={problem.plainName}
+          />
+        </Reveal>
+
+        <Reveal>
+          <ReporterChart
+            reporterRoles={problem.reporterRoles}
+            overall={overall.reporterRoles}
+            plainName={problem.plainName}
+          />
+        </Reveal>
 
         {problem.oftenWith.length > 0 && (
           <Reveal as="section">
@@ -97,6 +133,8 @@ export default async function ProblemPage({ params }: PageProps) {
             </div>
           </Reveal>
         )}
+
+        <ProblemIdeas problem={problem} />
 
         <nav aria-label="Other problems" className={styles.nearby}>
           {previous ? (

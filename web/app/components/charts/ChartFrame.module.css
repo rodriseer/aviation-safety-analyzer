@@ -1,0 +1,89 @@
+.chart {
+  margin-top: var(--space-12);
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+}
+
+.heading {
+  margin: 0 0 var(--space-4);
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+/* The tooltip is positioned against this box. */
+.plot {
+  position: relative;
+}
+
+.caption {
+  margin-top: var(--space-4);
+  max-width: 68ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.note {
+  margin-top: var(--space-2);
+  max-width: 68ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -100%);
+  margin-top: -10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-panel);
+  pointer-events: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltipTitle {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tooltipLine {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* A hit area that sits over the drawing: invisible, but a real button, so
+   it is reachable with the keyboard and gets a focus ring. */
+.hit {
+  position: absolute;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.hit:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+/* Said by the chart's marks and its caption, so it is hidden from the page
+   but left for a screen reader. */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

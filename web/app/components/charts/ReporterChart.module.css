@@ -1,0 +1,110 @@
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.keyBar {
+  width: 22px;
+  height: 10px;
+  background: var(--ink);
+}
+
+.keyMarker {
+  width: 2px;
+  height: 14px;
+  margin-left: var(--space-4);
+  background: var(--ink-3);
+}
+
+.canvas {
+  position: relative;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row + .row {
+  border-top: 1px solid var(--rule-light);
+}
+
+/* The whole row is the control, so pointing anywhere along it works and the
+   touch target is the full 44px DESIGN.md asks for. */
+.rowButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-2);
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rowButton:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+.rowOn {
+  background: var(--blue-tint);
+}
+
+.name {
+  flex: 0 0 150px;
+  font-size: 15px;
+}
+
+.track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 14px;
+  background: var(--empty);
+}
+
+/* The grow is in globals.css on [data-draw-bar], so the <noscript> block
+   can reach it. */
+.bar {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  background: var(--ink);
+}
+
+.marker {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink-3);
+}
+
+.share {
+  flex: 0 0 56px;
+  text-align: right;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .name {
+    flex-basis: 108px;
+    font-size: 14px;
+  }
+
+  .share {
+    flex-basis: 48px;
+    font-size: 14px;
+  }
+}

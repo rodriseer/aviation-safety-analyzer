@@ -53,5 +53,241 @@
       }
     ],
     "judging": "claude-sonnet-5-5"
+  },
+  "overall": {
+    "note": "The same shares across every report in the compared years, so one problem's groups can be read against the whole dataset.",
+    "reporter_roles": {
+      "note": "A report can name more than one of these, so a report is counted once in each group it names and these shares can add up to more than 100%. Reports that recorded nothing here are left out of the shares and counted as not_recorded.",
+      "order": [
+        "Pilot",
+        "Air traffic controller",
+        "Ground and ramp",
+        "Cabin crew",
+        "Maintenance",
+        "Other",
+        "Dispatcher"
+      ],
+      "years": [
+        {
+          "year": 2024,
+          "reports": 4165,
+          "reports_counted": 4126,
+          "not_recorded": 39,
+          "groups": [
+            {
+              "role": "Pilot",
+              "reports": 3637,
+              "share": 88.15
+            },
+            {
+              "role": "Air traffic controller",
+              "reports": 176,
+              "share": 4.27
+            },
+            {
+              "role": "Ground and ramp",
+              "reports": 119,
+              "share": 2.88
+            },
+            {
+              "role": "Cabin crew",
+              "reports": 70,
+              "share": 1.7
+            },
+            {
+              "role": "Maintenance",
+              "reports": 76,
+              "share": 1.84
+            },
+            {
+              "role": "Other",
+              "reports": 60,
+              "share": 1.45
+            },
+            {
+              "role": "Dispatcher",
+              "reports": 17,
+              "share": 0.41
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "reports": 4685,
+          "reports_counted": 4647,
+          "not_recorded": 38,
+          "groups": [
+            {
+              "role": "Pilot",
+              "reports": 3997,
+              "share": 86.01
+            },
+            {
+              "role": "Air traffic controller",
+              "reports": 221,
+              "share": 4.76
+            },
+            {
+              "role": "Ground and ramp",
+              "reports": 130,
+              "share": 2.8
+            },
+            {
+              "role": "Cabin crew",
+              "reports": 134,
+              "share": 2.88
+            },
+            {
+              "role": "Maintenance",
+              "reports": 99,
+              "share": 2.13
+            },
+            {
+              "role": "Other",
+              "reports": 57,
+              "share": 1.23
+            },
+            {
+              "role": "Dispatcher",
+              "reports": 22,
+              "share": 0.47
+            }
+          ]
+        }
+      ]
+    },
+    "phases": {
+      "note": "A report can name more than one of these, so a report is counted once in each group it names and these shares can add up to more than 100%. Reports that recorded nothing here are left out of the shares and counted as not_recorded.",
+      "order": [
+        "Parked",
+        "Taxi",
+        "Takeoff",
+        "Climb",
+        "Cruise",
+        "Descent",
+        "Approach",
+        "Landing",
+        "Drone operations",
+        "Other"
+      ],
+      "years": [
+        {
+          "year": 2024,
+          "reports": 4165,
+          "reports_counted": 4063,
+          "not_recorded": 102,
+          "groups": [
+            {
+              "phase": "Parked",
+              "reports": 345,
+              "share": 8.49
+            },
+            {
+              "phase": "Taxi",
+              "reports": 639,
+              "share": 15.73
+            },
+            {
+              "phase": "Takeoff",
+              "reports": 364,
+              "share": 8.96
+            },
+            {
+              "phase": "Climb",
+              "reports": 614,
+              "share": 15.11
+            },
+            {
+              "phase": "Cruise",
+              "reports": 748,
+              "share": 18.41
+            },
+            {
+              "phase": "Descent",
+              "reports": 244,
+              "share": 6.01
+            },
+            {
+              "phase": "Approach",
+              "reports": 777,
+              "share": 19.12
+            },
+            {
+              "phase": "Landing",
+              "reports": 402,
+              "share": 9.89
+            },
+            {
+              "phase": "Drone operations",
+              "reports": 28,
+              "share": 0.69
+            },
+            {
+              "phase": "Other",
+              "reports": 10,
+              "share": 0.25
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "reports": 4685,
+          "reports_counted": 4573,
+          "not_recorded": 112,
+          "groups": [
+            {
+              "phase": "Parked",
+              "reports": 425,
+              "share": 9.29
+            },
+            {
+              "phase": "Taxi",
+              "reports": 624,
+              "share": 13.65
+            },
+            {
+              "phase": "Takeoff",
+              "reports": 439,
+              "share": 9.6
+            },
+            {
+              "phase": "Climb",
+              "reports": 687,
+              "share": 15.02
+            },
+            {
+              "phase": "Cruise",
+              "reports": 822,
+              "share": 17.98
+            },
+            {
+              "phase": "Descent",
+              "reports": 304,
+              "share": 6.65
+            },
+            {
+              "phase": "Approach",
+              "reports": 940,
+              "share": 20.56
+            },
+            {
+              "phase": "Landing",
+              "reports": 440,
+              "share": 9.62
+            },
+            {
+              "phase": "Drone operations",
+              "reports": 38,
+              "share": 0.83
+            },
+            {
+              "phase": "Other",
+              "reports": 14,
+              "share": 0.31
+            }
+          ]
+        }
+      ]
+    }
   }
 }

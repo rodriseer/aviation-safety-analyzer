@@ -102,6 +102,19 @@ PERSON_FUNCTION_SQL_COLUMN = "person_1_function"
 # How many other families the "often named with" list keeps.
 OFTEN_WITH_COUNT = 3
 
+# What the overall role and phase breakdowns are called in error messages.
+# They are built by the same function as the per-family ones, which names a
+# family when it refuses a value, so they need something to be called.
+ALL_REPORTS_LABEL = "all reports"
+
+# What the overall breakdowns are for: a problem page draws each role's bar
+# against the share for every report, so a reader can see how the people who
+# report one problem differ from the people who report anything at all.
+OVERALL_NOTE = (
+    "The same shares across every report in the compared years, so one "
+    "problem's groups can be read against the whole dataset."
+)
+
 # The family the export prints in full at the end, so the months and phases
 # can be read straight off against the figures quoted in README.md.
 CHECK_FAMILY = "Deviation - Speed"
@@ -688,6 +701,63 @@ def build_family_views(reports, report_families, plain_language, slugs, roles, p
     return views
 
 
+def build_overall_breakdowns(reports, roles, phases):
+    """The same role and phase shares, but across every report, not one family.
+
+    This runs build_breakdown with every report's acn in place of one
+    family's. Using the same function, and not a second count written beside
+    it, is the point: the overall share a bar is measured against cannot
+    drift away from the per-family share the bar itself shows.
+    """
+    role_by_value, role_order = roles
+    phase_by_value, phase_order = phases
+    every_acn = set(reports["acn"])
+
+    overall = {
+        "note": OVERALL_NOTE,
+        "reporter_roles": build_breakdown(
+            reports, ALL_REPORTS_LABEL, every_acn, "function_cell",
+            "reporter_function", role_by_value, role_order, "role",
+            REPORTER_ROLES_FILE.name,
+        ),
+        "phases": build_breakdown(
+            reports, ALL_REPORTS_LABEL, every_acn, "phase_cell",
+            "flight_phase", phase_by_value, phase_order, "phase",
+            FLIGHT_PHASES_FILE.name,
+        ),
+    }
+    check_overall_breakdowns(overall)
+    return overall
+
+
+def check_overall_breakdowns(overall):
+    """Refuse to export overall shares the site could not line up by name.
+
+    Each bar on a problem page is drawn against the overall share with the
+    same name, so a missing year or a renamed group would quietly draw the
+    marker in the wrong place instead of failing.
+    """
+    for view, key in (("reporter_roles", "role"), ("phases", "phase")):
+        breakdown = overall[view]
+        years = [year["year"] for year in breakdown["years"]]
+        if years != [int(year) for year in COMPARISON_YEARS]:
+            raise ValueError(
+                f"overall {view} covers {years}, not {list(COMPARISON_YEARS)}"
+            )
+        for year in breakdown["years"]:
+            names = [group[key] for group in year["groups"]]
+            if names != breakdown["order"]:
+                raise ValueError(
+                    f"overall {view} for {year['year']} lists {names}, which is "
+                    f"not the order {breakdown['order']}"
+                )
+            if year["reports_counted"] == 0:
+                raise ValueError(
+                    f"overall {view} for {year['year']} counted no reports, so "
+                    f"every share would be empty"
+                )
+
+
 def check_family_lists(shares, plain_language, sub_labels):
     """Refuse to export unless all three reference files name the same 14 families.
 
@@ -904,7 +974,7 @@ def fetch_reports_per_year():
         )
 
 
-def build_site_summary(per_year, generating_models):
+def build_site_summary(per_year, generating_models, overall):
     """Build the figures every page may want: size, window, classifier, models."""
     if not CLASSIFIER_METRICS_FILE.exists():
         raise ValueError(
@@ -935,6 +1005,9 @@ def build_site_summary(per_year, generating_models):
             "baseline_macro_f1": metrics["baseline"]["macro_f1"],
         },
         "models": {"generating": generating_models, "judging": JUDGE_MODEL},
+        # The role and phase shares across every report, for the markers a
+        # problem page draws its own bars against.
+        "overall": overall,
     }
 
 
@@ -1062,14 +1135,12 @@ if __name__ == "__main__":
     # roles and the whole co-occurrence grid.
     report_attributes = fetch_report_attributes()
     report_families = build_report_families(report_attributes)
+    roles = load_reporter_roles()
+    phases = load_flight_phases()
     views = build_family_views(
-        report_attributes,
-        report_families,
-        plain_language,
-        slugs,
-        load_reporter_roles(),
-        load_flight_phases(),
+        report_attributes, report_families, plain_language, slugs, roles, phases
     )
+    overall = build_overall_breakdowns(report_attributes, roles, phases)
     co_occurrence = build_co_occurrence(report_families, plain_language, slugs)
 
     family_run = load_ideas_run(FAMILY_DATASET)
@@ -1088,6 +1159,7 @@ if __name__ == "__main__":
             {"dataset": dataset, "model": load_ideas_run(dataset).get("model", "")}
             for dataset in (FAMILY_DATASET, EARLIER_MODEL_DATASET, LATER_MODEL_DATASET)
         ],
+        overall,
     )
 
     print(f"writing to {WEB_DATA_FOLDER}")

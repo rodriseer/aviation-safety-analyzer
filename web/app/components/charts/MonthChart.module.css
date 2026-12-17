@@ -1,0 +1,180 @@
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.keyMark {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.keyMark + .keyMark {
+  margin-left: var(--space-4);
+}
+
+/* Room on the left for the scale, and below for the months. */
+.canvas {
+  position: relative;
+  padding-left: 48px;
+}
+
+.plot {
+  position: relative;
+  height: 230px;
+}
+
+/* ---- the scale ---- */
+
+.tick {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  /* Centre the label on its own line. */
+  transform: translateY(-50%);
+}
+
+.tickText {
+  position: absolute;
+  right: 100%;
+  margin-right: var(--space-2);
+  font-size: 13px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gridRule,
+.axisRule {
+  flex: 1 1 auto;
+  height: 1px;
+}
+
+.gridRule {
+  background: var(--rule-light);
+}
+
+.axisRule {
+  background: var(--rule);
+}
+
+.activeRule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--rule);
+}
+
+/* ---- the lines ---- */
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lineEarlier,
+.lineLater,
+.lineAmber {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* The box is stretched to fill the plot, so without this the stroke would
+     be stretched with it and the line would be thicker across than down. */
+  vector-effect: non-scaling-stroke;
+}
+
+.lineEarlier {
+  stroke: var(--grey-mark);
+}
+
+.lineLater {
+  stroke: var(--ink);
+}
+
+.lineAmber {
+  stroke: var(--amber-mark);
+}
+
+/* ---- the points ---- */
+
+.point {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  border: 2px solid;
+}
+
+.pointOn {
+  width: 13px;
+  height: 13px;
+  margin-left: -6.5px;
+  margin-top: -6.5px;
+}
+
+/* 2024 is hollow: the paper shows through it. */
+.pointEarlier {
+  background: var(--paper);
+  border-color: var(--grey-mark);
+}
+
+.pointLater {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.pointAmber {
+  background: var(--amber-mark);
+  border-color: var(--amber-mark);
+}
+
+/* ---- the months ---- */
+
+.monthRow {
+  position: relative;
+  height: 24px;
+}
+
+.monthText {
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+/* ---- the hit areas ---- */
+
+.hit {
+  top: 0;
+  height: 100%;
+  /* Centred on its month, so the half-width columns at each end still
+     point at January and September. */
+  transform: translateX(-50%);
+}
+
+@media (max-width: 560px) {
+  .plot {
+    height: 190px;
+  }
+
+  /* Three letters per month will not fit at 390px; one will. */
+  .monthText {
+    font-size: 13px;
+  }
+}

@@ -159,6 +159,55 @@ button {
 
 /* DESIGN.md: with reduced motion, show the final state and do not animate.
    That includes the cross-fade between pages. */
+/*
+ * Charts that draw themselves once, the first time they scroll into view.
+ *
+ * These are plain data attributes, not CSS module classes, for two reasons:
+ * one rule then serves every chart, and the <noscript> block in layout.tsx
+ * can reach them. A hashed module class name could not be named there.
+ *
+ * The drawing is a sweep from the left rather than a stroke-dasharray: a
+ * dash is measured along the path, and the month chart's box is stretched
+ * unevenly to fill its plot, which broke the dash into pieces. A sweep is
+ * also the right motion for both charts, because both read left to right:
+ * January to September, and parked to landed.
+ */
+[data-draw-sweep] {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 800ms ease-out;
+}
+
+[data-revealed="true"] [data-draw-sweep] {
+  clip-path: inset(0 0 0 0);
+}
+
+[data-draw-point] {
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+/* Each point carries its own delay inline, so they land roughly in step
+   with the sweep passing under them. */
+[data-revealed="true"] [data-draw-point] {
+  opacity: 1;
+}
+
+/* A bar that grows from nothing, once. */
+[data-draw-bar] {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 600ms ease-out;
+}
+
+[data-revealed="true"] [data-draw-bar] {
+  transform: scaleX(1);
+}
+
+/* A mark that slides along a path to whatever the reader is pointing at. */
+[data-glide] {
+  transition: transform 500ms ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
     opacity: 1;
@@ -171,6 +220,28 @@ button {
   ::view-transition-group(*) {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
+  }
+
+  /* Charts show their finished state: lines whole, points visible, nothing
+     sliding. */
+  [data-draw-sweep] {
+    clip-path: none;
+    transition: none;
+  }
+
+  [data-draw-point] {
+    opacity: 1;
+    transition: none;
+    transition-delay: 0s !important;
+  }
+
+  [data-draw-bar] {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  [data-glide] {
+    transition: none;
   }
 }
 

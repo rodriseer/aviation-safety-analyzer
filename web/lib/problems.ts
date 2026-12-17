@@ -11,7 +11,7 @@
  */
 
 import type { Family } from "./site-data";
-import { getFamilies } from "./site-data";
+import { getFamilies, getSiteSummary } from "./site-data";
 
 export type IdeaSource = "reporter" | "similar report";
 
@@ -33,8 +33,51 @@ export type ProblemReport = {
   hidden: number;
 };
 
-/** One month's share, for the sparkline on the home page. */
-export type MonthShare = { year: number; month: number; share: number };
+/**
+ * One month's share.
+ *
+ * The counts ride along for the month chart's tooltips. They cost the home
+ * page nothing: its sparkline is rendered to SVG on the server, so no part
+ * of this ever reaches a visitor's browser there.
+ */
+export type MonthShare = {
+  year: number;
+  month: number;
+  share: number;
+  /** Reports naming this problem that month. */
+  reports: number;
+  /** Every report that month, the share's denominator. */
+  allReports: number;
+};
+
+/**
+ * One group of a breakdown: a flight phase, or a reporter's role.
+ *
+ * Phases and roles are counted the same way and stored in the same shape, so
+ * one type serves both charts. The export calls the key "phase" in one and
+ * "role" in the other; both become "name" here.
+ */
+export type BreakdownGroup = { name: string; reports: number; share: number };
+
+export type BreakdownYear = {
+  year: number;
+  /** The problem's reports that year. */
+  reports: number;
+  /** Those that recorded a value, which is what the shares are out of. */
+  reportsCounted: number;
+  /** Those that recorded nothing, left out of the shares. */
+  notRecorded: number;
+  groups: BreakdownGroup[];
+};
+
+/**
+ * A whole breakdown, both years.
+ *
+ * A report can name several phases and several roles, so a report is counted
+ * once in each group it names and these shares can add up to more than 100%.
+ * That is not a rounding error, and every chart drawn from one says so.
+ */
+export type Breakdown = { order: string[]; years: BreakdownYear[] };
 
 /** Another problem often named in the same report. */
 export type RelatedProblem = {
@@ -65,6 +108,8 @@ export type Problem = ProblemSummary & {
   ci24: [number, number];
   ci25: [number, number];
   note: string | null;
+  phases: Breakdown;
+  reporterRoles: Breakdown;
   oftenWith: RelatedProblem[];
   reports: ProblemReport[];
 };
@@ -126,10 +171,54 @@ type RawFamily = Family & {
   ci_high_2024: number;
   ci_low_2025: number;
   ci_high_2025: number;
-  monthly: { year: number; month: number; share: number }[];
+  monthly: {
+    year: number;
+    month: number;
+    reports: number;
+    all_reports: number;
+    share: number;
+  }[];
+  phases: RawBreakdown<"phase">;
+  reporter_roles: RawBreakdown<"role">;
   often_with: RawRelated[];
   reports: RawReport[];
 };
+
+/**
+ * A breakdown as the export writes it, with its group key still named after
+ * what it holds. K is "phase" or "role".
+ */
+type RawBreakdown<K extends string> = {
+  order: string[];
+  years: {
+    year: number;
+    reports: number;
+    reports_counted: number;
+    not_recorded: number;
+    groups: ({ reports: number; share: number } & Record<K, string>)[];
+  }[];
+};
+
+/** Rename the group key to "name" so phases and roles share one type. */
+function toBreakdown<K extends string>(
+  raw: RawBreakdown<K>,
+  key: K,
+): Breakdown {
+  return {
+    order: raw.order,
+    years: raw.years.map((year) => ({
+      year: year.year,
+      reports: year.reports,
+      reportsCounted: year.reports_counted,
+      notRecorded: year.not_recorded,
+      groups: year.groups.map((group) => ({
+        name: group[key],
+        reports: group.reports,
+        share: group.share,
+      })),
+    })),
+  };
+}
 
 /** "2025-02" -> "February 2025". */
 function formatIncidentDate(value: string): string {
@@ -177,6 +266,8 @@ function toSummary(family: RawFamily): ProblemSummary {
       year: month.year,
       month: month.month,
       share: month.share,
+      reports: month.reports,
+      allReports: month.all_reports,
     })),
   };
 }
@@ -210,6 +301,8 @@ export function getProblem(slug: string): ProblemNeighbours | null {
       ci24: [family.ci_low_2024, family.ci_high_2024],
       ci25: [family.ci_low_2025, family.ci_high_2025],
       note: NOTES[family.family] ?? null,
+      phases: toBreakdown(family.phases, "phase"),
+      reporterRoles: toBreakdown(family.reporter_roles, "role"),
       oftenWith: family.often_with.map((other) => ({
         slug: other.slug,
         plainName: other.plain_name,
@@ -229,5 +322,32 @@ export function getProblem(slug: string): ProblemNeighbours | null {
       ? { slug: previous.slug, plainName: previous.plain_name }
       : null,
     next: next ? { slug: next.slug, plainName: next.plain_name } : null,
+  };
+}
+
+/**
+ * The same two breakdowns across every report in the compared years.
+ *
+ * A problem page draws each of its bars against these, so a reader can see
+ * how the people who report one problem differ from the people who report
+ * anything at all. Built by the same function as the per-family ones, so the
+ * two cannot drift apart.
+ */
+export function getOverallBreakdowns(): {
+  phases: Breakdown;
+  reporterRoles: Breakdown;
+} {
+  const overall = (
+    getSiteSummary() as unknown as {
+      overall: {
+        phases: RawBreakdown<"phase">;
+        reporter_roles: RawBreakdown<"role">;
+      };
+    }
+  ).overall;
+
+  return {
+    phases: toBreakdown(overall.phases, "phase"),
+    reporterRoles: toBreakdown(overall.reporter_roles, "role"),
   };
 }

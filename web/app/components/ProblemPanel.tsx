@@ -1,11 +1,14 @@
 "use client";
 
 /**
- * Everything one problem's page shows: what it means, how common it is,
- * whether it really changed, and what the reports said would help.
+ * The two parts of a problem's page that need the browser: the measures at
+ * the top, and the ideas at the bottom.
  *
- * This is the only client component that carries problem data, and it
- * receives one problem, never all 14.
+ * They are separate exports rather than one panel because the three charts
+ * and the "often reported with" list sit between them. The page decides the
+ * order; this file only knows how each part looks.
+ *
+ * Each receives one problem, never all 14.
  */
 
 import { useState } from "react";
@@ -16,9 +19,6 @@ import styles from "./ProblemPanel.module.css";
 
 /** How many ideas a list shows before the reader asks for the rest. */
 const IDEAS_SHOWN = 5;
-
-/** Sub-labels are joined with a middot: several contain their own commas. */
-const SUB_LABEL_SEPARATOR = " · ";
 
 type Tone = "amber" | "grey" | "ink";
 
@@ -245,10 +245,25 @@ function ReportDetails({ report }: { report: ProblemReport }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* The panel.                                                          */
+/* The two parts.                                                      */
 /* ------------------------------------------------------------------ */
 
-export default function ProblemPanel({ problem }: { problem: Problem }) {
+/** How common is it, did it really change, and the note if there is one. */
+export function ProblemMeasures({ problem }: { problem: Problem }) {
+  return (
+    <>
+      <div className={styles.measures}>
+        <ShareGrid problem={problem} />
+        <RangeBars problem={problem} />
+      </div>
+
+      {problem.note && <p className={styles.note}>{problem.note}</p>}
+    </>
+  );
+}
+
+/** Why it happened, what would help, and the reports both were drawn from. */
+export function ProblemIdeas({ problem }: { problem: Problem }) {
   const causes = problem.reports.flatMap((report) => report.causes);
   const fixes = problem.reports.flatMap((report) => report.fixes);
   const hidden = problem.reports.reduce(
@@ -257,51 +272,31 @@ export default function ProblemPanel({ problem }: { problem: Problem }) {
   );
 
   return (
-    <>
-      <div className={styles.nasaLabel}>NASA label: {problem.nasaLabel}</div>
-      <h1 className={styles.panelName}>{problem.plainName}</h1>
-      <p className={styles.means}>{problem.means}</p>
+    <div className={styles.ideaSection}>
+      <IdeaList
+        heading="Why it happened"
+        ideas={causes}
+        emptyText={"No cause written for these reports passed the judge’s checks."}
+      />
+      <IdeaList
+        heading="What would help"
+        ideas={fixes}
+        emptyText={"No fix written for these reports passed the judge’s checks."}
+      />
 
-      {problem.subLabels.length > 0 && (
-        <p className={styles.includes}>
-          <span className={styles.includesLabel}>Includes:</span>{" "}
-          {problem.subLabels.join(SUB_LABEL_SEPARATOR)}
-        </p>
-      )}
+      <p className={styles.quiet}>
+        A second model checked every idea and hid {hidden} of them as
+        unsupported, irrelevant or not actionable.
+      </p>
 
-      <div className={styles.measures}>
-        <ShareGrid problem={problem} />
-        <RangeBars problem={problem} />
+      <h2 className={`${styles.subheading} ${styles.reportsHeading}`}>
+        The {problem.reports.length} reports read for this problem
+      </h2>
+      <div className={styles.reports}>
+        {problem.reports.map((report) => (
+          <ReportDetails key={report.acn} report={report} />
+        ))}
       </div>
-
-      {problem.note && <p className={styles.note}>{problem.note}</p>}
-
-      <div className={styles.ideaSection}>
-        <IdeaList
-          heading="Why it happened"
-          ideas={causes}
-          emptyText={"No cause written for these reports passed the judge’s checks."}
-        />
-        <IdeaList
-          heading="What would help"
-          ideas={fixes}
-          emptyText={"No fix written for these reports passed the judge’s checks."}
-        />
-
-        <p className={styles.quiet}>
-          A second model checked every idea and hid {hidden} of them as
-          unsupported, irrelevant or not actionable.
-        </p>
-
-        <h2 className={`${styles.subheading} ${styles.reportsHeading}`}>
-          The {problem.reports.length} reports read for this problem
-        </h2>
-        <div className={styles.reports}>
-          {problem.reports.map((report) => (
-            <ReportDetails key={report.acn} report={report} />
-          ))}
-        </div>
-      </div>
-    </>
+    </div>
   );
 }

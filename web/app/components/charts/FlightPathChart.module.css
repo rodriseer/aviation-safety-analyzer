@@ -1,0 +1,174 @@
+.canvas {
+  position: relative;
+  /* The labels below the path hang outside the drawing's own box, so the
+     list underneath needs room or they land on top of it. */
+  padding-bottom: 56px;
+}
+
+/* What the labels, buttons and tooltip are positioned against. On a phone
+   this is wider than .canvas and .canvas scrolls it. */
+.track {
+  position: relative;
+  width: 100%;
+  /* The flight keeps its proportions, so the drawing's height follows its
+     width. Past this the whole thing just gets taller for no gain. */
+  max-width: 760px;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ground {
+  stroke: var(--rule);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.flightPath {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.aircraft {
+  fill: var(--ink);
+}
+
+/* ---- the phases ---- */
+
+.label {
+  position: absolute;
+  display: block;
+  width: 0;
+  height: 0;
+}
+
+.stop {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--paper);
+}
+
+/* Hollow, like a 2024 point: the number is there, but built on so few
+   reports that it should not read as solid. */
+.stopFew {
+  background: var(--paper);
+  border-color: var(--grey-mark);
+}
+
+.stopOn {
+  background: var(--blue);
+  border-color: var(--paper);
+}
+
+.textAbove,
+.textBelow {
+  position: absolute;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.textAbove {
+  bottom: 14px;
+}
+
+.textBelow {
+  top: 14px;
+}
+
+.stopName {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.stopShare {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.fewMark {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* ---- hit areas ----
+   Centred on the phase marker, 44px square, as DESIGN.md requires. */
+
+.hit {
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  border-radius: 50%;
+}
+
+/* ---- the phases that are not on the path ---- */
+
+.aside {
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-light);
+  max-width: 560px;
+}
+
+.asideRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--rule-light);
+  font-size: 15px;
+}
+
+.asideName {
+  font-weight: 600;
+}
+
+.few {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.asideFigures {
+  color: var(--ink-3);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Under this the labels above and below the path collide, so the chart
+   scrolls sideways in its own box rather than shrinking to nothing. This is
+   what DESIGN.md asks of a table too wide for a phone. */
+@media (max-width: 760px) {
+  .canvas {
+    overflow-x: auto;
+    overflow-y: hidden;
+    /* Room for the focus ring on the first and last phase. */
+    padding: 4px;
+    margin-inline: -4px;
+  }
+
+  .track {
+    width: 700px;
+    max-width: none;
+  }
+}
