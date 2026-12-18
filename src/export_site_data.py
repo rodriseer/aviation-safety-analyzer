@@ -49,6 +49,10 @@ from inspect_other_unknown import (
 # writing them again is what keeps the site's phase counts identical to the
 # analysis's own. It costs a few seconds, because it loads matplotlib to draw
 # its chart, which nothing here uses.
+from statsmodels.stats.proportion import proportion_confint, proportions_ztest
+
+from analyze_anomaly_trends import CONFIDENCE_LEVEL, SIGNIFICANCE_LEVEL
+from profile_components import PART_ORDER, part_for
 from explain_increases import (
     ANOMALY_SQL_COLUMN,
     FLIGHT_PHASE_SQL_COLUMN,
@@ -98,6 +102,26 @@ SHARE_DECIMALS = 2
 
 # Who reported it: ASRS records the first reporter's job here.
 PERSON_FUNCTION_SQL_COLUMN = "person_1_function"
+
+# The part a report says was involved, and NASA's own one-line summary.
+PART_SQL_COLUMN = "component_aircraft_component"
+SYNOPSIS_SQL_COLUMN = "report_1_synopsis"
+
+# How many of a part's own component values, linked problem types and
+# example reports the aircraft panel shows.
+TOP_VALUES_PER_PART = 5
+LINKED_PROBLEMS_PER_PART = 2
+EXAMPLES_PER_PART = 2
+
+# Why the aircraft drawing divides by reports that named a part. Carried into
+# the JSON so the page can say it rather than assert it.
+PART_DENOMINATOR_NOTE = (
+    "Shares are of reports that named an aircraft part, not of all reports. "
+    "The part columns are filled in on about 42% of 2024 reports and 45% of "
+    "2025 reports, so dividing by all reports would turn that rise in "
+    "paperwork into a rise in every part. A report can name more than one "
+    "part, so these shares add up to more than 100%."
+)
 
 # How many other families the "often named with" list keeps.
 OFTEN_WITH_COUNT = 3
@@ -440,8 +464,10 @@ def build_slugs(plain_language):
 def fetch_report_attributes():
     """Read one row per report of the two compared years.
 
-    The three multi-value cells are left whole, for split_cell_into_rows to
-    open up, so the splitting matches the analysis exactly.
+    The multi-value cells are left whole, for split_cell_into_rows to open
+    up, so the splitting matches the analysis exactly. The synopsis comes
+    along in the same read: it is NASA's own one-line summary of a report,
+    and the aircraft panel quotes two of them per part.
     """
     engine = make_database_engine()
     with engine.connect() as connection:
@@ -452,7 +478,9 @@ def fetch_report_attributes():
                 f"SELECT acn, incident_year, incident_month, "
                 f"{ANOMALY_SQL_COLUMN} AS anomaly_cell, "
                 f"{FLIGHT_PHASE_SQL_COLUMN} AS phase_cell, "
-                f"{PERSON_FUNCTION_SQL_COLUMN} AS function_cell "
+                f"{PERSON_FUNCTION_SQL_COLUMN} AS function_cell, "
+                f"{PART_SQL_COLUMN} AS component_cell, "
+                f"{SYNOPSIS_SQL_COLUMN} AS synopsis "
                 f"FROM {REPORTS_TABLE_NAME} "
                 # = ANY of an array, rather than IN, so the two years travel
                 # as one parameter instead of being written into the query.
@@ -974,6 +1002,264 @@ def fetch_reports_per_year():
         )
 
 
+def build_aircraft_parts(reports, report_families, plain_language, slugs):
+    """One entry per aircraft part, for the exploded drawing on the home page.
+
+    The denominator is reports that named a part, not all reports. ASRS's
+    component columns are filled in on 42.3% of 2024 reports and 45.4% of
+    2025 reports, so dividing by all reports would hand every part a share of
+    that 3.1-point rise in paperwork and call it a change in aircraft. Both
+    numbers are carried into the JSON so a page can state them.
+
+    The same two-proportion z-test the 14 families get, with the threshold
+    divided by the number of parts.
+    """
+    first_year, last_year = COMPARISON_YEARS
+
+    rows = split_cell_into_rows(reports, "component_cell", "component_value")
+    rows = rows.assign(part=rows["component_value"].map(part_for))
+    named = rows[rows["component_value"] != MISSING_VALUE_LABEL]
+
+    # Reports that named any part at all, and every report, per year.
+    named_per_year = {
+        int(year): int(named.loc[named["incident_year"] == year, "acn"].nunique())
+        for year in COMPARISON_YEARS
+    }
+    all_per_year = {
+        int(year): int(reports.loc[reports["incident_year"] == year, "acn"].nunique())
+        for year in COMPARISON_YEARS
+    }
+    for year, counted in named_per_year.items():
+        if counted == 0:
+            raise ValueError(f"no report named a part in {year}")
+
+    entries = []
+    for part in PART_ORDER:
+        in_part = named[named["part"] == part]
+        entry = {"part": part, "slug": make_slug(part), "years": []}
+        counts = {}
+
+        for year in COMPARISON_YEARS:
+            year = int(year)
+            in_year = in_part[in_part["incident_year"] == year]
+            part_reports = int(in_year["acn"].nunique())
+            counts[year] = part_reports
+
+            share = part_reports / named_per_year[year] * 100
+            check_share(share, f"{part!r} in {year}")
+            low, high = proportion_confint(
+                part_reports,
+                named_per_year[year],
+                alpha=1 - CONFIDENCE_LEVEL,
+                method="wilson",
+            )
+
+            entry["years"].append(
+                {
+                    "year": year,
+                    "reports": part_reports,
+                    "named_a_part": named_per_year[year],
+                    "all_reports": all_per_year[year],
+                    "share": round_share(share),
+                    "ci_low": round_share(low * 100),
+                    "ci_high": round_share(high * 100),
+                    "top_values": build_top_values(in_year),
+                }
+            )
+
+        _z, p_value = proportions_ztest(
+            count=[counts[first_year], counts[last_year]],
+            nobs=[named_per_year[first_year], named_per_year[last_year]],
+        )
+        entry["change_points"] = round_share(
+            entry["years"][1]["share"] - entry["years"][0]["share"]
+        )
+        entry["p_value"] = float(p_value)
+        entry["problems"] = build_linked_problems(
+            in_part, report_families, plain_language, slugs
+        )
+        entry["examples"] = build_part_examples(in_part, reports)
+        entries.append(entry)
+
+    # Bonferroni: ten parts tested at 5% each would throw up a false positive
+    # about four times in ten, so each has to clear 0.05 divided by ten.
+    threshold = SIGNIFICANCE_LEVEL / len(entries)
+    for entry in entries:
+        entry["significant"] = bool(entry["p_value"] < threshold)
+
+    parts = {
+        "note": PART_DENOMINATOR_NOTE,
+        "significance_threshold": threshold,
+        "order": list(PART_ORDER),
+        "parts": entries,
+    }
+    check_aircraft_parts(parts, slugs)
+    return parts
+
+
+def build_top_values(in_year):
+    """The component values a part was most often recorded as, in one year."""
+    counted = (
+        in_year.groupby("component_value")["acn"]
+        .nunique()
+        .sort_values(ascending=False)
+        .head(TOP_VALUES_PER_PART)
+    )
+    return [
+        {"value": str(value), "reports": int(reports)}
+        for value, reports in counted.items()
+    ]
+
+
+def build_linked_problems(in_part, report_families, plain_language, slugs):
+    """The problem types a part's reports most often fall under.
+
+    Read as: of the reports naming this part, this many also carry that kind
+    of problem. Both years together, because this says what tends to go wrong
+    with a part rather than how either year moved.
+    """
+    part_acns = set(in_part["acn"])
+    if not part_acns:
+        return []
+
+    matching = report_families[report_families["acn"].isin(part_acns)]
+    counted = (
+        matching.groupby("anomaly_family")["acn"]
+        .nunique()
+        .sort_values(ascending=False)
+        .head(LINKED_PROBLEMS_PER_PART)
+    )
+    return [
+        {
+            "family": str(family),
+            "plain_name": plain_language[family]["plain_name"],
+            "slug": slugs[family],
+            "reports": int(reports),
+            "share": round_share(reports / len(part_acns) * 100),
+        }
+        for family, reports in counted.items()
+        if family in plain_language
+    ]
+
+
+def build_part_examples(in_part, reports):
+    """Two reports from the later year, with NASA's own one-line summary.
+
+    The synopsis is NASA's writing, not this project's and not a model's, so
+    the page labels it as theirs. A report with no synopsis is skipped rather
+    than shown empty.
+
+    Reports naming the part's most common value come first, so the examples
+    show what the part usually stands for. Picking the first two by number
+    would illustrate a part about doors with whatever report happened to
+    have the lowest ACN.
+    """
+    _first_year, last_year = COMPARISON_YEARS
+    recent = in_part[in_part["incident_year"] == last_year]
+    if recent.empty:
+        return []
+
+    commonest = recent["component_value"].value_counts()
+    ranked = (
+        recent.assign(rank=recent["component_value"].map(commonest))
+        .sort_values(["rank", "acn"], ascending=[False, True])
+        .drop_duplicates(subset="acn")
+    )
+
+    synopses = reports.set_index("acn")["synopsis"]
+    examples = []
+    for row in ranked.itertuples(index=False):
+        text_value = synopses.get(row.acn)
+        if not isinstance(text_value, str) or not text_value.strip():
+            continue
+        examples.append(
+            {
+                "acn": int(row.acn),
+                "value": str(row.component_value),
+                "synopsis": text_value.strip(),
+            }
+        )
+        if len(examples) == EXAMPLES_PER_PART:
+            break
+    return examples
+
+
+def check_aircraft_parts(parts, slugs):
+    """Refuse to export an aircraft the page could not draw or link.
+
+    Every guard here is something that would fail quietly on the page: a
+    missing part leaves a hole in the drawing, a stale slug makes a link that
+    goes nowhere, and an empty synopsis prints a blank quotation.
+    """
+    known_slugs = set(slugs.values())
+    entries = parts["parts"]
+
+    if len(entries) != len(PART_ORDER):
+        raise ValueError(
+            f"aircraft_parts has {len(entries)} parts, not {len(PART_ORDER)}"
+        )
+    if [entry["part"] for entry in entries] != list(PART_ORDER):
+        raise ValueError("aircraft parts are not in the drawing's order")
+    if len({entry["slug"] for entry in entries}) != len(entries):
+        raise ValueError("two aircraft parts share a slug")
+
+    for entry in entries:
+        years = [year["year"] for year in entry["years"]]
+        if years != [int(year) for year in COMPARISON_YEARS]:
+            raise ValueError(f"{entry['part']!r} covers {years}, not both years")
+
+        for year in entry["years"]:
+            check_share(year["share"], f"{entry['part']!r} in {year['year']}")
+            if year["reports"] > year["named_a_part"]:
+                raise ValueError(
+                    f"{entry['part']!r} has more reports in {year['year']} than "
+                    f"reports that named a part"
+                )
+            if year["named_a_part"] > year["all_reports"]:
+                raise ValueError(
+                    f"{year['year']} has more reports naming a part than reports"
+                )
+
+        for problem in entry["problems"]:
+            if problem["slug"] not in known_slugs:
+                raise ValueError(
+                    f"{entry['part']!r} links to {problem['slug']!r}, which is "
+                    f"not one of the {len(known_slugs)} problem pages"
+                )
+
+        for example in entry["examples"]:
+            if not example["synopsis"]:
+                raise ValueError(
+                    f"{entry['part']!r} has an example with no synopsis"
+                )
+
+
+def print_aircraft_parts(parts):
+    """Print the aircraft table, to be read against profile_components.py."""
+    first_year, last_year = COMPARISON_YEARS
+    print()
+    print("aircraft parts, share of reports that named a part")
+    first = parts["parts"][0]["years"][0]
+    last = parts["parts"][0]["years"][1]
+    print(
+        f"  named a part: {first['named_a_part']:,} of {first['all_reports']:,} "
+        f"in {first_year}, {last['named_a_part']:,} of {last['all_reports']:,} "
+        f"in {last_year}"
+    )
+    print(f"  threshold: {parts['significance_threshold']:.5f}")
+    print()
+    print(f"  {'part':<34}{first_year:>13}{last_year:>13}{'change':>9}{'p':>11}  changed?")
+    for entry in parts["parts"]:
+        early, later = entry["years"]
+        mark = "yes" if entry["significant"] else ""
+        print(
+            f"  {entry['part']:<34}"
+            f"{early['reports']:>5} {early['share']:>5.1f}%"
+            f"{later['reports']:>6} {later['share']:>5.1f}%"
+            f"{entry['change_points']:>+8.1f}p{entry['p_value']:>11.2e}  {mark}"
+        )
+
+
 def build_site_summary(per_year, generating_models, overall):
     """Build the figures every page may want: size, window, classifier, models."""
     if not CLASSIFIER_METRICS_FILE.exists():
@@ -1142,6 +1428,9 @@ if __name__ == "__main__":
     )
     overall = build_overall_breakdowns(report_attributes, roles, phases)
     co_occurrence = build_co_occurrence(report_families, plain_language, slugs)
+    aircraft_parts = build_aircraft_parts(
+        report_attributes, report_families, plain_language, slugs
+    )
 
     family_run = load_ideas_run(FAMILY_DATASET)
     family_rows, family_ideas_by_acn = load_judged_ideas(FAMILY_DATASET)
@@ -1169,10 +1458,12 @@ if __name__ == "__main__":
         ("ai_check.json", ai_check),
         ("site_summary.json", site_summary),
         ("co_occurrence.json", co_occurrence),
+        ("aircraft_parts.json", aircraft_parts),
     ):
         path = write_json(name, data)
         print(f"  wrote {path.name:<20} {path.stat().st_size:>9,} bytes")
 
+    print_aircraft_parts(aircraft_parts)
     print_escape_slide_totals(escape_slides)
     print_family_totals(families)
     print_check_family(families, CHECK_FAMILY)

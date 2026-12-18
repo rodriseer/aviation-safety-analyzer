@@ -5,10 +5,12 @@
  * and never in a visitor's browser.
  */
 
+import ExplodedAircraft from "./components/aircraft/ExplodedAircraft";
 import ProblemList from "./components/ProblemList";
 import Reveal from "./components/Reveal";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
+import { getAircraft } from "@/lib/aircraft";
 import { buildAlertRows } from "@/lib/alerts";
 import { getProblemSummaries } from "@/lib/problems";
 import {
@@ -35,6 +37,7 @@ export default function HomePage() {
       <Reveal>
         <ProblemList problems={getProblemSummaries()} />
       </Reveal>
+      <ExplodedAircraft aircraft={getAircraft()} />
       <SiteFooter
         studyMonths={formatStudyMonths(summary)}
         studyYears={formatStudyYears(summary)}

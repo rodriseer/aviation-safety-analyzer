@@ -1,0 +1,444 @@
+.section {
+  padding-top: 96px;
+  padding-bottom: var(--space-22);
+  border-top: 1px solid var(--rule);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.heading {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.standfirst {
+  margin-top: var(--space-4);
+  max-width: 62ch;
+  color: var(--ink-2);
+}
+
+.toggle {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  background: none;
+  border: 1px solid var(--blue);
+  border-radius: var(--radius-button);
+  color: var(--blue);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background: var(--blue-tint);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ---- the drawing and the panel ---- */
+
+/* The drawing needs room: nine labelled parts around a small aircraft run
+   into each other. The panel gets what is left, and drops below the drawing
+   before that happens. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  margin-top: 40px;
+  align-items: start;
+}
+
+@media (min-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 2.1fr) minmax(290px, 1fr);
+  }
+}
+
+.stage {
+  position: relative;
+}
+
+/* What the buttons are positioned against, so they hold their place on the
+   drawing when the box scrolls sideways on a narrow screen. */
+.track {
+  position: relative;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Only drawn once the aircraft is apart: on an assembled aircraft every
+   line would have zero length anyway. */
+.leader {
+  stroke: var(--rule);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  transition: opacity 400ms ease-out 400ms;
+}
+
+.stage[data-apart="true"] .leader {
+  opacity: 1;
+}
+
+/* ---- the pieces ---- */
+
+/* Scoped to .stage because a CSS module needs a local class in every
+   selector, and because these attributes only mean anything inside it. */
+.stage [data-piece] {
+  transform: translate(0, 0);
+  transition: transform 700ms ease-out;
+}
+
+.stage[data-apart="true"] [data-piece] {
+  transform: translate(var(--dx), var(--dy));
+}
+
+.piece {
+  stroke: var(--ink);
+  stroke-width: 2;
+  fill: var(--ink);
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* Amber means one thing: a test said this change beat chance. */
+.pieceChanged {
+  stroke: var(--amber-mark);
+  fill: var(--amber-mark);
+}
+
+.pieceOn {
+  stroke: var(--blue);
+  fill: var(--blue);
+}
+
+/* ---- the labels and their buttons ---- */
+
+.hit {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  /* Never smaller than a finger, whatever the drawing does. */
+  min-width: 44px;
+  min-height: 44px;
+  transition: left 700ms ease-out, top 700ms ease-out;
+}
+
+.hit:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: var(--radius-panel);
+}
+
+/* Nine labels fit around an aircraft that has come apart, not around one
+   that is together: assembled they land on top of each other and on the
+   drawing. Together, the aircraft is just a drawing, and a label appears
+   only for the part being pointed at. */
+.label {
+  opacity: 0;
+  transition: opacity 300ms ease-out 300ms;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.labelAbove {
+  bottom: 100%;
+  margin-bottom: var(--space-1);
+}
+
+.labelBelow {
+  top: 100%;
+  margin-top: var(--space-1);
+}
+
+.labelName {
+  font-size: 13px;
+}
+
+.labelShare {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.labelChanged .labelShare {
+  color: var(--amber-text);
+}
+
+.stage[data-apart="true"] .label,
+.hit:hover .label,
+.hit:focus-visible .label,
+.hit[aria-pressed="true"] .label {
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.hit:hover .labelName,
+.hit[aria-pressed="true"] .labelName {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- the panel ---- */
+
+.panel {
+  border-top: 2px solid var(--ink);
+  padding-top: var(--space-4);
+  min-height: 260px;
+}
+
+.panelEmpty {
+  color: var(--ink-3);
+  font-size: 15px;
+}
+
+.panelName {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.panelYears {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  font-size: 15px;
+}
+
+.panelYears li {
+  display: flex;
+  gap: var(--space-2);
+  padding: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.panelYearLabel {
+  flex: 0 0 42px;
+  color: var(--ink-3);
+  font-size: 13px;
+  padding-top: 2px;
+}
+
+.panelVerdict {
+  margin-top: var(--space-3);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.panelVerdictChanged {
+  border-top: 2px solid var(--amber-mark);
+  padding-top: var(--space-2);
+}
+
+.panelHeading {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.panelValues {
+  display: flex;
+  gap: var(--space-2);
+  font-size: 14px;
+  color: var(--ink-2);
+  padding: 2px 0;
+}
+
+.panelProblems {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+}
+
+.panelProblems li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-1) 0;
+  border-top: 1px solid var(--rule-light);
+}
+
+.panelProblemShare {
+  color: var(--ink-3);
+  font-size: 13px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.panelExamples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.panelExamples li + li {
+  margin-top: var(--space-3);
+}
+
+.panelSynopsis {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.panelSource {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* The FAA diagram is not here yet, and the slot says so. */
+.panelSlot {
+  margin-top: var(--space-4);
+  border: 1px dashed var(--rule);
+  border-radius: var(--radius-panel);
+  padding: var(--space-3);
+}
+
+.panelSlotLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.panelSlotText {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* ---- the part that is not on the drawing ---- */
+
+.aside {
+  margin-top: var(--space-6);
+  max-width: 680px;
+}
+
+.asideRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2);
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--rule-light);
+  border-bottom: 1px solid var(--rule-light);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.asideRow:hover,
+.asideOn {
+  background: var(--blue-tint);
+}
+
+.asideRow:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+.asideName {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.asideNote {
+  flex: 1 1 auto;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.asideShare {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin-top: var(--space-4);
+  max-width: 76ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+/* ---- motion ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  /* The aircraft is shown apart, with no movement to get there. */
+  .stage [data-piece],
+  .stage .leader,
+  .stage .label,
+  .hit {
+    transition: none;
+  }
+}
+
+/* ---- phones ---- */
+
+@media (max-width: 1099px) {
+  .panel {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-top: var(--space-16);
+  }
+
+  .heading {
+    font-size: 28px;
+  }
+
+}
+
+/* Below this the drawing would be too small to label: nine parts and their
+   shares at 390px are unreadable. It keeps its size and the box scrolls
+   sideways instead, the way the flight path chart does. */
+@media (max-width: 860px) {
+  .stage {
+    overflow-x: auto;
+    padding-bottom: var(--space-2);
+  }
+
+  .track {
+    min-width: 800px;
+  }
+}

@@ -1,0 +1,1008 @@
+{
+  "note": "Shares are of reports that named an aircraft part, not of all reports. The part columns are filled in on about 42% of 2024 reports and 45% of 2025 reports, so dividing by all reports would turn that rise in paperwork into a rise in every part. A report can name more than one part, so these shares add up to more than 100%.",
+  "significance_threshold": 0.005,
+  "order": [
+    "Landing gear, wheels and brakes",
+    "Doors and escape slides",
+    "Engines and thrust",
+    "Wings and flight controls",
+    "Cockpit instruments and avionics",
+    "Electrical system",
+    "Fuel and hydraulic systems",
+    "Cabin, cargo and pressurization",
+    "Airframe and structure",
+    "Other or unknown"
+  ],
+  "parts": [
+    {
+      "part": "Landing gear, wheels and brakes",
+      "slug": "landing-gear-wheels-and-brakes",
+      "years": [
+        {
+          "year": 2024,
+          "reports": 247,
+          "named_a_part": 1760,
+          "all_reports": 4165,
+          "share": 14.03,
+          "ci_low": 12.49,
+          "ci_high": 15.74,
+          "top_values": [
+            {
+              "value": "Landing Gear",
+              "reports": 46
+            },
+            {
+              "value": "Brake System",
+              "reports": 31
+            },
+            {
+              "value": "Parking Brake",
+              "reports": 28
+            },
+            {
+              "value": "Nosewheel Steering",
+              "reports": 27
+            },
+            {
+              "value": "Main Gear Tire",
+              "reports": 21
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "reports": 271,
+          "named_a_part": 2125,
+          "all_reports": 4685,
+          "share": 12.75,
+          "ci_low": 11.4,
+          "ci_high": 14.24,
+          "top_values": [
+            {
+              "value": "Landing Gear",
+              "reports": 39
+            },
+            {
+              "value": "Brake System",
+              "reports": 31
+            },
+            {
+              "value": "Wheels/Tires/Brakes",
+              "reports": 29
+            },
+            {
+              "value": "Normal Brake System",
+              "reports": 23
+            },
+            {
+              "value": "Nosewheel Steering",
+              "reports": 23
+            }
+          ]
+        }
+      ],
+      "change_points": -1.28,
+      "p_value": 0.24226238035980796,
+      "problems": [
+        {
+          "family": "Aircraft Equipment Problem",
+          "plain_name": "Something on the aircraft broke",
+          "slug": "something-on-the-aircraft-broke",
+          "reports": 505,
+          "share": 97.49
+        },
+        {
+          "family": "Ground Event / Encounter",
+          "plain_name": "Trouble on the ground",
+          "slug": "trouble-on-the-ground",
+          "reports": 313,
+          "share": 60.42
+        }
+      ],
+      "examples": [
+        {
+          "acn": 2200461,
+          "value": "Landing Gear",
+          "synopsis": "EMB-145 flight crew reported a landing gear malfunction after takeoff resulting in a return to the departure airport."
+        },
+        {
+          "acn": 2205492,
+          "value": "Landing Gear",
+          "synopsis": "A300 First Officer reported on departure experiencing multiple system failures and loss of cabin pressure resulting in returning to the departure airport."
+        }
+      ],
+      "significant": false
+    },
+    {
+      "part": "Doors and escape slides",
+      "slug": "doors-and-escape-slides",
+      "years": [
+        {
+          "year": 2024,
+          "reports": 56,
+          "named_a_part": 1760,
+          "all_reports": 4165,
+          "share": 3.18,
+          "ci_low": 2.46,
+          "ci_high": 4.11,
+          "top_values": [
+            {
+              "value": "Cargo Door",
+              "reports": 15
+            },
+            {
+              "value": "Exterior Pax/Crew Door",
+              "reports": 12
+            },
+            {
+              "value": "Door",
+              "reports": 11
+            },
+            {
+              "value": "Service/Access Door",
+              "reports": 6
+            },
+            {
+              "value": "Escape Slide",
+              "reports": 5
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "reports": 190,
+          "named_a_part": 2125,
+          "all_reports": 4685,
+          "share": 8.94,
+          "ci_low": 7.8,
+          "ci_high": 10.23,
+          "top_values": [
+            {
+              "value": "Door",
+              "reports": 114
+            },
+            {
+              "value": "Escape Slide",
+              "reports": 30
+            },
+            {
+              "value": "Exterior Pax/Crew Door",
+              "reports": 20
+            },
+            {
+              "value": "Cargo Door",
+              "reports": 10
+            },
+            {
+              "value": "Service/Access Door",
+              "reports": 5
+            }
+          ]
+        }
+      ],
+      "change_points": 5.76,
+      "p_value": 2.1765572239019913e-13,
+      "problems": [
+        {
+          "family": "Aircraft Equipment Problem",
+          "plain_name": "Something on the aircraft broke",
+          "slug": "something-on-the-aircraft-broke",
+          "reports": 184,
+          "share": 74.8
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "plain_name": "Rules or procedures not followed",
+          "slug": "rules-or-procedures-not-followed",
+          "reports": 180,
+          "share": 73.17
+        }
+      ],
+      "examples": [
+        {
+          "acn": 2203307,
+          "value": "Door",
+          "synopsis": "Gulfstream G200 pilot reported main cabin door seal malfunction during departure. Flight crew returned to departure airport."
+        },
+        {
+          "acn": 2208564,
+          "value": "Door",
+          "synopsis": "Flight Instructor reported their solo student experienced an aircraft door opening after takeoff resulting in aircraft controllability issues. The student returned to the airport and departed the runway upon landing."
+        }
+      ],
+      "significant": true
+    },
+    {
+      "part": "Engines and thrust",
+      "slug": "engines-and-thrust",
+      "years": [
+        {
+          "year": 2024,
+          "reports": 489,
+          "named_a_part": 1760,
+          "all_reports": 4165,
+          "share": 27.78,
+          "ci_low": 25.74,
+          "ci_high": 29.92,
+          "top_values": [
+            {
+              "value": "Engine",
+              "reports": 190
+            },
+            {
+              "value": "Turbine Engine",
+              "reports": 107
+            },
+            {
+              "value": "Reciprocating Engine Assembly",
+              "reports": 26
+            },
+            {
+              "value": "APU",
+              "reports": 18
+            },
+            {
+              "value": "Engine Control",
+              "reports": 9
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "reports": 577,
+          "named_a_part": 2125,
+          "all_reports": 4685,
+          "share": 27.15,
+          "ci_low": 25.3,
+          "ci_high": 29.08,
+          "top_values": [
+            {
+              "value": "Engine",
+              "reports": 233
+            },
+            {
+              "value": "Turbine Engine",
+              "reports": 117
+            },
+            {
+              "value": "Engine Control",
+              "reports": 20
+            },
+            {
+              "value": "Reciprocating Engine Assembly",
+              "reports": 18
+            },
+            {
+              "value": "Throttle/Power Lever",
+              "reports": 16
+            }
+          ]
+        }
+      ],
+      "change_points": -0.63,
+      "p_value": 0.6607545050325877,
+      "problems": [
+        {
+          "family": "Aircraft Equipment Problem",
+          "plain_name": "Something on the aircraft broke",
+          "slug": "something-on-the-aircraft-broke",
+          "reports": 1064,
+          "share": 99.81
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "plain_name": "Rules or procedures not followed",
+          "slug": "rules-or-procedures-not-followed",
+          "reports": 323,
+          "share": 30.3
+        }
+      ],
+      "examples": [
+        {
+          "acn": 2200630,
+          "value": "Engine",
+          "synopsis": "C152 Flight Instructor with student reported multiple and frequent drops in engine RPM during a training flight. Flight Instructor diverted and landed safely."
+        },
+        {
+          "acn": 2200966,
+          "value": "Engine",
+          "synopsis": "Challenger 300 Captain reported loss of power and oil pressure in one engine. Pilot shut down the engine and returned to departure airport."
+        }
+      ],
+      "significant": false
+    },
+    {
+      "part": "Wings and flight controls",
+      "slug": "wings-and-flight-controls",
+      "years": [
+        {
+          "year": 2024,
+          "reports": 135,
+          "named_a_part": 1760,
+          "all_reports": 4165,
+          "share": 7.67,
+          "ci_low": 6.52,
+          "ci_high": 9.01,
+          "top_values": [
+            {
+              "value": "Horizontal Stabilizer Trim",
+              "reports": 18
+            },
+            {
+              "value": "Flap/Slat Control System",
+              "reports": 11
+            },
+            {
+              "value": "Rudder Control System",
+              "reports": 11
+            },
+            {
+              "value": "Aeroplane Flight Control",
+              "reports": 9
+            },
+            {
+              "value": "Flap Control (Trailing & Leading Edge)",
+              "reports": 9
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "reports": 160,
+          "named_a_part": 2125,
+          "all_reports": 4685,
+          "share": 7.53,
+          "ci_low": 6.48,
+          "ci_high": 8.73,
+          "top_values": [
+            {
+              "value": "Aeroplane Flight Control",
+              "reports": 18
+            },
+            {
+              "value": "Flap Control (Trailing & Leading Edge)",
+              "reports": 17
+            },
+            {
+              "value": "Horizontal Stabilizer Trim",
+              "reports": 12
+            },
+            {
+              "value": "Rudder Control System",
+              "reports": 11
+            },
+            {
+              "value": "Rudder",
+              "reports": 9
+            }
+          ]
+        }
+      ],
+      "change_points": -0.14,
+      "p_value": 0.8687824039039753,
+      "problems": [
+        {
+          "family": "Aircraft Equipment Problem",
+          "plain_name": "Something on the aircraft broke",
+          "slug": "something-on-the-aircraft-broke",
+          "reports": 284,
+          "share": 96.27
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "plain_name": "Rules or procedures not followed",
+          "slug": "rules-or-procedures-not-followed",
+          "reports": 130,
+          "share": 44.07
+        }
+      ],
+      "examples": [
+        {
+          "acn": 2211418,
+          "value": "Aeroplane Flight Control",
+          "synopsis": "Cessna 182RG pilot reported a malfunction with the flight control system. Pilot diverted and landed uneventfully."
+        },
+        {
+          "acn": 2212217,
+          "value": "Aeroplane Flight Control",
+          "synopsis": "A319 pilot reported experiencing uncommanded pitch oscillations during takeoff and climb. Flight returned to departure airport."
+        }
+      ],
+      "significant": false
+    },
+    {
+      "part": "Cockpit instruments and avionics",
+      "slug": "cockpit-instruments-and-avionics",
+      "years": [
+        {
+          "year": 2024,
+          "reports": 358,
+          "named_a_part": 1760,
+          "all_reports": 4165,
+          "share": 20.34,
+          "ci_low": 18.53,
+          "ci_high": 22.29,
+          "top_values": [
+            {
+              "value": "GPS & Other Satellite Navigation",
+              "reports": 92
+            },
+            {
+              "value": "Autoflight System",
+              "reports": 25
+            },
+            {
+              "value": "Autopilot",
+              "reports": 24
+            },
+            {
+              "value": "Navigational Equipment and Processing",
+              "reports": 20
+            },
+            {
+              "value": "Airspeed Indicator",
+              "reports": 16
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "reports": 416,
+          "named_a_part": 2125,
+          "all_reports": 4685,
+          "share": 19.58,
+          "ci_low": 17.94,
+          "ci_high": 21.32,
+          "top_values": [
+            {
+              "value": "GPS & Other Satellite Navigation",
+              "reports": 96
+            },
+            {
+              "value": "Autopilot",
+              "reports": 38
+            },
+            {
+              "value": "FMS/FMC",
+              "reports": 19
+            },
+            {
+              "value": "Autoflight System",
+              "reports": 19
+            },
+            {
+              "value": "Airspeed Indicator",
+              "reports": 16
+            }
+          ]
+        }
+      ],
+      "change_points": -0.76,
+      "p_value": 0.552633828442443,
+      "problems": [
+        {
+          "family": "Aircraft Equipment Problem",
+          "plain_name": "Something on the aircraft broke",
+          "slug": "something-on-the-aircraft-broke",
+          "reports": 750,
+          "share": 96.9
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "plain_name": "Rules or procedures not followed",
+          "slug": "rules-or-procedures-not-followed",
+          "reports": 427,
+          "share": 55.17
+        }
+      ],
+      "examples": [
+        {
+          "acn": 2199087,
+          "value": "GPS & Other Satellite Navigation",
+          "synopsis": "CE-680 Captain reported experiencing GPS anomalies apparently related to solar activity."
+        },
+        {
+          "acn": 2201740,
+          "value": "GPS & Other Satellite Navigation",
+          "synopsis": "Air carrier Captain reported GPS interference while in Ankara Turkey  LTAA FIR."
+        }
+      ],
+      "significant": false
+    },
+    {
+      "part": "Electrical system",
+      "slug": "electrical-system",
+      "years": [
+        {
+          "year": 2024,
+          "reports": 95,
+          "named_a_part": 1760,
+          "all_reports": 4165,
+          "share": 5.4,
+          "ci_low": 4.44,
+          "ci_high": 6.55,
+          "top_values": [
+            {
+              "value": "Electrical Power",
+              "reports": 31
+            },
+            {
+              "value": "Generator Drive",
+              "reports": 14
+            },
+            {
+              "value": "AC Generator/Alternator",
+              "reports": 11
+            },
+            {
+              "value": "Connectors",
+              "reports": 10
+            },
+            {
+              "value": "Electrical Wiring & Connectors",
+              "reports": 8
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "reports": 99,
+          "named_a_part": 2125,
+          "all_reports": 4685,
+          "share": 4.66,
+          "ci_low": 3.84,
+          "ci_high": 5.64,
+          "top_values": [
+            {
+              "value": "Electrical Power",
+              "reports": 35
+            },
+            {
+              "value": "AC Generator/Alternator",
+              "reports": 17
+            },
+            {
+              "value": "Connectors",
+              "reports": 8
+            },
+            {
+              "value": "Electrical Wiring & Connectors",
+              "reports": 6
+            },
+            {
+              "value": "Generator Drive",
+              "reports": 6
+            }
+          ]
+        }
+      ],
+      "change_points": -0.74,
+      "p_value": 0.29254333122257836,
+      "problems": [
+        {
+          "family": "Aircraft Equipment Problem",
+          "plain_name": "Something on the aircraft broke",
+          "slug": "something-on-the-aircraft-broke",
+          "reports": 194,
+          "share": 100.0
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "plain_name": "Rules or procedures not followed",
+          "slug": "rules-or-procedures-not-followed",
+          "reports": 69,
+          "share": 35.57
+        }
+      ],
+      "examples": [
+        {
+          "acn": 2205340,
+          "value": "Electrical Power",
+          "synopsis": "Cessna U206G pilot reported an electrical malfunction while in cruise flight. The flight continued to destination and landed safely; where maintenance found a broken regulator wire."
+        },
+        {
+          "acn": 2209063,
+          "value": "Electrical Power",
+          "synopsis": "A-319 Captain reported an electrical odor from the cabin during cruise. The aircraft diverted to an alternate airport and landed."
+        }
+      ],
+      "significant": false
+    },
+    {
+      "part": "Fuel and hydraulic systems",
+      "slug": "fuel-and-hydraulic-systems",
+      "years": [
+        {
+          "year": 2024,
+          "reports": 154,
+          "named_a_part": 1760,
+          "all_reports": 4165,
+          "share": 8.75,
+          "ci_low": 7.52,
+          "ci_high": 10.16,
+          "top_values": [
+            {
+              "value": "Hydraulic System",
+              "reports": 54
+            },
+            {
+              "value": "Fuel System",
+              "reports": 22
+            },
+            {
+              "value": "Hydraulic Main System",
+              "reports": 11
+            },
+            {
+              "value": "Fittings",
+              "reports": 9
+            },
+            {
+              "value": "Hydraulic Fluid",
+              "reports": 9
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "reports": 156,
+          "named_a_part": 2125,
+          "all_reports": 4685,
+          "share": 7.34,
+          "ci_low": 6.31,
+          "ci_high": 8.53,
+          "top_values": [
+            {
+              "value": "Hydraulic System",
+              "reports": 63
+            },
+            {
+              "value": "Fuel System",
+              "reports": 26
+            },
+            {
+              "value": "Hydraulic Main System",
+              "reports": 17
+            },
+            {
+              "value": "Fittings",
+              "reports": 8
+            },
+            {
+              "value": "Hydraulic System Pump",
+              "reports": 7
+            }
+          ]
+        }
+      ],
+      "change_points": -1.41,
+      "p_value": 0.10671653278840078,
+      "problems": [
+        {
+          "family": "Aircraft Equipment Problem",
+          "plain_name": "Something on the aircraft broke",
+          "slug": "something-on-the-aircraft-broke",
+          "reports": 309,
+          "share": 99.68
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "plain_name": "Rules or procedures not followed",
+          "slug": "rules-or-procedures-not-followed",
+          "reports": 108,
+          "share": 34.84
+        }
+      ],
+      "examples": [
+        {
+          "acn": 2199237,
+          "value": "Hydraulic System",
+          "synopsis": "A320 crew members reported aircraft diverted due to hydraulic leak."
+        },
+        {
+          "acn": 2199826,
+          "value": "Hydraulic System",
+          "synopsis": "C560XL flight crew reported the aircraft stabilizer and hydraulic system malfunctioned after climb-out and after climbing to cleared altitude; the aircraft began to violently pitch downwards. The flight crew managed to recover the aircraft by using manual trim and proceeded to safely divert."
+        }
+      ],
+      "significant": false
+    },
+    {
+      "part": "Cabin, cargo and pressurization",
+      "slug": "cabin-cargo-and-pressurization",
+      "years": [
+        {
+          "year": 2024,
+          "reports": 132,
+          "named_a_part": 1760,
+          "all_reports": 4165,
+          "share": 7.5,
+          "ci_low": 6.36,
+          "ci_high": 8.83,
+          "top_values": [
+            {
+              "value": "Pressurization System",
+              "reports": 54
+            },
+            {
+              "value": "Air Conditioning and Pressurization Pack",
+              "reports": 25
+            },
+            {
+              "value": "Pneumatic Valve/Bleed Valve",
+              "reports": 7
+            },
+            {
+              "value": "Pressurization Control System",
+              "reports": 6
+            },
+            {
+              "value": "Oxygen System/Crew",
+              "reports": 5
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "reports": 155,
+          "named_a_part": 2125,
+          "all_reports": 4685,
+          "share": 7.29,
+          "ci_low": 6.26,
+          "ci_high": 8.48,
+          "top_values": [
+            {
+              "value": "Pressurization System",
+              "reports": 44
+            },
+            {
+              "value": "Air Conditioning and Pressurization Pack",
+              "reports": 36
+            },
+            {
+              "value": "Pneumatic Valve/Bleed Valve",
+              "reports": 11
+            },
+            {
+              "value": "Pressurization Control System",
+              "reports": 8
+            },
+            {
+              "value": "Pneumatic Ducting",
+              "reports": 6
+            }
+          ]
+        }
+      ],
+      "change_points": -0.21,
+      "p_value": 0.8070614481714581,
+      "problems": [
+        {
+          "family": "Aircraft Equipment Problem",
+          "plain_name": "Something on the aircraft broke",
+          "slug": "something-on-the-aircraft-broke",
+          "reports": 285,
+          "share": 99.3
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "plain_name": "Rules or procedures not followed",
+          "slug": "rules-or-procedures-not-followed",
+          "reports": 126,
+          "share": 43.9
+        }
+      ],
+      "examples": [
+        {
+          "acn": 2201719,
+          "value": "Pressurization System",
+          "synopsis": "A321 First Officer reported descending to a lower altitude after experiencing a cabin pressure loss at FL310. Pressurization control was re-established after descent; and the flight continued to destination."
+        },
+        {
+          "acn": 2210894,
+          "value": "Pressurization System",
+          "synopsis": "Ramp Agent reported being inadvertently locked in a baggage pit when the cargo door was closed at the gate. Maintenance performed a pressurization check of the aircraft with the Ramp Agent in the baggage compartment. When aircraft was depressurized Ramp Agent exited without injury."
+        }
+      ],
+      "significant": false
+    },
+    {
+      "part": "Airframe and structure",
+      "slug": "airframe-and-structure",
+      "years": [
+        {
+          "year": 2024,
+          "reports": 60,
+          "named_a_part": 1760,
+          "all_reports": 4165,
+          "share": 3.41,
+          "ci_low": 2.66,
+          "ci_high": 4.36,
+          "top_values": [
+            {
+              "value": "Cockpit Window",
+              "reports": 45
+            },
+            {
+              "value": "Ice/Rain Protection System",
+              "reports": 5
+            },
+            {
+              "value": "Fuselage Skin",
+              "reports": 2
+            },
+            {
+              "value": "Cabin Window",
+              "reports": 1
+            },
+            {
+              "value": "Airframe",
+              "reports": 1
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "reports": 53,
+          "named_a_part": 2125,
+          "all_reports": 4685,
+          "share": 2.49,
+          "ci_low": 1.91,
+          "ci_high": 3.25,
+          "top_values": [
+            {
+              "value": "Cockpit Window",
+              "reports": 40
+            },
+            {
+              "value": "Airframe",
+              "reports": 3
+            },
+            {
+              "value": "Ice/Rain Protection System",
+              "reports": 3
+            },
+            {
+              "value": "Window",
+              "reports": 3
+            },
+            {
+              "value": "Fuselage Tail Cone",
+              "reports": 2
+            }
+          ]
+        }
+      ],
+      "change_points": -0.92,
+      "p_value": 0.09115609011357206,
+      "problems": [
+        {
+          "family": "Aircraft Equipment Problem",
+          "plain_name": "Something on the aircraft broke",
+          "slug": "something-on-the-aircraft-broke",
+          "reports": 112,
+          "share": 99.12
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "plain_name": "Rules or procedures not followed",
+          "slug": "rules-or-procedures-not-followed",
+          "reports": 41,
+          "share": 36.28
+        }
+      ],
+      "examples": [
+        {
+          "acn": 2203425,
+          "value": "Cockpit Window",
+          "synopsis": "Learjet 75 Captain reported during the initial climb suddenly heard a loud clunking noise and observed the left side windshield cracked. They notified ATC and returned to the airport."
+        },
+        {
+          "acn": 2203602,
+          "value": "Cockpit Window",
+          "synopsis": "G450 flight crew reported cockpit window shattered in cruise flight. Flight crew diverted."
+        }
+      ],
+      "significant": false
+    },
+    {
+      "part": "Other or unknown",
+      "slug": "other-or-unknown",
+      "years": [
+        {
+          "year": 2024,
+          "reports": 52,
+          "named_a_part": 1760,
+          "all_reports": 4165,
+          "share": 2.95,
+          "ci_low": 2.26,
+          "ci_high": 3.85,
+          "top_values": [
+            {
+              "value": "Unknown",
+              "reports": 27
+            },
+            {
+              "value": "Receiver (UAS)",
+              "reports": 3
+            },
+            {
+              "value": "Clamps",
+              "reports": 2
+            },
+            {
+              "value": "Transmitter (UAS)",
+              "reports": 2
+            },
+            {
+              "value": "Aircraft Cooling System",
+              "reports": 1
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "reports": 67,
+          "named_a_part": 2125,
+          "all_reports": 4685,
+          "share": 3.15,
+          "ci_low": 2.49,
+          "ci_high": 3.98,
+          "top_values": [
+            {
+              "value": "Unknown",
+              "reports": 21
+            },
+            {
+              "value": "UAS Component Unknown / Undifferentiated",
+              "reports": 6
+            },
+            {
+              "value": "Transmitter (UAS)",
+              "reports": 4
+            },
+            {
+              "value": "Clamps",
+              "reports": 3
+            },
+            {
+              "value": "Receiver (UAS)",
+              "reports": 2
+            }
+          ]
+        }
+      ],
+      "change_points": 0.2,
+      "p_value": 0.7209183643539596,
+      "problems": [
+        {
+          "family": "Aircraft Equipment Problem",
+          "plain_name": "Something on the aircraft broke",
+          "slug": "something-on-the-aircraft-broke",
+          "reports": 118,
+          "share": 99.16
+        },
+        {
+          "family": "Deviation / Discrepancy - Procedural",
+          "plain_name": "Rules or procedures not followed",
+          "slug": "rules-or-procedures-not-followed",
+          "reports": 47,
+          "share": 39.5
+        }
+      ],
+      "examples": [
+        {
+          "acn": 2200029,
+          "value": "Unknown",
+          "synopsis": "Flight Attendant reported experiencing a smoke smell in the cabin during arrival. Flight landed safely and reporter stated they experienced stress as a result of the event."
+        },
+        {
+          "acn": 2202249,
+          "value": "Unknown",
+          "synopsis": "Air carrier Flight Attendant reported that after the aircraft encountered turbulence an electrical fire odor was detected in the cabin. The flight continued to landing."
+        }
+      ],
+      "significant": false
+    }
+  ]
+}
