@@ -12,7 +12,7 @@ import Link from "next/link";
 import type { AircraftPart } from "@/lib/aircraft";
 import { captionFor, figureForPart } from "@/lib/faa-figures";
 
-import styles from "./ExplodedAircraft.module.css";
+import styles from "./PartsRanking.module.css";
 
 function formatCount(value: number): string {
   return value.toLocaleString("en-US");

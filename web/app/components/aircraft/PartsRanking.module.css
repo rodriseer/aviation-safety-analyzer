@@ -1,0 +1,407 @@
+.section {
+  padding-top: 96px;
+  padding-bottom: var(--space-22);
+  border-top: 1px solid var(--rule);
+}
+
+.head {
+  max-width: 62ch;
+}
+
+.heading {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.standfirst {
+  margin-top: var(--space-4);
+  color: var(--ink-2);
+}
+
+/* ---- the list and the panel ---- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  margin-top: 40px;
+  align-items: start;
+}
+
+@media (min-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.6fr) minmax(290px, 1fr);
+  }
+}
+
+/* ---- the legend ---- */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.swatch {
+  width: 20px;
+  height: 9px;
+}
+
+.swatchEarlier {
+  background: var(--grey-mark);
+}
+
+.swatchLater {
+  background: var(--ink);
+}
+
+.keyNote {
+  margin-left: auto;
+}
+
+/* ---- one row per part ---- */
+
+.list {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(130px, 1.1fr) minmax(120px, 1.5fr) 56px;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border: 0;
+  border-top: 1px solid var(--rule-light);
+  border-left: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.list li:last-child .row {
+  border-bottom: 1px solid var(--rule-light);
+}
+
+/* Hover only turns the name blue: blue is what you can click. The tinted
+   background is kept for the row the reader actually picked. */
+/* Blue marks the row the reader picked, as DESIGN.md says. */
+.rowOn {
+  border-left-color: var(--blue);
+  background: var(--blue-tint);
+}
+
+.rowOn .name,
+.row:hover .name {
+  color: var(--blue);
+}
+
+.name {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+/* Amber is only ever this: a change bigger than chance. */
+.nameChanged {
+  color: var(--amber-text);
+  font-weight: 600;
+}
+
+.rowNote {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.rowOn .rowNote,
+.row:hover .rowNote {
+  color: var(--ink-3);
+}
+
+/* ---- the two ranges, on one 0 to 30% scale ---- */
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.track {
+  position: relative;
+  display: block;
+  height: 9px;
+  background: var(--empty);
+}
+
+.bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.barEarlier {
+  background: var(--grey-mark);
+}
+
+.barLater {
+  background: var(--ink);
+}
+
+.barChanged {
+  background: var(--amber-mark);
+}
+
+.share {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.shareChanged {
+  color: var(--amber-text);
+}
+
+/* ---- the panel ---- */
+
+.panel {
+  border-top: 2px solid var(--ink);
+  padding-top: var(--space-4);
+  min-height: 260px;
+}
+
+.panelEmpty {
+  color: var(--ink-3);
+  font-size: 15px;
+}
+
+.panelName {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.panelYears {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  font-size: 15px;
+}
+
+.panelYears li {
+  display: flex;
+  gap: var(--space-2);
+  padding: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.panelYearLabel {
+  flex: 0 0 42px;
+  color: var(--ink-3);
+  font-size: 13px;
+  padding-top: 2px;
+}
+
+.panelVerdict {
+  margin-top: var(--space-3);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.panelVerdictChanged {
+  border-top: 2px solid var(--amber-mark);
+  padding-top: var(--space-2);
+}
+
+.panelHeading {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.panelValues {
+  display: flex;
+  gap: var(--space-2);
+  font-size: 14px;
+  color: var(--ink-2);
+  padding: 2px 0;
+}
+
+.panelProblems {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+}
+
+.panelProblems li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-1) 0;
+  border-top: 1px solid var(--rule-light);
+}
+
+.panelProblemShare {
+  color: var(--ink-3);
+  font-size: 13px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.panelExamples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.panelExamples li + li {
+  margin-top: var(--space-3);
+}
+
+.panelSynopsis {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.panelSource {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* ---- the FAA diagram ---- */
+
+.panelFigure {
+  margin: var(--space-4) 0 0;
+}
+
+.panelFigureLink {
+  display: block;
+  text-decoration: none;
+}
+
+/*
+ * Each file is twice the size it is shown at, so the two caps below land it
+ * at half its own pixels: sharp on a high-density screen, and never taller
+ * than the rest of the panel's content.
+ */
+.panelFigureImage {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 340px;
+  margin: 0 auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
+}
+
+/* The diagrams are dense, so this says the image can be opened bigger. */
+.panelFigureHint {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--blue);
+}
+
+.panelFigureLink:hover .panelFigureHint {
+  text-decoration: underline;
+}
+
+.panelCaption {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.panelCaptionLink {
+  color: var(--ink-3);
+}
+
+.panelCaptionLink:hover {
+  color: var(--blue);
+}
+
+.note {
+  margin-top: var(--space-4);
+  max-width: 76ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+/* ---- phones ---- */
+
+@media (max-width: 1099px) {
+  .panel {
+    min-height: 0;
+  }
+}
+
+/*
+ * The name and its share keep one line and the two bars take the next, so
+ * nothing has to scroll sideways at 390px.
+ */
+@media (max-width: 640px) {
+  .section {
+    padding-top: var(--space-16);
+  }
+
+  .heading {
+    font-size: 28px;
+  }
+
+  .keyNote {
+    margin-left: 0;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) 56px;
+    gap: var(--space-1) var(--space-3);
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-3);
+  }
+
+  /* Placed by hand: left to itself the share would follow the bars onto a
+     third line, away from the name it belongs to. */
+  .name {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .share {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: start;
+  }
+
+  .bars {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin-top: var(--space-1);
+  }
+}

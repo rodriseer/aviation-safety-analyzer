@@ -5,7 +5,7 @@
  * and never in a visitor's browser.
  */
 
-import ExplodedAircraft from "./components/aircraft/ExplodedAircraft";
+import PartsRanking from "./components/aircraft/PartsRanking";
 import ProblemList from "./components/ProblemList";
 import Reveal from "./components/Reveal";
 import SiteFooter from "./components/SiteFooter";
@@ -37,7 +37,7 @@ export default function HomePage() {
       <Reveal>
         <ProblemList problems={getProblemSummaries()} />
       </Reveal>
-      <ExplodedAircraft aircraft={getAircraft()} />
+      <PartsRanking aircraft={getAircraft()} />
       <SiteFooter
         studyMonths={formatStudyMonths(summary)}
         studyYears={formatStudyYears(summary)}

@@ -7,8 +7,8 @@
  * Everything on this site that animates runs once, so this never flips back
  * to false: a reader scrolling up past a chart does not set it off again.
  *
- * Reveal uses it for the section fade, and the exploded aircraft uses it to
- * come apart. Both need the same answer, so they ask the same question.
+ * Reveal uses it for the section fade, and the parts list uses it to grow
+ * its bars in. Both need the same answer, so they ask the same question.
  */
 
 import { useEffect, useRef, useState } from "react";
