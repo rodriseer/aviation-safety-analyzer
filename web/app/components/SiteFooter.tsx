@@ -19,7 +19,7 @@ export default function SiteFooter({ studyMonths, studyYears }: Props) {
       <div className={`pageWidth ${styles.inner}`}>
         <span>
           {INDEPENDENCE_NOTICE} Data from NASA ASRS, {studyMonths}{" "}
-          {studyYears}.
+          {studyYears}. Diagrams: FAA handbooks (U.S. government works).
         </span>
         <span>
           {AUTHOR} &middot;{" "}

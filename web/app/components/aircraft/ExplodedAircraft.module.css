@@ -319,24 +319,58 @@
   color: var(--ink-3);
 }
 
-/* The FAA diagram is not here yet, and the slot says so. */
-.panelSlot {
-  margin-top: var(--space-4);
-  border: 1px dashed var(--rule);
+/* ---- the FAA diagram ---- */
+
+.panelFigure {
+  margin: var(--space-4) 0 0;
+}
+
+.panelFigureLink {
+  display: block;
+  text-decoration: none;
+}
+
+/*
+ * Each file is twice the size it is shown at, so the two caps below land it
+ * at half its own pixels: sharp on a high-density screen, and never taller
+ * than the rest of the panel's content.
+ */
+.panelFigureImage {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 340px;
+  margin: 0 auto;
+  border: 1px solid var(--rule);
   border-radius: var(--radius-panel);
-  padding: var(--space-3);
 }
 
-.panelSlotLabel {
+/* The diagrams are dense, so this says the image can be opened bigger. */
+.panelFigureHint {
+  display: block;
+  margin-top: 6px;
   font-size: 13px;
-  font-weight: 700;
-  color: var(--ink-3);
+  color: var(--blue);
 }
 
-.panelSlotText {
+.panelFigureLink:hover .panelFigureHint {
+  text-decoration: underline;
+}
+
+.panelCaption {
   margin-top: 2px;
   font-size: 13px;
+  line-height: 1.5;
   color: var(--ink-3);
+}
+
+.panelCaptionLink {
+  color: var(--ink-3);
+}
+
+.panelCaptionLink:hover {
+  color: var(--blue);
 }
 
 /* ---- the part that is not on the drawing ---- */

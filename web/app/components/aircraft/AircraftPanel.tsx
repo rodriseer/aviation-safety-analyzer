@@ -10,6 +10,7 @@
 import Link from "next/link";
 
 import type { AircraftPart } from "@/lib/aircraft";
+import { captionFor, figureForPart } from "@/lib/faa-figures";
 
 import styles from "./ExplodedAircraft.module.css";
 
@@ -42,6 +43,55 @@ function verdictFor(part: AircraftPart, threshold: number): string {
     return `The two ranges don’t overlap, but with ten parts tested the bar is p below ${threshold.toFixed(3)}, and this doesn’t clear it. SkyLens doesn’t count it as a finding.`;
   }
   return "The two ranges overlap, so this change could just be chance.";
+}
+
+/**
+ * The FAA's own drawing of this part, where there is one.
+ *
+ * A part without a figure shows nothing at all: an empty box labelled
+ * "diagram to come" reads as something the reader has missed.
+ *
+ * The drawings are dense — the fuel system names two dozen components — so
+ * the image links to the full-size file, which opens in its own tab. The
+ * caption links to the handbook it came from, so a reader can check it.
+ */
+function PartFigure({ part }: { part: AircraftPart }) {
+  const figure = figureForPart(part.slug);
+  if (!figure) return null;
+
+  return (
+    <figure className={styles.panelFigure}>
+      <a
+        href={figure.src}
+        target="_blank"
+        rel="noreferrer"
+        className={styles.panelFigureLink}
+        title="Open the full-size diagram in a new tab"
+      >
+        {/* width and height are the file's real size. The browser works out
+            the shape from them and keeps the room while the image loads, so
+            the panel does not jump. */}
+        <img
+          src={figure.src}
+          width={figure.width}
+          height={figure.height}
+          alt={figure.alt}
+          className={styles.panelFigureImage}
+        />
+        <span className={styles.panelFigureHint}>Open full size</span>
+      </a>
+      <figcaption className={styles.panelCaption}>
+        <a
+          href={figure.handbook.url}
+          target="_blank"
+          rel="noreferrer"
+          className={styles.panelCaptionLink}
+        >
+          {captionFor(figure)}
+        </a>
+      </figcaption>
+    </figure>
+  );
 }
 
 export default function AircraftPanel({
@@ -130,14 +180,7 @@ export default function AircraftPanel({
             </>
           )}
 
-          {/* The FAA figures come next; the slot is marked so it reads as
-              unfinished rather than as something a reader has missed. */}
-          <div className={styles.panelSlot}>
-            <span className={styles.panelSlotLabel}>Diagram to come</span>
-            <p className={styles.panelSlotText}>
-              An FAA drawing of this part will sit here.
-            </p>
-          </div>
+          <PartFigure part={part} />
         </>
       )}
     </div>

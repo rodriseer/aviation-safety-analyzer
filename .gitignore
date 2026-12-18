@@ -16,3 +16,6 @@ __pycache__/
 
 # Trained models: rebuilt by running src/train_problem_classifier.py
 models/
+
+# FAA source handbooks: large PDFs, re-downloadable from faa.gov
+design/source/faa/
