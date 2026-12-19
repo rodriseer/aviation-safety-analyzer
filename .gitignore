@@ -11,11 +11,22 @@ __pycache__/
 # Editor settings, specific to my machine
 .vscode/
 
-# Screenshots taken while checking the design; rebuilt whenever they're needed
-.impeccable/shots/
-
 # Trained models: rebuilt by running src/train_problem_classifier.py
 models/
 
 # FAA source handbooks: large PDFs, re-downloadable from faa.gov
 design/source/faa/
+
+# TypeScript's incremental build cache, rewritten on every build
+*.tsbuildinfo
+
+# Local tool folders: settings and agents for my editor and design tooling
+.claude/
+.impeccable/
+
+# The hand-made mockup the design came from. DESIGN.md is the record now.
+skylens-mockup.html
+
+# The Streamlit app, the stepping stone the Next.js site replaces
+app/data.py
+app/pages/
