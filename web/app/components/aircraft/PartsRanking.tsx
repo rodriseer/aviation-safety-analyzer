@@ -20,6 +20,8 @@ import { useMemo, useState } from "react";
 
 import type { Aircraft, AircraftPart } from "@/lib/aircraft";
 
+import RangeBarPair from "../charts/RangeBarPair";
+import type { RangeBar } from "../charts/RangeBarPair";
 import useInView from "../useInView";
 import AircraftPanel from "./AircraftPanel";
 import styles from "./PartsRanking.module.css";
@@ -46,11 +48,6 @@ function shareIn(part: AircraftPart, year: number): number {
 
 function rangeIn(part: AircraftPart, year: number): [number, number] {
   return part.years.find((entry) => entry.year === year)?.range ?? [0, 0];
-}
-
-/** Where a percentage sits on the shared 0 to 30% scale. */
-function onScale(value: number): string {
-  return `${(value / SCALE_MAX) * 100}%`;
 }
 
 export default function PartsRanking({ aircraft }: { aircraft: Aircraft }) {
@@ -103,18 +100,18 @@ export default function PartsRanking({ aircraft }: { aircraft: Aircraft }) {
               const later = shareIn(part, LATER_YEAR);
               const earlier = shareIn(part, EARLIER_YEAR);
 
-              const bars = [
+              const bars: RangeBar[] = [
                 {
                   year: EARLIER_YEAR,
                   range: rangeIn(part, EARLIER_YEAR),
                   measured: earlier,
-                  tone: styles.barEarlier,
+                  tone: "earlier",
                 },
                 {
                   year: LATER_YEAR,
                   range: rangeIn(part, LATER_YEAR),
                   measured: later,
-                  tone: changed ? styles.barChanged : styles.barLater,
+                  tone: changed ? "changed" : "later",
                 },
               ];
 
@@ -143,38 +140,10 @@ export default function PartsRanking({ aircraft }: { aircraft: Aircraft }) {
                       )}
                     </span>
 
-                    {/* The label above carries both figures, so the bars are
-                        decoration as far as a screen reader is concerned. */}
-                    <span aria-hidden="true" className={styles.bars}>
-                      {bars.map((bar) => (
-                        <span
-                          key={bar.year}
-                          className={styles.track}
-                          title={`${bar.year}: measured ${formatShare(
-                            bar.measured,
-                          )}%, true share most likely ${formatShare(
-                            bar.range[0],
-                          )}–${formatShare(bar.range[1])}%`}
-                        >
-                          <span
-                            data-draw-bar=""
-                            className={`${styles.bar} ${bar.tone}`}
-                            style={{
-                              left: onScale(bar.range[0]),
-                              width: onScale(bar.range[1] - bar.range[0]),
-                            }}
-                          />
-                          {/* The share actually measured, drawn the way the
-                              problem pages draw it. It fades in with the
-                              bars rather than standing there alone while
-                              they grow. */}
-                          <span
-                            data-draw-point=""
-                            className={styles.tick}
-                            style={{ left: onScale(bar.measured) }}
-                          />
-                        </span>
-                      ))}
+                    {/* The wrapper is the grid cell; the bars fill it.
+                        The row places it by hand on a phone. */}
+                    <span className={styles.rowBars}>
+                      <RangeBarPair bars={bars} scaleMax={SCALE_MAX} />
                     </span>
 
                     <span

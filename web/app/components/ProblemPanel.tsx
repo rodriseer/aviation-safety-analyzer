@@ -171,6 +171,40 @@ function RangeBars({ problem }: { problem: Problem }) {
 /* The ideas, and the reports they came from.                          */
 /* ------------------------------------------------------------------ */
 
+/**
+ * One graded idea: who it came from, what it says, and the reports behind
+ * it. The escape slide section shows the same rows, so this is exported
+ * rather than copied: a fix reads the same wherever it appears.
+ */
+export function IdeaRow({ idea }: { idea: Idea }) {
+  return (
+    <li className={styles.idea}>
+      <span
+        className={`${styles.ideaSource} ${
+          idea.source === "reporter" ? styles.fromReporter : ""
+        }`}
+      >
+        {idea.source === "reporter" ? "Reporter" : "Similar report"}
+      </span>
+      <span className={styles.ideaText}>
+        {idea.text}{" "}
+        <span className={styles.acn}>ACN {idea.acns.join(", ")}</span>
+      </span>
+    </li>
+  );
+}
+
+/** The <ul> those rows sit in, so both places get the same spacing. */
+export function IdeaRows({ ideas }: { ideas: Idea[] }) {
+  return (
+    <ul className={styles.ideas}>
+      {ideas.map((idea, index) => (
+        <IdeaRow key={`${idea.acns.join("-")}-${index}`} idea={idea} />
+      ))}
+    </ul>
+  );
+}
+
 function IdeaList({
   heading,
   ideas,
@@ -192,23 +226,7 @@ function IdeaList({
         <p className={styles.quiet}>{emptyText}</p>
       ) : (
         <>
-          <ul className={styles.ideas}>
-            {shown.map((idea, index) => (
-              <li key={`${idea.acns.join("-")}-${index}`} className={styles.idea}>
-                <span
-                  className={`${styles.ideaSource} ${
-                    idea.source === "reporter" ? styles.fromReporter : ""
-                  }`}
-                >
-                  {idea.source === "reporter" ? "Reporter" : "Similar report"}
-                </span>
-                <span className={styles.ideaText}>
-                  {idea.text}{" "}
-                  <span className={styles.acn}>ACN {idea.acns.join(", ")}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+          <IdeaRows ideas={shown} />
 
           {remaining > 0 && (
             <button

@@ -14,6 +14,9 @@ import { captionFor, figureForPart } from "@/lib/faa-figures";
 
 import styles from "./PartsRanking.module.css";
 
+/** The one part with a section of its own to send the reader to. */
+const SLIDES_PART_SLUG = "doors-and-escape-slides";
+
 function formatCount(value: number): string {
   return value.toLocaleString("en-US");
 }
@@ -178,6 +181,12 @@ export default function AircraftPanel({
                 ))}
               </ul>
             </>
+          )}
+
+          {part.slug === SLIDES_PART_SLUG && (
+            <p className={styles.panelStory}>
+              <a href="#slides">Read the escape slide story</a>
+            </p>
           )}
 
           <PartFigure part={part} />

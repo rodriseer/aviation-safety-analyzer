@@ -6,6 +6,7 @@
  */
 
 import PartsRanking from "./components/aircraft/PartsRanking";
+import EscapeSlides from "./components/EscapeSlides";
 import ProblemList from "./components/ProblemList";
 import Reveal from "./components/Reveal";
 import SiteFooter from "./components/SiteFooter";
@@ -36,6 +37,9 @@ export default function HomePage() {
       />
       <Reveal>
         <ProblemList problems={getProblemSummaries()} />
+      </Reveal>
+      <Reveal>
+        <EscapeSlides slides={slides} />
       </Reveal>
       <PartsRanking aircraft={getAircraft()} />
       <SiteFooter

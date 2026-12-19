@@ -14,6 +14,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import type { IdeaSource } from "./problems";
+
 /** One of the 14 anomaly families, as families.json stores it. */
 export type Family = {
   /** NASA's own label, e.g. "Deviation / Discrepancy - Procedural". */
@@ -45,9 +47,73 @@ export type SlideYear = {
   share: number;
 };
 
+/** One month of the keyword count. A month outside the export has no share. */
+export type SlideMonth = {
+  year: number;
+  month: number;
+  /** Every report that month. */
+  reports: number;
+  /** How many of them mentioned an escape slide phrase. */
+  mentions: number;
+  share: number | null;
+};
+
+/** One year of one of the three ways the rise was measured. */
+export type MeasureYear = {
+  year: number;
+  reports: number;
+  /** What the share is out of: all reports, or reports that named a part. */
+  of_reports: number;
+  share: number;
+  /** The 95% Wilson interval. */
+  ci_low: number;
+  ci_high: number;
+};
+
+/**
+ * The same rise, counted a different way. All three are built in
+ * src/export_site_data.py from counts another script already made, and the
+ * export fails if they stop matching the README.
+ */
+export type SlideMeasure = {
+  key: string;
+  name: string;
+  what_of: string;
+  years: MeasureYear[];
+  p_value: number;
+  significant: boolean;
+  /** Only the part measurement has one: the row it matches in the parts list. */
+  part_slug?: string;
+};
+
+/**
+ * One graded idea, written by a model and let through by the judge. The
+ * problem pages carry the same thing under different key names, so this is
+ * mapped onto their Idea shape before it reaches the shared list.
+ */
+export type SlideIdea = {
+  idea: string;
+  source: IdeaSource;
+  cited_acns: number[];
+};
+
+/** One of the five reports read for the escape slide finding. */
+export type SlideReport = {
+  acn: number;
+  incident_date: string;
+  summary: string;
+  fixes: SlideIdea[];
+  causes: SlideIdea[];
+  /** Ideas the judge hid as unsupported, irrelevant or not actionable. */
+  hidden: number;
+};
+
 export type EscapeSlides = {
   phrases: string[];
+  months: SlideMonth[];
   years: SlideYear[];
+  measures: SlideMeasure[];
+  reports: SlideReport[];
 };
 
 /** The facts about the dataset as a whole, from site_summary.json. */

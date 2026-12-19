@@ -1,0 +1,47 @@
+/* The two ranges, drawn against whatever scale the caller passes in. */
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.track {
+  position: relative;
+  display: block;
+  height: 9px;
+  background: var(--empty);
+}
+
+.bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.barEarlier {
+  background: var(--grey-mark);
+}
+
+.barLater {
+  background: var(--ink);
+}
+
+.barChanged {
+  background: var(--amber-mark);
+}
+
+/*
+ * The measured share, as a tick standing a little proud of its track. The
+ * problem pages draw the same mark on a 14px bar; these bars are 9px, so it
+ * keeps the 3px of overhang at each end rather than the full 20px height.
+ */
+.tick {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 15px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+

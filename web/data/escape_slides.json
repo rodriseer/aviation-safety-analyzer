@@ -167,6 +167,84 @@
       "share": 1.69
     }
   ],
+  "measures": [
+    {
+      "key": "narratives",
+      "name": "The reporters’ own words",
+      "what_of": "of all reports",
+      "years": [
+        {
+          "year": 2024,
+          "reports": 5,
+          "of_reports": 4165,
+          "share": 0.12,
+          "ci_low": 0.05,
+          "ci_high": 0.28
+        },
+        {
+          "year": 2025,
+          "reports": 79,
+          "of_reports": 4685,
+          "share": 1.69,
+          "ci_low": 1.36,
+          "ci_high": 2.1
+        }
+      ],
+      "p_value": 3.333420062559022e-14,
+      "significant": true
+    },
+    {
+      "key": "other_unknown",
+      "name": "NASA’s problem label",
+      "what_of": "of all reports",
+      "years": [
+        {
+          "year": 2024,
+          "reports": 57,
+          "of_reports": 4165,
+          "share": 1.37,
+          "ci_low": 1.06,
+          "ci_high": 1.77
+        },
+        {
+          "year": 2025,
+          "reports": 186,
+          "of_reports": 4685,
+          "share": 3.97,
+          "ci_low": 3.45,
+          "ci_high": 4.57
+        }
+      ],
+      "p_value": 7.690920998388366e-14,
+      "significant": true
+    },
+    {
+      "key": "doors_part",
+      "name": "NASA’s part label",
+      "what_of": "of reports that named a part",
+      "years": [
+        {
+          "year": 2024,
+          "reports": 56,
+          "of_reports": 1760,
+          "share": 3.18,
+          "ci_low": 2.46,
+          "ci_high": 4.11
+        },
+        {
+          "year": 2025,
+          "reports": 190,
+          "of_reports": 2125,
+          "share": 8.94,
+          "ci_low": 7.8,
+          "ci_high": 10.23
+        }
+      ],
+      "p_value": 2.1765572239019913e-13,
+      "significant": true,
+      "part_slug": "doors-and-escape-slides"
+    }
+  ],
   "reports": [
     {
       "acn": 2255841,

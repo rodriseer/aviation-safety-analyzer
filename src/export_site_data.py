@@ -40,9 +40,11 @@ from generate_prevention_ideas import DATASETS, RESULTS_FOLDER
 from inspect_other_unknown import (
     COMPARISON_YEARS,
     DOOR_SLIDE_PHRASES,
+    LABEL_UNDER_TEST,
     add_door_slide_flag,
     build_door_slide_month_table,
     fetch_reports as fetch_reports_for_slide_check,
+    find_reports_with,
 )
 # explain_increases is the script that already splits a flight phase cell and
 # attaches each anomaly label's family. Importing its helpers rather than
@@ -867,7 +869,144 @@ def build_families(run, ideas_by_acn, shares, plain_language, sub_labels, views)
     return families
 
 
-def build_escape_slides(run, ideas_by_acn):
+# The escape slide section shows the same rise measured three ways. These are
+# the counts the README states for each one. They are asserted rather than
+# trusted: if the data stops matching the write-up, the export stops instead
+# of quietly publishing a number the README contradicts.
+README_MEASURE_COUNTS = {
+    "narratives": {2024: 5, 2025: 79},
+    "other_unknown": {2024: 57, 2025: 186},
+    "doors_part": {2024: 56, 2025: 190},
+}
+
+# The part whose own row already holds the third measurement.
+DOORS_PART_SLUG = "doors-and-escape-slides"
+
+
+def wilson_range(count, total):
+    """The 95% Wilson interval for a count out of a total, as percentages."""
+    low, high = proportion_confint(
+        count,
+        total,
+        alpha=1 - CONFIDENCE_LEVEL,
+        method="wilson",
+    )
+    return round_share(low * 100), round_share(high * 100)
+
+
+def measure_entry(key, name, what_of, counts, totals):
+    """One of the three measurements, with its ranges and its test."""
+    years = []
+    for year in COMPARISON_YEARS:
+        year = int(year)
+        count, total = counts[year], totals[year]
+        share = count / total * 100
+        check_share(share, f"{key} in {year}")
+        low, high = wilson_range(count, total)
+        years.append(
+            {
+                "year": year,
+                "reports": count,
+                "of_reports": total,
+                "share": round_share(share),
+                "ci_low": low,
+                "ci_high": high,
+            }
+        )
+
+    _z, p_value = proportions_ztest(
+        [counts[int(year)] for year in COMPARISON_YEARS],
+        [totals[int(year)] for year in COMPARISON_YEARS],
+    )
+
+    return {
+        "key": key,
+        "name": name,
+        "what_of": what_of,
+        "years": years,
+        "p_value": float(p_value),
+        "significant": bool(p_value < SIGNIFICANCE_LEVEL),
+    }
+
+
+def check_measures_match_readme(measures):
+    """Stop the export if a measurement drifted away from the README."""
+    for measure in measures:
+        expected = README_MEASURE_COUNTS[measure["key"]]
+        found = {year["year"]: year["reports"] for year in measure["years"]}
+        if found != expected:
+            raise ValueError(
+                f"the {measure['key']!r} counts are {found}, but the README "
+                f"says {expected}. Either the data changed and the README "
+                f"needs updating, or this export is wrong. Nothing was written."
+            )
+
+
+def build_slide_measures(reports, years, aircraft_parts):
+    """The same rise, counted three separate ways.
+
+    All three come from counts another script already made: the keyword match
+    and the label match from inspect_other_unknown, and the part count from
+    the aircraft parts table built earlier in this run. Nothing is recounted
+    here, so the three rows cannot drift away from the rest of the site.
+    """
+    all_per_year = {int(entry["year"]): entry["reports"] for entry in years}
+
+    # 1. What the reporters themselves wrote.
+    narratives = measure_entry(
+        "narratives",
+        "The reporters’ own words",
+        "of all reports",
+        {int(entry["year"]): int(entry["mentions"]) for entry in years},
+        all_per_year,
+    )
+
+    # 2. The label NASA's analysts put on the same reports.
+    labelled = find_reports_with(reports, label=LABEL_UNDER_TEST)
+    other_unknown_counts = {}
+    for year in COMPARISON_YEARS:
+        year = int(year)
+        in_year = reports[reports["incident_year"] == year]
+        other_unknown_counts[year] = int(in_year["acn"].isin(labelled).sum())
+    other_unknown = measure_entry(
+        "other_unknown",
+        "NASA’s problem label",
+        "of all reports",
+        other_unknown_counts,
+        all_per_year,
+    )
+
+    # 3. The part NASA's analysts recorded, taken from the row the parts list
+    #    already draws, so both places show one number.
+    part = next(
+        entry for entry in aircraft_parts["parts"] if entry["slug"] == DOORS_PART_SLUG
+    )
+    doors_part = {
+        "key": "doors_part",
+        "name": "NASA’s part label",
+        "what_of": "of reports that named a part",
+        "years": [
+            {
+                "year": int(entry["year"]),
+                "reports": int(entry["reports"]),
+                "of_reports": int(entry["named_a_part"]),
+                "share": entry["share"],
+                "ci_low": entry["ci_low"],
+                "ci_high": entry["ci_high"],
+            }
+            for entry in part["years"]
+        ],
+        "p_value": part["p_value"],
+        "significant": part["significant"],
+        "part_slug": part["slug"],
+    }
+
+    measures = [narratives, other_unknown, doors_part]
+    check_measures_match_readme(measures)
+    return measures
+
+
+def build_escape_slides(run, ideas_by_acn, aircraft_parts):
     """Build the monthly counts, the yearly totals, and the five reports."""
     reports = add_door_slide_flag(fetch_reports_for_slide_check())
     month_table = build_door_slide_month_table(reports)
@@ -916,6 +1055,7 @@ def build_escape_slides(run, ideas_by_acn):
         "phrases": DOOR_SLIDE_PHRASES,
         "months": months,
         "years": years,
+        "measures": build_slide_measures(reports, years, aircraft_parts),
         "reports": [report_entry(record, ideas_by_acn) for record in picked],
     }
 
@@ -1320,6 +1460,21 @@ def print_escape_slide_totals(escape_slides):
             f"reports  {year['share']:>5.2f}%"
         )
 
+    print()
+    print("the same rise, measured three ways")
+    for measure in escape_slides["measures"]:
+        print(f"  {measure['name']}  {measure['what_of']}")
+        for year in measure["years"]:
+            print(
+                f"    {year['year']}  {year['reports']:>4} of "
+                f"{year['of_reports']:>6,}  {year['share']:>5.2f}%  "
+                f"95% range {year['ci_low']:.2f} to {year['ci_high']:.2f}%"
+            )
+        print(
+            f"    p = {measure['p_value']:.3g}, "
+            f"{'beats chance' if measure['significant'] else 'not past the bar'}"
+        )
+
 
 def print_family_totals(families):
     """Print the fixes and causes per family, and the total of the two."""
@@ -1440,7 +1595,9 @@ if __name__ == "__main__":
     families = build_families(
         family_run, family_ideas_by_acn, shares, plain_language, sub_labels, views
     )
-    escape_slides = build_escape_slides(slide_run, slide_ideas_by_acn)
+    escape_slides = build_escape_slides(
+        slide_run, slide_ideas_by_acn, aircraft_parts
+    )
     ai_check = build_ai_check(family_rows, build_model_comparison())
     site_summary = build_site_summary(
         fetch_reports_per_year(),
