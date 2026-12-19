@@ -164,6 +164,15 @@ export default function PartsRanking({ aircraft }: { aircraft: Aircraft }) {
                               width: onScale(bar.range[1] - bar.range[0]),
                             }}
                           />
+                          {/* The share actually measured, drawn the way the
+                              problem pages draw it. It fades in with the
+                              bars rather than standing there alone while
+                              they grow. */}
+                          <span
+                            data-draw-point=""
+                            className={styles.tick}
+                            style={{ left: onScale(bar.measured) }}
+                          />
                         </span>
                       ))}
                     </span>

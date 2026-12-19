@@ -172,6 +172,20 @@
   background: var(--amber-mark);
 }
 
+/*
+ * The measured share, as a tick standing a little proud of its track. The
+ * problem pages draw the same mark on a 14px bar; these bars are 9px, so it
+ * keeps the 3px of overhang at each end rather than the full 20px height.
+ */
+.tick {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 15px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+
 .share {
   font-size: 15px;
   font-weight: 600;
