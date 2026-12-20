@@ -289,5 +289,58 @@
         }
       ]
     }
+  },
+  "method": {
+    "source": {
+      "name": "ASRS Database Online",
+      "exported_on": "2026-12-05"
+    },
+    "labels_per_report": {
+      "step_acn": 2010000,
+      "before": 3.31,
+      "after": 2.78,
+      "by_year": [
+        {
+          "year": 2023,
+          "labels": 3.16
+        },
+        {
+          "year": 2024,
+          "labels": 2.76
+        },
+        {
+          "year": 2025,
+          "labels": 2.74
+        }
+      ]
+    },
+    "testing": {
+      "confidence_level": 95,
+      "significance_level": 0.05,
+      "tests": 14,
+      "threshold": 0.0035714285714285718
+    },
+    "groupings": [
+      {
+        "name": "problem types",
+        "count": 14,
+        "file": "reference/anomaly_families.csv"
+      },
+      {
+        "name": "aircraft parts",
+        "count": 10,
+        "file": "reference/aircraft_parts.csv"
+      },
+      {
+        "name": "reporter roles",
+        "count": 7,
+        "file": "reference/reporter_roles.csv"
+      },
+      {
+        "name": "flight phases",
+        "count": 10,
+        "file": "reference/flight_phases.csv"
+      }
+    ]
   }
 }

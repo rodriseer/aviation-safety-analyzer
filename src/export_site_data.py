@@ -54,6 +54,7 @@ from inspect_other_unknown import (
 from statsmodels.stats.proportion import proportion_confint, proportions_ztest
 
 from analyze_anomaly_trends import CONFIDENCE_LEVEL, SIGNIFICANCE_LEVEL
+from check_coding_change import fetch_reports as fetch_reports_for_coding_check
 from profile_components import PART_ORDER, part_for
 from explain_increases import (
     ANOMALY_SQL_COLUMN,
@@ -1414,13 +1415,142 @@ def print_aircraft_parts(parts):
         )
 
 
-def build_site_summary(per_year, generating_models, overall):
-    """Build the figures every page may want: size, window, classifier, models."""
+# The README's method facts, so the page explaining the work cannot drift
+# away from the write-up. Each is checked before anything is written.
+README_METHOD_FACTS = {
+    "labels_before": 3.3,
+    "labels_after": 2.8,
+    "labels_2024": 2.76,
+    "labels_2025": 2.74,
+    "total_reports": 12_317,
+    "reports_per_year": {2023: 3_467, 2024: 4_165, 2025: 4_685},
+    "classifier_accuracy": 67.7,
+    "classifier_baseline": 38.6,
+}
+
+# Where NASA's tagging stepped down, found by sorting on ACN in
+# check_coding_change.py and reported in the README.
+CODING_STEP_ACN = 2_010_000
+
+# The source export, as the README records it.
+SOURCE_NAME = "ASRS Database Online"
+SOURCE_EXPORTED_ON = "2026-12-05"
+
+# The four files that turn NASA's own labels into the groups this site shows.
+GROUPING_FILES = {
+    "problem types": "reference/anomaly_families.csv",
+    "aircraft parts": "reference/aircraft_parts.csv",
+    "reporter roles": "reference/reporter_roles.csv",
+    "flight phases": "reference/flight_phases.csv",
+}
+
+
+def build_labels_per_report():
+    """Average anomaly labels per report, before and after NASA's step.
+
+    The counting is check_coding_change.py's, imported rather than copied, so
+    the number on the page is the one that decided 2023 is not comparable.
+    """
+    reports = fetch_reports_for_coding_check()
+    before = reports[reports["acn"] < CODING_STEP_ACN]["label_count"].mean()
+    after = reports[reports["acn"] >= CODING_STEP_ACN]["label_count"].mean()
+    by_year = [
+        {
+            "year": int(year),
+            "labels": round(
+                float(reports[reports["incident_year"] == year]["label_count"].mean()), 2
+            ),
+        }
+        for year in STUDY_YEARS
+    ]
+    return {
+        "step_acn": CODING_STEP_ACN,
+        "before": round(float(before), 2),
+        "after": round(float(after), 2),
+        "by_year": by_year,
+    }
+
+
+def build_method(families, aircraft_parts, overall, classifier):
+    """The facts about how the work was done, for the method section."""
+    labels = build_labels_per_report()
+    counts = {
+        "problem types": len(families),
+        "aircraft parts": len(aircraft_parts["parts"]),
+        "reporter roles": len(overall["reporter_roles"]["order"]),
+        "flight phases": len(overall["phases"]["order"]),
+    }
+    tests = len(families)
+
+    method = {
+        "source": {"name": SOURCE_NAME, "exported_on": SOURCE_EXPORTED_ON},
+        "labels_per_report": labels,
+        "testing": {
+            "confidence_level": round(CONFIDENCE_LEVEL * 100),
+            "significance_level": SIGNIFICANCE_LEVEL,
+            "tests": tests,
+            "threshold": SIGNIFICANCE_LEVEL / tests,
+        },
+        "groupings": [
+            {"name": name, "count": counts[name], "file": path}
+            for name, path in GROUPING_FILES.items()
+        ],
+    }
+    check_method_matches_readme(method, classifier)
+    return method
+
+
+def check_method_matches_readme(method, classifier):
+    """Stop the export if a method figure drifted away from the README."""
+    labels = method["labels_per_report"]
+    expected = README_METHOD_FACTS
+    checks = [
+        ("labels per report before the step", round(labels["before"], 1), expected["labels_before"]),
+        ("labels per report after the step", round(labels["after"], 1), expected["labels_after"]),
+        ("2024 labels per report", labels["by_year"][1]["labels"], expected["labels_2024"]),
+        ("2025 labels per report", labels["by_year"][2]["labels"], expected["labels_2025"]),
+        (
+            "classifier accuracy",
+            round(classifier["accuracy"] * 100, 1),
+            expected["classifier_accuracy"],
+        ),
+        (
+            "classifier baseline",
+            round(classifier["baseline_accuracy"] * 100, 1),
+            expected["classifier_baseline"],
+        ),
+    ]
+    for name, found, wanted in checks:
+        if found != wanted:
+            raise ValueError(
+                f"the {name} is {found}, but the README says {wanted}. Either "
+                f"the data changed and the README needs updating, or this "
+                f"export is wrong. Nothing was written."
+            )
+
+
+def build_site_summary(per_year, generating_models, overall, method_of):
+    """Build the figures every page may want: size, window, classifier, models.
+
+    method_of is called with the finished classifier block, so the method
+    section's own checks can compare it against the README.
+    """
     if not CLASSIFIER_METRICS_FILE.exists():
         raise ValueError(
             f"{CLASSIFIER_METRICS_FILE} does not exist. Run the classifier first."
         )
     metrics = json.loads(CLASSIFIER_METRICS_FILE.read_text(encoding="utf-8"))
+
+    classifier = {
+        "training_year": metrics["training_year"],
+        "testing_year": metrics["testing_year"],
+        "testing_reports": metrics["testing_reports"],
+        "accuracy": metrics["test_accuracy"],
+        "macro_f1": metrics["test_macro_f1"],
+        "baseline_rule": metrics["baseline"]["rule"],
+        "baseline_accuracy": metrics["baseline"]["accuracy"],
+        "baseline_macro_f1": metrics["baseline"]["macro_f1"],
+    }
 
     return {
         "total_reports": int(per_year["reports"].sum()),
@@ -1434,20 +1564,13 @@ def build_site_summary(per_year, generating_models, overall):
             "last_month": int(max(STUDY_MONTHS)),
             "compared_years": [int(year) for year in COMPARISON_YEARS],
         },
-        "classifier": {
-            "training_year": metrics["training_year"],
-            "testing_year": metrics["testing_year"],
-            "testing_reports": metrics["testing_reports"],
-            "accuracy": metrics["test_accuracy"],
-            "macro_f1": metrics["test_macro_f1"],
-            "baseline_rule": metrics["baseline"]["rule"],
-            "baseline_accuracy": metrics["baseline"]["accuracy"],
-            "baseline_macro_f1": metrics["baseline"]["macro_f1"],
-        },
+        "classifier": classifier,
         "models": {"generating": generating_models, "judging": JUDGE_MODEL},
         # The role and phase shares across every report, for the markers a
         # problem page draws its own bars against.
         "overall": overall,
+        # How the work was done, for the method section.
+        "method": method_of(classifier),
     }
 
 
@@ -1627,6 +1750,7 @@ if __name__ == "__main__":
         fetch_reports_per_year(),
         generating_models,
         overall,
+        lambda classifier: build_method(families, aircraft_parts, overall, classifier),
     )
 
     print(f"writing to {WEB_DATA_FOLDER}")

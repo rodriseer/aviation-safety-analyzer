@@ -1,0 +1,80 @@
+.section {
+  padding-top: 96px;
+  padding-bottom: var(--space-22);
+  border-top: 1px solid var(--rule);
+}
+
+.heading {
+  margin: 0 0 var(--space-8);
+  font-size: 36px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.parts {
+  max-width: 860px;
+}
+
+/* Each part is a label beside its text, so the section can be skimmed down
+   the left edge without reading a word of it. */
+.part {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-8);
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--rule-light);
+}
+
+.part:last-child {
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.partLabel {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.partBody {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  max-width: 64ch;
+}
+
+.partBody p + p,
+.partBody ul {
+  margin-top: var(--space-3);
+}
+
+.mappings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.mappings li + li {
+  margin-top: var(--space-1);
+}
+
+/* ---- phones ---- */
+
+@media (max-width: 640px) {
+  .section {
+    padding-top: var(--space-16);
+  }
+
+  .heading {
+    font-size: 28px;
+    margin-bottom: var(--space-6);
+  }
+
+  /* The label sits above its text, so neither column gets squeezed. */
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+}

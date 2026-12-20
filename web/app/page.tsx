@@ -8,6 +8,7 @@
 import PartsRanking from "./components/aircraft/PartsRanking";
 import AiCheck from "./components/AiCheck";
 import EscapeSlides from "./components/EscapeSlides";
+import Method from "./components/Method";
 import ProblemList from "./components/ProblemList";
 import Reveal from "./components/Reveal";
 import SiteFooter from "./components/SiteFooter";
@@ -46,6 +47,9 @@ export default function HomePage() {
       <PartsRanking aircraft={getAircraft()} />
       <Reveal>
         <AiCheck check={getAiCheck()} />
+      </Reveal>
+      <Reveal>
+        <Method summary={summary} />
       </Reveal>
       <SiteFooter
         studyMonths={formatStudyMonths(summary)}

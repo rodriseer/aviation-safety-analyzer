@@ -166,6 +166,43 @@ export type AiCheck = {
 };
 
 /** The facts about the dataset as a whole, from site_summary.json. */
+/** One of NASA's label sets, and the file that groups it. */
+export type Grouping = {
+  name: string;
+  count: number;
+  /** Path inside the repository, e.g. "reference/anomaly_families.csv". */
+  file: string;
+};
+
+/** How the work was done, for the method section. */
+export type Method = {
+  source: { name: string; exported_on: string };
+  labels_per_report: {
+    step_acn: number;
+    before: number;
+    after: number;
+    by_year: { year: number; labels: number }[];
+  };
+  testing: {
+    confidence_level: number;
+    significance_level: number;
+    tests: number;
+    threshold: number;
+  };
+  groupings: Grouping[];
+};
+
+export type Classifier = {
+  training_year: number;
+  testing_year: number;
+  testing_reports: number;
+  accuracy: number;
+  macro_f1: number;
+  baseline_rule: string;
+  baseline_accuracy: number;
+  baseline_macro_f1: number;
+};
+
 export type SiteSummary = {
   total_reports: number;
   reports_per_year: { year: number; reports: number }[];
@@ -175,6 +212,8 @@ export type SiteSummary = {
     last_month: number;
     compared_years: number[];
   };
+  classifier: Classifier;
+  method: Method;
 };
 
 const DATA_FOLDER = join(process.cwd(), "data");
