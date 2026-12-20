@@ -1091,8 +1091,13 @@ def build_model_comparison():
             "models": entries}
 
 
-def build_ai_check(judged_rows, comparison):
-    """Build every graded idea's verdicts, the totals, and the model comparison."""
+def build_ai_check(judged_rows, comparison, families, generating_models, judging_model):
+    """Build every graded idea's verdicts, the totals, and the model comparison.
+
+    The report count and the two model names are carried here as well as in
+    site_summary.json, so the page that explains the check can read every
+    number it states from one file.
+    """
     ideas = []
     for row in judged_rows:
         ideas.append(
@@ -1119,9 +1124,18 @@ def build_ai_check(judged_rows, comparison):
             "hidden": len(of_source) - len(shown),
         }
 
+    written_by = next(
+        entry["model"]
+        for entry in generating_models
+        if entry["dataset"] == FAMILY_DATASET
+    )
+
     return {
+        # How many reports the ideas were written for: five per family.
+        "reports": sum(len(family["reports"]) for family in families),
         "ideas": ideas,
         "totals_by_source": totals_by_source,
+        "models": {"writing": written_by, "judging": judging_model},
         "model_comparison": comparison,
     }
 
@@ -1598,13 +1612,20 @@ if __name__ == "__main__":
     escape_slides = build_escape_slides(
         slide_run, slide_ideas_by_acn, aircraft_parts
     )
-    ai_check = build_ai_check(family_rows, build_model_comparison())
+    generating_models = [
+        {"dataset": dataset, "model": load_ideas_run(dataset).get("model", "")}
+        for dataset in (FAMILY_DATASET, EARLIER_MODEL_DATASET, LATER_MODEL_DATASET)
+    ]
+    ai_check = build_ai_check(
+        family_rows,
+        build_model_comparison(),
+        families,
+        generating_models,
+        JUDGE_MODEL,
+    )
     site_summary = build_site_summary(
         fetch_reports_per_year(),
-        [
-            {"dataset": dataset, "model": load_ideas_run(dataset).get("model", "")}
-            for dataset in (FAMILY_DATASET, EARLIER_MODEL_DATASET, LATER_MODEL_DATASET)
-        ],
+        generating_models,
         overall,
     )
 

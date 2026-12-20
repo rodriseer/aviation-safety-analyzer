@@ -203,6 +203,21 @@ button {
   transform: scaleX(1);
 }
 
+/* A dot that is graded out. Every dot is drawn filled, and the ones the
+   judge rejected empty to grey once the group is in view, so the reader
+   watches the filtering instead of being handed the result. Each dot carries
+   its own delay inline, so a group empties rather than blinking. */
+[data-filter-dot] {
+  transition:
+    background-color 500ms ease-out,
+    border-color 500ms ease-out;
+}
+
+[data-revealed="true"] [data-filter-dot="hidden"] {
+  background: transparent;
+  border-color: var(--grey-mark);
+}
+
 /* A mark that slides along a path to whatever the reader is pointing at. */
 [data-glide] {
   transition: transform 500ms ease-out;
@@ -238,6 +253,17 @@ button {
   [data-draw-bar] {
     transform: scaleX(1);
     transition: none;
+  }
+
+  /* The dots are already in their final state, with no fade. */
+  [data-filter-dot] {
+    transition: none;
+    transition-delay: 0s !important;
+  }
+
+  [data-filter-dot="hidden"] {
+    background: transparent;
+    border-color: var(--grey-mark);
   }
 
   [data-glide] {

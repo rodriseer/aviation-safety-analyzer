@@ -116,6 +116,55 @@ export type EscapeSlides = {
   reports: SlideReport[];
 };
 
+/* ---------------------------------------------------------------------- */
+/* How the AI is checked, from ai_check.json.                              */
+/* ---------------------------------------------------------------------- */
+
+/** The judge answers each question separately, and may answer "partly". */
+export type Verdict = "yes" | "partly" | "no";
+
+/** One prevention idea, with the three verdicts it was given. */
+export type GradedIdea = {
+  family: string;
+  source: IdeaSource;
+  supported: Verdict;
+  relevant: Verdict;
+  actionable: Verdict;
+  /** Whether the site shows it: supported and relevant both "yes". */
+  shown: boolean;
+};
+
+/** The tally for one of the two places an idea can come from. */
+export type IdeaTotals = {
+  ideas: number;
+  shown: number;
+  fixes: number;
+  causes: number;
+  hidden: number;
+};
+
+/** One model's score on the ten reports both models were given. */
+export type ModelRun = {
+  dataset: string;
+  model: string;
+  ideas: number;
+  strict_passes: number;
+  rate: number;
+};
+
+export type AiCheck = {
+  /** How many reports the ideas were written for. */
+  reports: number;
+  ideas: GradedIdea[];
+  totals_by_source: Record<IdeaSource, IdeaTotals>;
+  models: { writing: string; judging: string };
+  model_comparison: {
+    reports: number;
+    rule: string;
+    models: ModelRun[];
+  };
+};
+
 /** The facts about the dataset as a whole, from site_summary.json. */
 export type SiteSummary = {
   total_reports: number;
@@ -140,6 +189,10 @@ export function getFamilies(): Family[] {
 
 export function getEscapeSlides(): EscapeSlides {
   return readData<EscapeSlides>("escape_slides.json");
+}
+
+export function getAiCheck(): AiCheck {
+  return readData<AiCheck>("ai_check.json");
 }
 
 export function getSiteSummary(): SiteSummary {

@@ -57,7 +57,9 @@ export default function RootLayout({
             `[data-reveal]{opacity:1 !important;transform:none !important}` +
             `[data-draw-sweep]{clip-path:none !important}` +
             `[data-draw-point]{opacity:1 !important}` +
-            `[data-draw-bar]{transform:none !important}`
+            `[data-draw-bar]{transform:none !important}` +
+            `[data-filter-dot="hidden"]{background:transparent !important;` +
+            `border-color:var(--grey-mark) !important}`
           }</style>
         </noscript>
       </head>

@@ -1,4 +1,5 @@
 {
+  "reports": 70,
   "ideas": [
     {
       "family": "ATC Issue",
@@ -3440,6 +3441,10 @@
       "causes": 8,
       "hidden": 159
     }
+  },
+  "models": {
+    "writing": "claude-opus-5-5",
+    "judging": "claude-sonnet-5-5"
   },
   "model_comparison": {
     "reports": 10,

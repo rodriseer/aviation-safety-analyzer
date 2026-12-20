@@ -6,6 +6,7 @@
  */
 
 import PartsRanking from "./components/aircraft/PartsRanking";
+import AiCheck from "./components/AiCheck";
 import EscapeSlides from "./components/EscapeSlides";
 import ProblemList from "./components/ProblemList";
 import Reveal from "./components/Reveal";
@@ -17,6 +18,7 @@ import { getProblemSummaries } from "@/lib/problems";
 import {
   formatStudyMonths,
   formatStudyYears,
+  getAiCheck,
   getEscapeSlides,
   getFamilies,
   getSiteSummary,
@@ -42,6 +44,9 @@ export default function HomePage() {
         <EscapeSlides slides={slides} />
       </Reveal>
       <PartsRanking aircraft={getAircraft()} />
+      <Reveal>
+        <AiCheck check={getAiCheck()} />
+      </Reveal>
       <SiteFooter
         studyMonths={formatStudyMonths(summary)}
         studyYears={formatStudyYears(summary)}
