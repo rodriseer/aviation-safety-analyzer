@@ -138,9 +138,10 @@ export default function AiCheck({ check }: { check: AiCheckData }) {
       <p className={styles.note}>
         Both models were given the same {check.model_comparison.reports}{" "}
         reports, and an idea passed on the same rule the site uses: supported
-        and relevant. The pass rate is almost identical, so the bigger model is
-        not the more accurate one. It is the more productive one — it wrote more
-        ideas, so it found almost twice as many usable ones.
+        and relevant. The pass rates came out about the same, so there is no
+        sign in these {check.model_comparison.reports} reports that the bigger
+        model is more accurate. It wrote more ideas, so it found almost twice
+        as many usable ones.
       </p>
 
       <h3 className={styles.subheading}>What this check can&rsquo;t tell you</h3>
