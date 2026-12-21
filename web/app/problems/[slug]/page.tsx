@@ -67,13 +67,9 @@ export default async function ProblemPage({ params }: PageProps) {
 
   return (
     <div id="top">
-      <header className={`onDark ${styles.masthead}`}>
-        <div className="pageWidth">
-          <SiteNav familyCount={familyCount} away />
-        </div>
-      </header>
+      <SiteNav familyCount={familyCount} away />
 
-      <main className={`pageWidth ${styles.main}`}>
+      <main id="main" className={`pageWidth ${styles.main}`}>
         <Link href="/#problems" className={styles.back}>
           &larr; All {familyCount} problems
         </Link>

@@ -70,6 +70,11 @@ export default function RootLayout({
           Transitions API simply navigates with no animation.
           prefers-reduced-motion is handled in globals.css.
         */}
+        {/* The first thing Tab reaches, so a keyboard reader can pass the
+            bar without walking through every link. */}
+        <a href="#main" className="skipLink">
+          Skip to content
+        </a>
         <ViewTransition>{children}</ViewTransition>
       </body>
     </html>

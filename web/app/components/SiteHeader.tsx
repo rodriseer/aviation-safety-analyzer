@@ -7,7 +7,6 @@ import type { AlertRow } from "@/lib/alerts";
 
 import Hero from "./Hero";
 import ReportPath from "./ReportPath";
-import SiteNav from "./SiteNav";
 import styles from "./SiteHeader.module.css";
 
 type Props = {
@@ -26,7 +25,6 @@ export default function SiteHeader({
   return (
     <header className={`onDark ${styles.header}`}>
       <div className="pageWidth">
-        <SiteNav familyCount={familyCount} />
         <Hero
           totalReports={totalReports}
           familyCount={familyCount}

@@ -282,3 +282,39 @@ button {
   margin: 0 auto;
   padding-inline: var(--page-padding);
 }
+
+/* ---------------------------------------------------------------------- */
+/* The sticky bar's two consequences.                                      */
+/* ---------------------------------------------------------------------- */
+
+/* A heading jumped to must land below the bar, not under it: 56px of bar
+   plus room to breathe. */
+[id] {
+  scroll-margin-top: 72px;
+}
+
+@media (max-width: 640px) {
+  [id] {
+    scroll-margin-top: 64px;
+  }
+}
+
+/* Out of the way until it is focused, then the first thing on the page.
+   Fixed, not absolute: a reader who tabs partway down the page must see it
+   at the top of the screen, not at the top of the document. */
+.skipLink {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  z-index: 20;
+}
+
+.skipLink:focus {
+  left: var(--space-2);
+  top: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper);
+  color: var(--blue);
+  border-radius: var(--radius-button);
+  text-decoration: underline;
+}

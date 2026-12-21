@@ -1,25 +1,41 @@
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-8);
-  min-height: 72px;
+/* The bar stays at the top of the screen for the whole page. Solid NASA
+   blue with a thin rule, as DESIGN.md asks: no blur, no shadow. */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--dark);
   border-bottom: 1px solid var(--rule-dark);
 }
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 56px;
+}
+
+/* ---- the wordmark ---- */
 
 .wordmark {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding-block: var(--space-3);
+  flex: none;
+  min-height: 44px;
   color: var(--on-dark);
   font-size: 19px;
   font-weight: 700;
   text-decoration: none;
 }
 
-/* The mark takes its colour from .wordmark, so it is white here and never
+.wordmark:hover {
+  color: var(--on-dark);
+  text-decoration: underline;
+}
+
+/* The mark takes its colour from the link, so it is white here and never
    red: DESIGN.md keeps red for "changed by more than chance". */
 .logo {
   height: 32px;
@@ -27,33 +43,95 @@
   flex: none;
 }
 
+/* ---- the links ---- */
+
 .links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-6);
+  align-items: center;
+  gap: var(--space-6);
   font-size: 15px;
 }
 
-.links a {
-  padding-block: var(--space-3);
-  color: var(--on-dark-2);
-  text-decoration: none;
-}
-
-/* The wordmark is the page's name, not a coloured link, so it stays in the
-   main text colour and shows it is clickable by underlining. */
-.wordmark,
-.wordmark:hover {
-  color: var(--on-dark);
-}
-
-/* DESIGN.md: blue-on-dark carries links on navy. */
-.links a {
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--blue-on-dark);
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.wordmark:hover,
-.links a:hover {
+.link:hover {
   color: var(--on-dark);
   text-decoration: underline;
+}
+
+/* Where the reader is. An underline as well as a colour, so the marker is
+   not colour alone. */
+.link[aria-current="location"] {
+  color: var(--on-dark);
+  text-decoration: underline;
+  text-decoration-color: var(--blue-on-dark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* One of the two labels is removed outright rather than hidden, so only the
+   visible words are in the accessible name. */
+.short {
+  display: none;
+}
+
+.hint {
+  display: none;
+}
+
+/* ---- phones ---- */
+
+@media (max-width: 640px) {
+  .inner {
+    min-height: 52px;
+    gap: var(--space-2);
+  }
+
+  /* Only the mark: the link keeps "SkyLens" as its accessible name. */
+  .wordmarkText {
+    display: none;
+  }
+
+  .links {
+    gap: var(--space-2);
+    font-size: 14px;
+    /* Narrower than about 384px the five links cannot share the row with the
+       mark, so the row scrolls rather than wrapping or hiding any of them. */
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .full {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+
+  /* GitHub moves to the footer, where the same link already is. */
+  .repo {
+    display: none;
+  }
+
+  /* Shown only when the row really does overflow. */
+  .hint {
+    display: block;
+    flex: none;
+    color: var(--blue-on-dark);
+    font-size: 19px;
+    line-height: 1;
+  }
 }
