@@ -32,35 +32,50 @@ Calm, precise and factual, like a safety briefing. The cockpit appears once, as 
 Defined once as CSS variables in `globals.css`. Nothing else gets a color.
 
 ```css
---paper: #F4F5F2;        /* page background */
---ink: #17191A;          /* main text */
---ink-2: #484D50;        /* secondary text */
---ink-3: #5C6266;        /* labels, captions, axis text */
---rule: #D5D8D2;         /* section dividers */
---rule-light: #E3E5E0;   /* row dividers */
---rule-dark: #22314A;    /* dividers on the navy header and footer */
---blue: #1F4F8F;         /* clickable or selected on paper: links, selected, focus */
---blue-tint: #E3EAF4;    /* background of a selected row */
---blue-on-dark: #A9C2E6; /* links, focus and the primary button on navy */
---amber-text: #8A5200;   /* text for "changed" on paper */
---amber-mark: #B06F00;   /* dots, bars and lines for "changed" on paper */
---amber-bright: #FFB000; /* only on dark: the alert display's amber rows */
---dark: #0F1B2D;         /* navy: header and footer */
---bezel: #1C1F20;        /* alert display frame */
---screen: #08090A;       /* alert display screen */
---on-dark: #EDEFEB;      /* text on dark */
---on-dark-2: #B3B9B4;    /* secondary text on dark */
---grey-mark: #9AA09B;    /* "no real change" bars */
---empty: #DDE0DA;        /* empty cells, chart tracks */
+--paper: #FFFFFF;        /* page background */
+--ink: #212121;          /* main text */
+--ink-2: #323A45;        /* secondary text */
+--ink-3: #5B616B;        /* labels, captions, axis text */
+--rule: #D6DADE;         /* section dividers */
+--rule-light: #E6E9EC;   /* row dividers */
+--rule-dark: #1B52A8;    /* dividers on the NASA blue header and footer */
+--blue: #105BD8;         /* clickable or selected on white: links, selected, focus */
+--blue-tint: #E3EDFB;    /* background of a selected row */
+--blue-on-dark: #A8C8FF; /* links, focus and the primary button on NASA blue */
+--red-mark: #FC3D21;     /* NASA red: dots, bars and ticks for "changed" on white */
+--red-text: #C1271D;     /* text for "changed" on white */
+--red-on-dark: #FF6A4D;  /* only on dark: the alert display's red rows */
+--dark: #0B3D91;         /* NASA blue: nav bar, header and footer */
+--bezel: #161C24;        /* alert display frame */
+--screen: #0B0F14;       /* alert display screen */
+--on-dark: #FFFFFF;      /* text on NASA blue */
+--on-dark-2: #C3CBD6;    /* secondary text on NASA blue */
+--grey-mark: #8A8F98;    /* "no real change" bars */
+--empty: #E6E9EC;        /* empty cells, chart tracks */
 ```
 
 What color means:
-- **Amber** = changed by more than chance. Nothing else is amber. Not a button,
-  not a link, not a step number: if it is amber, a test said the change was
-  bigger than chance.
+- **Red** = changed by more than chance. Nothing else is red. Not a button,
+  not a link, not a step number, not a warning: if it is red, a test said the
+  change was bigger than chance.
 - **Blue** = you can click it, or it is the thing you picked.
 - **Grey** = no real change.
 - **Ink** = everything else.
+
+Red has two values because one cannot do both jobs. NASA red `#FC3D21` reaches
+3.6:1 on white, which is enough for a bar, a dot or a tick and not enough for
+text; writing uses `#C1271D` at 5.9:1. On the alert display's near-black screen
+both are replaced by `#FF6A4D`.
+
+**Red never sits on NASA blue.** The pair is 2.8:1, below the 3:1 a mark needs
+and far below the 4.5:1 text needs. The header, the nav bar and the footer are
+NASA blue, so a "changed" mark cannot be drawn on any of them.
+
+Measured contrast, all passing: ink 16.1:1, secondary 11.5:1, captions 6.2:1,
+link blue 6.0:1 and red text 5.9:1, all on white; white on NASA blue 10.0:1;
+secondary on NASA blue 6.1:1; links on NASA blue 5.9:1. Marks against white:
+NASA red 3.6:1 and the grey 3.3:1, both over the 3:1 bar. The grey is the
+thinnest margin in the set, which is why it is never used for text.
 
 The alert display keeps its own dark bezel and near-black screen, which do not
 change with the page around them: it is an instrument, not a panel.

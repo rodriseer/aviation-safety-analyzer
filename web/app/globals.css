@@ -8,28 +8,33 @@
 
 :root {
   /* Colour. The comments are the meanings DESIGN.md gives each value. */
-  --paper: #f4f5f2;        /* page background */
-  --ink: #17191a;          /* main text */
-  --ink-2: #484d50;        /* secondary text */
-  --ink-3: #5c6266;        /* labels, captions, axis text */
-  --rule: #d5d8d2;         /* section dividers */
-  --rule-light: #e3e5e0;   /* row dividers */
-  --rule-dark: #22314a;    /* dividers on the navy header and footer */
+  --paper: #ffffff;        /* page background */
+  --ink: #212121;          /* main text */
+  --ink-2: #323a45;        /* secondary text */
+  --ink-3: #5b616b;        /* labels, captions, axis text */
+  --rule: #d6dade;         /* section dividers */
+  --rule-light: #e6e9ec;   /* row dividers */
+  --rule-dark: #1b52a8;    /* dividers on the NASA blue header and footer */
 
   /* Blue means you can click it, or it is the thing you picked. */
-  --blue: #1f4f8f;         /* links, selected, focus ring on paper */
-  --blue-tint: #e3eaf4;    /* background of a selected row */
-  --blue-on-dark: #a9c2e6; /* links, focus and the primary button on navy */
-  --amber-text: #8a5200;   /* text for "changed" on paper */
-  --amber-mark: #b06f00;   /* dots, bars and lines for "changed" on paper */
-  --amber-bright: #ffb000; /* only on dark: the alert display's amber rows */
-  --dark: #0f1b2d;         /* navy: header and footer */
-  --bezel: #1c1f20;        /* alert display frame */
-  --screen: #08090a;       /* alert display screen */
-  --on-dark: #edefeb;      /* text on dark */
-  --on-dark-2: #b3b9b4;    /* secondary text on dark */
-  --grey-mark: #9aa09b;    /* "no real change" bars */
-  --empty: #dde0da;        /* empty cells, chart tracks */
+  --blue: #105bd8;         /* links, selected, focus ring on white */
+  --blue-tint: #e3edfb;    /* background of a selected row */
+  --blue-on-dark: #a8c8ff; /* links, focus and the primary button on NASA blue */
+
+  /* Red means a test said the change beat chance. Marks only on white:
+     NASA red is 3.6:1 there, enough for a bar but not for text, so writing
+     gets the darker red instead. Red never sits on NASA blue (2.8:1). */
+  --red-mark: #fc3d21;     /* dots, bars and ticks for "changed" on white */
+  --red-text: #c1271d;     /* text for "changed" on white */
+  --red-on-dark: #ff6a4d;  /* only on dark: the alert display's red rows */
+
+  --dark: #0b3d91;         /* NASA blue: nav bar, header and footer */
+  --bezel: #161c24;        /* alert display frame */
+  --screen: #0b0f14;       /* alert display screen */
+  --on-dark: #ffffff;      /* text on NASA blue */
+  --on-dark-2: #c3cbd6;    /* secondary text on NASA blue */
+  --grey-mark: #8a8f98;    /* "no real change" bars */
+  --empty: #e6e9ec;        /* empty cells, chart tracks */
 
   /* Spacing: a 4px base, and only these steps. */
   --space-1: 4px;

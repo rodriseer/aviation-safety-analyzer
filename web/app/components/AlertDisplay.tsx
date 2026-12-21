@@ -62,7 +62,7 @@ export default function AlertDisplay({ rows, comparedYears }: Props) {
       </div>
 
       <figcaption className={styles.caption}>
-        Sorted the way a cockpit alert screen sorts messages: amber needs
+        Sorted the way a cockpit alert screen sorts messages: red needs
         attention, white is for information.
       </figcaption>
     </figure>

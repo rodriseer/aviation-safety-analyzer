@@ -88,7 +88,7 @@
 }
 
 .tagGrew {
-  color: var(--amber-text);
+  color: var(--red-text);
 }
 
 @media (prefers-reduced-motion: reduce) {

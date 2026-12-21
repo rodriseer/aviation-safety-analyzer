@@ -3,7 +3,7 @@
 /**
  * Month by month: January to September, 2024 against 2025.
  *
- * 2024 is a grey line with hollow points and 2025 a filled line, amber only
+ * 2024 is a grey line with hollow points and 2025 a filled line, red only
  * when a test said the change beat chance. The lines draw themselves the
  * first time the chart scrolls into view.
  *
@@ -127,8 +127,8 @@ export default function MonthChart({
 
   const ticks = [top, top / 2, 0];
 
-  const lineClass = significant ? styles.lineAmber : styles.lineLater;
-  const laterPointClass = significant ? styles.pointAmber : styles.pointLater;
+  const lineClass = significant ? styles.lineRed : styles.lineLater;
+  const laterPointClass = significant ? styles.pointRed : styles.pointLater;
 
   return (
     <ChartFrame

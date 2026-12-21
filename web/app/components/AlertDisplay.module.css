@@ -58,7 +58,7 @@
 }
 
 .attention .rowInner {
-  color: var(--amber-bright);
+  color: var(--red-on-dark);
 }
 
 .information .rowInner {

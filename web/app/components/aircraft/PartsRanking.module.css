@@ -120,9 +120,9 @@
   line-height: 1.35;
 }
 
-/* Amber is only ever this: a change bigger than chance. */
+/* Red is only ever this: a change bigger than chance. */
 .nameChanged {
-  color: var(--amber-text);
+  color: var(--red-text);
   font-weight: 600;
 }
 
@@ -151,7 +151,7 @@
 }
 
 .shareChanged {
-  color: var(--amber-text);
+  color: var(--red-text);
 }
 
 /* ---- the panel ---- */
@@ -201,7 +201,7 @@
 }
 
 .panelVerdictChanged {
-  border-top: 2px solid var(--amber-mark);
+  border-top: 2px solid var(--red-mark);
   padding-top: var(--space-2);
 }
 

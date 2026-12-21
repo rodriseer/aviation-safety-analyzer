@@ -85,7 +85,7 @@
 
 .lineEarlier,
 .lineLater,
-.lineAmber {
+.lineRed {
   fill: none;
   stroke-width: 2;
   stroke-linecap: round;
@@ -103,8 +103,8 @@
   stroke: var(--ink);
 }
 
-.lineAmber {
-  stroke: var(--amber-mark);
+.lineRed {
+  stroke: var(--red-mark);
 }
 
 /* ---- the points ---- */
@@ -137,9 +137,9 @@
   border-color: var(--ink);
 }
 
-.pointAmber {
-  background: var(--amber-mark);
-  border-color: var(--amber-mark);
+.pointRed {
+  background: var(--red-mark);
+  border-color: var(--red-mark);
 }
 
 /* ---- the months ---- */

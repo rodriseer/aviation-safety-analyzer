@@ -2,6 +2,8 @@
 
 import { REPOSITORY_URL } from "@/lib/site";
 
+import Logo from "./Logo";
+
 import styles from "./SiteNav.module.css";
 
 /**
@@ -20,7 +22,8 @@ export default function SiteNav({
   return (
     <nav aria-label="Main" className={styles.nav}>
       <a href={away ? "/" : "#top"} className={styles.wordmark}>
-        SkyLens
+        <Logo className={styles.logo} />
+        <span>SkyLens</span>
       </a>
       <div className={styles.links}>
         <a href={section("#problems")}>The {familyCount} problems</a>

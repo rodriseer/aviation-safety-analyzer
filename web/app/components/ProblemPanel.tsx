@@ -20,15 +20,15 @@ import styles from "./ProblemPanel.module.css";
 /** How many ideas a list shows before the reader asks for the rest. */
 const IDEAS_SHOWN = 5;
 
-type Tone = "amber" | "grey" | "ink";
+type Tone = "red" | "grey" | "ink";
 
 /**
- * Amber means the change beat chance; grey means SkyLens is not counting
+ * Red means the change beat chance; grey means SkyLens is not counting
  * this one; ink is everything else. The same tone drives the grid and the
  * 2025 range bar, so a reader meets one colour per problem.
  */
 function toneFor(problem: Problem): Tone {
-  if (problem.significant) return "amber";
+  if (problem.significant) return "red";
   if (problem.codingSensitive) return "grey";
   return "ink";
 }

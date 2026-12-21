@@ -96,10 +96,10 @@
   transition: background-color 0.3s ease;
 }
 
-/* DESIGN.md: amber only for a change that beat chance, grey for one SkyLens
+/* DESIGN.md: red only for a change that beat chance, grey for one SkyLens
    is not counting, ink for everything else. */
-.cell_amber {
-  background: var(--amber-mark);
+.cell_red {
+  background: var(--red-mark);
 }
 
 .cell_grey {
@@ -153,8 +153,8 @@
   background: var(--grey-mark);
 }
 
-.bar_amber {
-  background: var(--amber-mark);
+.bar_red {
+  background: var(--red-mark);
 }
 
 .bar_ink {
@@ -188,7 +188,7 @@
 
 .note {
   margin-top: var(--space-8);
-  border-top: 2px solid var(--amber-mark);
+  border-top: 2px solid var(--red-mark);
   padding-top: 14px;
   font-size: 15px;
   line-height: 1.55;

@@ -9,8 +9,8 @@
  * a reader can see at a glance whether the two years overlap: where they
  * do, the change could be chance.
  *
- * Only a part whose change beat chance is amber, which is the one thing
- * amber means on this site. Every other row stays ink and grey. Nine of
+ * Only a part whose change beat chance is red, which is the one thing
+ * red means on this site. Every other row stays ink and grey. Nine of
  * the ten parts fell slightly, but only because they share one pool with
  * doors, so no row carries a change figure: a minus sign beside each would
  * read as nine improvements.

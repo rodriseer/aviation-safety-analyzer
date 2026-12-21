@@ -38,7 +38,7 @@
   margin-top: 36px;
   padding-inline: 22px;
   border-radius: var(--radius-button);
-  /* Amber now means one thing only, "changed by more than chance", so the
+  /* Red now means one thing only, "changed by more than chance", so the
      primary button takes the blue that means "you can click this". */
   background: var(--blue-on-dark);
   color: var(--dark);
@@ -68,4 +68,12 @@
   .standfirst {
     font-size: 17px;
   }
+}
+
+/* Small and quiet: a disclaimer, not a selling point. */
+.independence {
+  margin-top: var(--space-6);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--on-dark-2);
 }

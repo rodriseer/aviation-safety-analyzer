@@ -38,6 +38,11 @@ export default function Hero({
         <a href="#problems" className={styles.cta}>
           Explore the {familyCount} problems
         </a>
+        {/* The site uses NASA's own colours and reads NASA's data, so it says
+            plainly near the top that it is nobody's but its author's. */}
+        <p className={styles.independence}>
+          An independent project. Not affiliated with NASA.
+        </p>
       </div>
 
       <AlertDisplay rows={alertRows} comparedYears={comparedYears} />
