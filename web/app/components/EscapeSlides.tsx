@@ -85,6 +85,11 @@ export default function EscapeSlides({ slides }: { slides: SlideData }) {
   return (
     <section id="slides" className={`pageWidth ${styles.section}`}>
       <h2 className={styles.heading}>The escape slides</h2>
+      <p className={styles.why}>
+        Of the 14 problem types, only two really changed. One of them, problems
+        inside the aircraft, traces back mostly to a single cause: escape
+        slides going off by accident.
+      </p>
       <p className={styles.standfirst}>
         Reports mentioning escape slides went from {earlier.mentions} of{" "}
         {formatCount(earlier.reports)} in {EARLIER_YEAR} (

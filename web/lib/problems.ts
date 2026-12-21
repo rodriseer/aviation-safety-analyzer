@@ -136,9 +136,10 @@ const NOTES: Record<string, string> = {
     "The whole rise sits in NASA’s “Other / Unknown” cabin label. " +
     "Reading those reports showed one topic: escape slides.",
   "Deviation - Speed":
-    "More of these happened near the ground — takeoff, climb and final " +
-    "approach — and fewer in cruise, though those groups are too small " +
-    "to test on their own.",
+    "This rise has no single cause to point to. It is spread across several " +
+    "flight phases: more of it happened near the ground — takeoff, climb " +
+    "and final approach — and less in cruise, though those groups are too " +
+    "small to test on their own.",
 };
 
 /* ------------------------------------------------------------------ */
