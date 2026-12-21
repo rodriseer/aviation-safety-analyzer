@@ -1,5 +1,7 @@
 # AVERTIQ: Aviation Safety Analyzer
 
+Live site: https://avertiq-eight.vercel.app/
+
 **AVERTIQ reads 12,317 voluntary safety reports that pilots, controllers, mechanics and cabin crew sent to NASA, and shows which kinds of problems genuinely changed between 2024 and 2025.**
 
 ![The AVERTIQ home page](docs/home.png)
