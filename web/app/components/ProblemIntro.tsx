@@ -1,5 +1,5 @@
 /**
- * The top of a problem's page: what NASA calls it, what SkyLens calls it,
+ * The top of a problem's page: what NASA calls it, what Avertiq calls it,
  * what it means, and which of NASA's sub-labels it covers.
  *
  * A server component. It is only text, so nothing here needs to reach the

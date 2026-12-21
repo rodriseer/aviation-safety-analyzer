@@ -18,13 +18,13 @@ A Streamlit app (Home plus Report Explorer, reading PostgreSQL directly) was the
 
 **Primary: hiring managers and technical reviewers** assessing the author's data, machine learning and AI-evaluation work. They arrive from a CV, a portfolio link or the GitHub repo, give the site a few minutes on a desktop browser, and are deciding whether the thinking behind it is sound. Most have no aviation background, so every aviation term has to be explained in passing without slowing a reader who already knows it.
 
-**Secondary: the author.** He is building SkyLens to learn, and must be able to explain every line of it. Code he cannot explain is a defect, however good it looks.
+**Secondary: the author.** He is building AVERTIQ to learn, and must be able to explain every line of it. Code he cannot explain is a defect, however good it looks.
 
 A general reader curious about aviation safety should be able to follow the whole site, but when hierarchy forces a choice, the reviewer's question — "is this person rigorous?" — wins.
 
 ## Product Purpose
 
-SkyLens takes 12,317 voluntary safety reports that pilots, controllers, mechanics and cabin crew sent to NASA's Aviation Safety Reporting System, and answers two questions: which problems show up most, and which genuinely changed between 2024 and 2025. It then asks whether a language model can turn past reports into prevention advice a crew could act on, and measures how often it fails.
+AVERTIQ takes 12,317 voluntary safety reports that pilots, controllers, mechanics and cabin crew sent to NASA's Aviation Safety Reporting System, and answers two questions: which problems show up most, and which genuinely changed between 2024 and 2025. It then asks whether a language model can turn past reports into prevention advice a crew could act on, and measures how often it fails.
 
 Success is a reviewer finishing the site convinced that the author tests his own findings before publishing them, and can tell a real result from an artifact of how the data was recorded.
 
@@ -63,7 +63,7 @@ The site is static and self-contained: a reviewer never needs Docker, Postgres o
 
 ## Brand Commitments
 
-- Name: **SkyLens**. Tagline in use: "Aviation Safety Analyzer".
+- Name: **AVERTIQ**. Tagline in use: "Aviation Safety Analyzer".
 - Voice: plain words and short sentences. Explain before showing numbers. Every number with its total ("79 of 4,685 reports", not "1.69%"). Plain problem names first, NASA's label second.
 - **Never imply NASA affiliation.** Every page carries: "Independent project, not affiliated with NASA. Data from NASA ASRS." No NASA logo or branding.
 - Repository: https://github.com/rodriseer/aviation-safety-analyzer

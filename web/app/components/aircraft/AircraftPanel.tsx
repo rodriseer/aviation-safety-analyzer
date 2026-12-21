@@ -43,7 +43,7 @@ function verdictFor(part: AircraftPart, threshold: number): string {
     return `The ${later.year} range sits clear of ${earlier.year}’s, so this ${direction} is too big to be chance.`;
   }
   if (!overlap) {
-    return `The two ranges don’t overlap, but with ten parts tested the bar is p below ${threshold.toFixed(3)}, and this doesn’t clear it. SkyLens doesn’t count it as a finding.`;
+    return `The two ranges don’t overlap, but with ten parts tested the bar is p below ${threshold.toFixed(3)}, and this doesn’t clear it. Avertiq doesn’t count it as a finding.`;
   }
   return "The two ranges overlap, so this change could just be chance.";
 }

@@ -123,12 +123,12 @@ export default function SiteNav({
         <a
           href={away ? "/" : "#top"}
           className={styles.wordmark}
-          // Below 640px the word "SkyLens" is hidden and only the mark shows,
+          // Below 640px the word "Avertiq" is hidden and only the mark shows,
           // so the link needs a name of its own there.
-          aria-label="SkyLens"
+          aria-label="Avertiq"
         >
           <Logo className={styles.logo} />
-          <span className={styles.wordmarkText}>SkyLens</span>
+          <span className={styles.wordmarkText}>Avertiq</span>
         </a>
 
         <div className={styles.links} ref={listRef}>

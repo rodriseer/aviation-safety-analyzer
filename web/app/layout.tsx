@@ -33,9 +33,9 @@ const b612 = B612({
 });
 
 export const metadata: Metadata = {
-  title: "SkyLens: what goes wrong in aviation, and what would help",
+  title: "Avertiq: what goes wrong in aviation, and what would help",
   description:
-    "SkyLens reads 12,317 safety reports sent to NASA by pilots, controllers, mechanics and cabin crews, and shows which kinds of problems really changed between 2024 and 2025.",
+    "Avertiq reads 12,317 safety reports sent to NASA by pilots, controllers, mechanics and cabin crews, and shows which kinds of problems really changed between 2024 and 2025.",
 };
 
 export default function RootLayout({

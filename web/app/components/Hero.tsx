@@ -1,5 +1,5 @@
 /**
- * The top of the home page: what SkyLens is, in one headline and one
+ * The top of the home page: what Avertiq is, in one headline and one
  * paragraph, with the alert display beside it.
  */
 
@@ -7,6 +7,7 @@ import type { AlertRow } from "@/lib/alerts";
 import { formatCount } from "@/lib/site-data";
 
 import AlertDisplay from "./AlertDisplay";
+import ProductName from "./ProductName";
 import styles from "./Hero.module.css";
 
 type Props = {
@@ -29,7 +30,8 @@ export default function Hero({
           What goes wrong in aviation, and what would help
         </h1>
         <p className={styles.standfirst}>
-          SkyLens reads {formatCount(totalReports)} safety reports that pilots,
+          <ProductName /> reads {formatCount(totalReports)} safety reports that
+          pilots,
           controllers, mechanics and cabin crews sent to NASA. It explains{" "}
           {familyCount} kinds of problems, shows which grew in{" "}
           {comparedYears[1]}, and lists what the reporters said would prevent

@@ -37,6 +37,13 @@
 
 /* The mark takes its colour from the link, so it is white here and never
    red: DESIGN.md keeps red for "changed by more than chance". */
+.wordmarkText {
+  /* Written "Avertiq" in the markup and capitalised here, so the accessible
+     name stays a word: a screen reader reading AVERTIQ would spell it out. */
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
 .logo {
   height: 32px;
   width: auto;
@@ -94,7 +101,7 @@
     gap: var(--space-2);
   }
 
-  /* Only the mark: the link keeps "SkyLens" as its accessible name. */
+  /* Only the mark: the link keeps "Avertiq" as its accessible name. */
   .wordmarkText {
     display: none;
   }

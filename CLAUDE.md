@@ -1,4 +1,4 @@
-# SkyLens: Aviation Safety Analyzer
+# AVERTIQ: Aviation Safety Analyzer
 
 ## About this project
 I'm building this to learn and to show employers. I must be able to explain every line.

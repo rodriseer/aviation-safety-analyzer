@@ -1,5 +1,5 @@
 /**
- * The home page: what SkyLens is, and the 14 problems to open.
+ * The home page: what Avertiq is, and the 14 problems to open.
  *
  * A server component. The reads below happen while the site is being built
  * and never in a visitor's browser.

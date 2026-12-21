@@ -1,6 +1,6 @@
-# SkyLens design system
+# AVERTIQ design system
 
-The rules every page of the SkyLens site follows. If a choice is not covered here, pick the quieter option and add the rule to this file.
+The rules every page of the AVERTIQ site follows. If a choice is not covered here, pick the quieter option and add the rule to this file.
 
 ## Personality
 
@@ -138,7 +138,7 @@ Inter, cyan, neon glow, glassmorphism, gradient washes, emoji, icon tiles above 
 **NASA's marks are never used.** Not the insignia (the blue "meatball"), not the
 logotype (the red "worm"), not the NASA seal, and not NASA's lettering style.
 The colors are not a licence to borrow the identity: the site carries the
-SkyLens logo and says on every page that it is independent of NASA.
+AVERTIQ logo and says on every page that it is independent of NASA.
 
 ## Accessibility
 

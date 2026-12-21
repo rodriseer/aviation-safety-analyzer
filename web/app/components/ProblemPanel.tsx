@@ -23,7 +23,7 @@ const IDEAS_SHOWN = 5;
 type Tone = "red" | "grey" | "ink";
 
 /**
- * Red means the change beat chance; grey means SkyLens is not counting
+ * Red means the change beat chance; grey means Avertiq is not counting
  * this one; ink is everything else. The same tone drives the grid and the
  * 2025 range bar, so a reader meets one colour per problem.
  */
@@ -114,7 +114,7 @@ function RangeBars({ problem }: { problem: Problem }) {
   const verdict = problem.significant
     ? "The 2025 range sits clearly above 2024’s, so this rise is too big to be chance."
     : problem.codingSensitive
-      ? "The ranges don’t overlap, but NASA changed how it labels reports in mid-2023 and this problem is the most affected. So SkyLens doesn’t count this change as a finding."
+      ? "The ranges don’t overlap, but NASA changed how it labels reports in mid-2023 and this problem is the most affected. So Avertiq doesn’t count this change as a finding."
       : "The two ranges overlap, so this change could just be chance.";
 
   const bars = [

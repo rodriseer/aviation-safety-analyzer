@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: PageProps) {
   const found = getProblem(slug);
   if (!found) return {};
   return {
-    title: `${found.problem.plainName} — SkyLens`,
+    title: `${found.problem.plainName} — Avertiq`,
     description: found.problem.means,
   };
 }

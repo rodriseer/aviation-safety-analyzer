@@ -96,7 +96,7 @@
   transition: background-color 0.3s ease;
 }
 
-/* DESIGN.md: red only for a change that beat chance, grey for one SkyLens
+/* DESIGN.md: red only for a change that beat chance, grey for one Avertiq
    is not counting, ink for everything else. */
 .cell_red {
   background: var(--red-mark);

@@ -11,7 +11,7 @@ import type { BreakdownYear } from "@/lib/problems";
 /** January to September: the months every year of the study covers. */
 export const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
-/** The two years SkyLens compares. */
+/** The two years Avertiq compares. */
 export const EARLIER_YEAR = 2024;
 export const LATER_YEAR = 2025;
 
