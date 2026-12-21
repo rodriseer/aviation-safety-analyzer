@@ -12,7 +12,7 @@ Data pipeline (existing): Python 3.11+ with pandas, statsmodels, scikit-learn an
 
 Public site (new): Next.js as a fully static export, hosted anywhere — no server, no database, no runtime API calls. It reads the four JSON files in `web/data/` that `src/export_site_data.py` writes.
 
-The Streamlit app in `app/` (Home plus Report Explorer, reading PostgreSQL through `app/data.py`) was the stepping stone and is being replaced by the Next.js site. Do not extend it.
+A Streamlit app (Home plus Report Explorer, reading PostgreSQL directly) was the stepping stone. It has been replaced by the Next.js site and removed from the repository; it lives in git history.
 
 ## Users
 
@@ -59,7 +59,7 @@ The site is static and self-contained: a reviewer never needs Docker, Postgres o
 
 **Honest limits to state, not hide.** Reports are voluntary and NASA enters fewer than 20% of submissions, so counts show what was reported, not how often problems happen; results describe a change between two years, not a trend; the Procedural family is shown but not compared; primary problem is "Ambiguous" in 9.3% of reports; the escape-slide count is a keyword match.
 
-**Open decisions.** Whether `app/` is deleted or left in place once the Next.js site ships. Whether the site keeps the Streamlit Report Explorer's per-report browsing at all, given the static constraint.
+**Open decisions.** Whether the site keeps the Streamlit Report Explorer's per-report browsing at all, given the static constraint.
 
 ## Brand Commitments
 

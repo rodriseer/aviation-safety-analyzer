@@ -1,8 +1,18 @@
 # SkyLens: Aviation Safety Analyzer
 
-Cleans 12,317 NASA aviation safety reports, loads them into PostgreSQL running in Docker, and tests which kinds of problems changed between 2024 and 2025, checking for changes in how NASA tags reports before trusting any trend.
+**SkyLens reads 12,317 voluntary safety reports that pilots, controllers, mechanics and cabin crew sent to NASA, and shows which kinds of problems genuinely changed between 2024 and 2025.**
 
-**Status:** data pipeline, analysis, text classifier and AI prevention ideas done. A web app is in progress.
+![The SkyLens home page](docs/home.png)
+
+**What it found**
+
+1. **Most problem types held steady.** Only 2 of 14 kinds of problem changed by more than chance between 2024 and 2025.
+2. **Reports mentioning escape slides rose about 14-fold**, from 5 of 4,165 reports in 2024 to 79 of 4,685 in 2025, starting in February 2025.
+3. **Speed deviations rose from 2.5% to 3.8% of reports**, and were higher in 7 of the 9 months compared.
+
+The point of the project is the check behind those numbers: a first finding was thrown away after sorting reports by NASA's report number showed the drop came from a change in how NASA tags reports, not from aviation. See [How I checked before trusting a trend](#how-i-checked-before-trusting-a-trend).
+
+**Status:** data pipeline, analysis, text classifier, AI prevention ideas and the website are done.
 
 **Question:** Which problems show up most in recent NASA aviation safety reports, and which changed between 2024 and 2025?
 
@@ -14,7 +24,15 @@ NASA Aviation Safety Reporting System (ASRS) reports with incident dates from Ja
 ![Share of reports in each anomaly family, 2023 to 2025](charts/anomaly_family_shares_by_year.png)
 
 1. **Most problem types held steady.** Only 2 of 14 anomaly families changed by more than chance between 2024 and 2025 (two-proportion z-test, Bonferroni-corrected: p < 0.05/14).
-2. **Reports about aircraft doors and escape slides rose about 14-fold.** Cabin events rose from 5.7% to 8.2% of reports, but the whole rise was in NASA's "Other / Unknown" cabin label (57 reports in 2024, 186 in 2025). Reading those reports showed one topic: escape slides deploying by accident, armed doors opened from outside, girt bars left attached. Narratives mentioning "escape slide", "girt bar" or "slide deploy" went from 5 of 4,165 reports (0.12%) in 2024 to 79 of 4,685 (1.69%) in 2025, starting in February 2025.
+2. **Reports about aircraft doors and escape slides rose about 14-fold.** Reading the cabin reports showed one topic: escape slides deploying by accident, armed doors opened from outside, girt bars left attached. It is measured three ways, all between 2024 and 2025:
+
+   | Measurement | 2024 | 2025 | p |
+   |---|---|---|---|
+   | Narratives mentioning "escape slide", "girt bar" or "slide deploy" | 5 of 4,165 (0.12%) | 79 of 4,685 (1.69%) | 3.3e-14 |
+   | NASA's cabin problem label "Other / Unknown" | 57 of 4,165 (1.37%) | 186 of 4,685 (3.97%) | 7.7e-14 |
+   | NASA's part label "Doors and escape slides" | 56 of 1,760 (3.18%) | 190 of 2,125 (8.94%) | 2.2e-13 |
+
+   NASA's analysts add both labels after reading the same reports, so these are three measurements of the same reports, not three independent sources. Each one was recorded separately, and all three moved together. The rise starts in February 2025 and peaks in March at 3.1% of that month's reports.
 3. **Speed deviations rose from 2.5% to 3.8% of reports** (p = 0.0008) and were higher in 7 of 9 months. More of them happened near the ground (takeoff, climb, final approach) and fewer in cruise, but those groups are too small to test on their own.
 
 ![Reports mentioning escape slides by month](charts/door_slide_reports_by_month.png)
@@ -45,13 +63,25 @@ Can a model read a reporter's own words and predict the main cause NASA's analys
 
 The model is reliable for Aircraft (F1 0.86), Weather (0.71) and Human Factors (0.68), and weak for Procedure (0.29) and Environment - Non Weather Related (0.23). Procedure reports are often predicted as Human Factors: analysts separate the two by judging the cause, and the reporters' words often don't. Cross-validation on 2024 predicted a macro F1 of 0.554, and 2025 gave 0.518, so the model holds up on a new year.
 
+## Aircraft parts
+
+Which part of the aircraft was involved? NASA records this in free-form component fields, so the 358 distinct component values in the dataset are mapped to 10 plain-language parts in [`reference/aircraft_parts.csv`](reference/aircraft_parts.csv).
+
+Only about 45% of reports name a part at all, so each part's share is out of the reports that named one (1,760 in 2024 and 2,125 in 2025), not out of all reports. Dividing by all reports would make every part look like it fell whenever more reports arrived without a component field filled in.
+
+Of the 10 parts, only **doors and escape slides** changed by more than chance: 56 of 1,760 reports in 2024 to 190 of 2,125 in 2025 (p = 2.2e-13, Bonferroni-corrected: p < 0.05/10). The other nine are shown without a change.
+
+**Diagrams.** Each part on the site carries a labelled line diagram taken from the FAA's Pilot's Handbook of Aeronautical Knowledge and Aviation Maintenance Technician Handbooks, which are U.S. government works. Figures were screened for credit lines and for manufacturer artwork, and anything credited to a company was rejected; doors and escape slides has no figure because the handbooks contain none. Every figure used is recorded with its handbook, edition, page and credit line in [`reference/faa_figures.csv`](reference/faa_figures.csv).
+
 ## AI prevention ideas
 
 Can a language model turn past reports into advice a crew could act on, without inventing it?
 
-**The pipeline.** For one report, a TF-IDF search over all 12,317 narratives finds the 5 most similar reports with a *lower* ACN, so only reports already on file can be used. Claude Haiku 5.5 is given the report plus those 5, and returns a two-sentence summary and two separate lists: what this report's own reporter said would help, and ideas drawn from the similar reports. Every idea must cite the ACNs it came from. The answer's shape is fixed by a JSON schema rather than requested in the prompt, and the code rejects any answer that fails to parse, cites no ACN, or cites an ACN it was never given. Claude Sonnet 5.5 then grades each idea on three questions kept deliberately apart: is it **supported** by the cited text, is it **relevant** to the report it is offered for, and is it **actionable** (does it say what to do differently, or only describe what happened?).
+**The pipeline**, which every run below uses. For one report, a TF-IDF search over all 12,317 narratives finds the 5 most similar reports with a *lower* ACN, so only reports already on file can be used. A writing model is given the report plus those 5, and returns a two-sentence summary and two separate lists: what this report's own reporter said would help, and ideas drawn from the similar reports. Every idea must cite the ACNs it came from. The answer's shape is fixed by a JSON schema rather than requested in the prompt, and the code rejects any answer that fails to parse, cites no ACN, or cites an ACN it was never given. Claude Sonnet 5.5 grades every run's ideas on three questions kept deliberately apart: is it **supported** by the cited text, is it **relevant** to the report it is offered for, and is it **actionable** (does it say what to do differently, or only describe what happened?).
 
-**Results** for 10 reports from 2025, giving 30 ideas:
+### The pilot: 10 reports, Claude Haiku
+
+**Results** for 10 reports from 2025, giving 30 ideas written by Claude Haiku 5.5:
 
 | Judge's verdict | Reporter's own suggestions (12) | From similar reports (18) |
 |---|---|---|
@@ -61,11 +91,66 @@ Can a language model turn past reports into advice a crew could act on, without 
 | Relevant to the report | 11 | 6 |
 | Actionable | 10 | 15 |
 
-**Judge agreement.** Ten of the thirty ideas were drawn at random (fixed seed) and graded separately from the judge — labeled by Claude Opus 5.5 in a separate chat session and reviewed by me, and recorded before the judge ran: supported 9/10, relevant 8/10, actionable 9/10. This is weak evidence. Most labels in the sample were "yes", so a grader that answered "yes" to everything would have scored 80%, 90% and 90% on the same rows — the judge does not clearly beat that. The sample is a check for a badly miscalibrated grader, not a measurement of how good this one is.
+**Spot check.** Ten of the thirty ideas were drawn at random (fixed seed) and graded separately from the judge — labeled by Claude Opus 5.5 in a separate chat session and reviewed by me, and recorded before the judge ran: supported 9/10, relevant 8/10, actionable 9/10. This is weak evidence. Most labels in the sample were "yes", so a grader that answered "yes" to everything would have scored 80%, 90% and 90% on the same rows — the judge does not clearly beat that. The sample is a check for a badly miscalibrated grader, not a measurement of how good this one is.
 
 **The finding.** The reporter's own suggestions are reliable: 10 of 12 are both supported and relevant. Ideas from similar reports often miss, and 12 of 18 were judged not relevant. The reason is the search: TF-IDF matches words, not failure types. One idea about rushed mechanics was retrieved for a different hazard because both reports said "crew chief". Citation checking cannot catch this, because the ideas cite real reports that really were in the prompt and simply describe a different kind of event.
 
-Only **4 of the 18** similar-report ideas were judged both supported and relevant. The website will show similar-report ideas only when the judge rated them both, alongside the reporter's own suggestions.
+Only **4 of the 18** similar-report ideas were judged both supported and relevant. The website shows similar-report ideas only when the judge rated them both, alongside the reporter's own suggestions.
+
+### Does a bigger model help?
+
+The same 10 reports were run again with Claude Opus 5.5 in place of Claude Haiku 5.5, and graded by the same judge on the same rule (supported and relevant):
+
+| Model that wrote the ideas | Ideas | Passed | Pass rate |
+|---|---|---|---|
+| Claude Haiku 5.5 | 30 | 14 | 46.7% |
+| Claude Opus 5.5 | 53 | 25 | 47.2% |
+
+The pass rates came out about the same, so there is no sign in these 10 reports that the bigger model is more accurate. It wrote more ideas, so it found almost twice as many usable ones.
+
+### The run the site shows: 70 reports, Claude Opus
+
+**Claude Opus 5.5** wrote **428** ideas for **70** reports — the five reports behind each of the 14 problem types. **Claude Sonnet 5.5** graded every one on the same three questions, and the site shows the **255** that it judged both supported and relevant:
+
+| Where the idea came from | Ideas | Shown | Hidden |
+|---|---|---|---|
+| The report's own reporter | 98 | 84 (85.7%) | 14 |
+| Similar earlier reports | 330 | 171 (51.8%) | 159 |
+| **Total** | **428** | **255** | **173** |
+
+Of the 255 shown, **237 say what to do** and **18 name a cause** without one; the site lists the two separately. Ideas drawn from similar reports fail far more often for the reason the pilot found: the search matches words, not kinds of failure.
+
+## Website
+
+The site explains the 14 problem types, the escape slide finding, the 10 aircraft parts with their FAA diagrams, how the AI output is checked, and the method behind all of it. Design rules are in [DESIGN.md](DESIGN.md); who it is for and why is in [PRODUCT.md](PRODUCT.md).
+
+It is a **static Next.js export** — no server, no database, no runtime API calls. Every number on it is read from the JSON files in `web/data/`, so the site cannot drift from the analysis.
+
+Run it locally:
+
+```
+cd web
+npm install
+npm run dev
+```
+
+Refresh its data after re-running the analysis, then commit what changed:
+
+```
+python src/export_site_data.py
+git add web/data
+```
+
+The FAA diagrams are exported separately and only need rebuilding if a figure changes. That script needs `pymupdf` and the handbook PDFs in `design/source/faa/`, which are not committed:
+
+```
+python src/export_faa_figures.py design/source/faa web/public/images/faa
+```
+
+## Known issues
+
+- One flight phase value, `Other VFR Arrival (45Âº Entry)`, is double-encoded in NASA's export: a degree sign stored as UTF-8 and read back as Latin-1. It is carried through as NASA wrote it rather than silently repaired. It affects 1 report, and groups under "Other" like the rest.
+- October to December 2024 are not in the data. The export covers January to September of each year, so those months are a gap in the by-month charts, not zeros.
 
 ## Data quality checks
 - Loaded 12,323 reports from three exports (3,465 + 4,166 + 4,692).

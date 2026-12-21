@@ -148,8 +148,9 @@ export default function AiCheck({ check }: { check: AiCheckData }) {
       <ul className={styles.caveats}>
         <li>The grader is an AI too, marking another AI&rsquo;s work.</li>
         <li>
-          Ten ideas were hand-checked against the judge, which is weak evidence:
-          most of their labels were &ldquo;yes&rdquo;, so a grader that answered
+          Ten ideas were labelled by a separate Claude session and reviewed by
+          the author before the judge ran, which is weak evidence: most of
+          those labels were &ldquo;yes&rdquo;, so a grader that answered
           &ldquo;yes&rdquo; to everything would have scored 80%, 90% and 90% on
           the same rows. It catches a badly miscalibrated grader, and nothing
           finer.

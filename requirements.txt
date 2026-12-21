@@ -6,5 +6,4 @@ statsmodels
 matplotlib
 scikit-learn
 anthropic
-streamlit
 pymupdf
