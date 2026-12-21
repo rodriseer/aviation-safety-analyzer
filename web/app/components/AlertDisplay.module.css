@@ -101,3 +101,21 @@ a.rowInner:hover {
     gap: var(--space-3);
   }
 }
+
+/* Below 360px a row cannot hold its label and its reading side by side, and
+   the reading must not be broken across lines. So the row stacks instead:
+   label on one line, reading on the next, each still unbroken. */
+@media (max-width: 359px) {
+  .rowInner {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    /* Tighter than the space between rows, so a label and its own reading
+       read as one pair rather than as two lines in a list. */
+    gap: 2px;
+  }
+
+  .rows li + li {
+    margin-top: var(--space-3);
+  }
+}
