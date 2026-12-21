@@ -12,90 +12,164 @@
 
 .standfirst {
   margin-top: var(--space-4);
-  max-width: 680px;
+  max-width: 68ch;
   color: var(--ink-2);
 }
 
-/* DESIGN.md: separated by rules, not boxed in cards. */
-.list {
-  list-style: none;
-  margin-top: 40px;
-  padding: 0;
+/* ---- the table ---- */
+
+.table {
+  width: 100%;
+  margin-top: var(--space-8);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  vertical-align: middle;
+  padding: var(--space-3) var(--space-4);
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: 0;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
+
+.table thead th {
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+/* The row is the click target. position: relative anchors the stretched
+   link below, which covers the row without a second link being added. */
+.row {
+  position: relative;
   border-bottom: 1px solid var(--rule-light);
 }
 
-.row {
-  border-top: 1px solid var(--rule-light);
+.row:hover .link {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+.nameCell {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .link {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-6);
-  min-height: 60px;
-  padding: var(--space-3) var(--space-3);
   color: var(--ink);
   text-decoration: none;
-  transition: background-color 0.2s;
 }
 
-/* The row you are about to open. */
-.link:hover {
-  background: var(--blue-tint);
-  color: var(--blue);
+/* One link, stretched over the whole row, so the row is clickable without
+   JavaScript and without wrapping every cell in its own anchor. */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
-.link:hover .name {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.link:focus-visible {
+  outline: none;
 }
 
-.name {
-  flex: 1 1 260px;
-  min-width: 0;
-  font-size: 17px;
-  line-height: 1.3;
+/* With the link itself covering the row, the row shows the focus ring. */
+.row:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
 }
 
-.figures {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-}
-
-.shares {
-  min-width: 120px;
-  font-size: 15px;
-  color: var(--ink-3);
-  text-align: right;
-}
-
-/* A fixed slot keeps the tags in one column instead of ragging with the
-   length of the text beside them. */
-.tagSlot {
-  display: flex;
-  justify-content: flex-end;
-  min-width: 96px;
-}
-
-.tag {
+/* Above the stretched link, so this one can still be clicked. */
+.aside {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: fit-content;
+  margin-top: 2px;
   font-size: 13px;
-  font-weight: 600;
+  line-height: 1.4;
+}
+
+.number {
+  width: 1%;
   white-space: nowrap;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.barHead {
+  width: 38%;
+}
+
+.barCell {
+  width: 38%;
+}
+
+.track {
+  display: block;
+  height: 10px;
+  background: var(--empty);
+  border-radius: var(--radius-button);
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-button);
+}
+
+/* DESIGN.md: red only for a change bigger than chance, grey for one SkyLens
+   is not counting, ink for everything else. */
+.barRed {
+  background: var(--red-mark);
+}
+
+.barGrey {
+  background: var(--grey-mark);
+}
+
+.barInk {
+  background: var(--ink);
+}
+
+.verdict {
+  width: 1%;
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+.changed {
+  color: var(--red-text);
+  font-weight: 600;
+}
+
+.quiet {
   color: var(--ink-3);
 }
 
-.tagGrew {
-  color: var(--red-text);
+.footnote {
+  margin-top: var(--space-4);
+  max-width: 76ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .link {
-    transition: none;
-  }
-}
+/* ---- phones ---- */
 
 @media (max-width: 640px) {
   .section {
@@ -106,22 +180,58 @@
     font-size: 28px;
   }
 
-  /* Name on its own line, then the numbers underneath it. */
-  .name {
-    flex: 0 0 100%;
+  /* Each row becomes a block: the name on top, then the two years, the bar
+     and the verdict. The headings are hidden, so each cell carries its own
+     label instead. */
+  .table,
+  .table tbody,
+  .row,
+  .table td {
+    display: block;
+    width: auto;
   }
 
-  .figures {
-    flex: 1 1 100%;
-    justify-content: space-between;
-    gap: var(--space-3);
+  .table thead {
+    display: none;
   }
 
-  .shares {
-    min-width: 0;
+  .row {
+    padding: var(--space-4) 0;
   }
 
-  .tagSlot {
-    min-width: 0;
+  .nameCell {
+    display: block;
+    padding: 0;
+    font-size: 17px;
+  }
+
+  .table td {
+    padding: 0;
+  }
+
+  /* Matched on .table too, or the `.table td { display: block }` above wins
+     on specificity and every figure takes its own line. */
+  .table td.number,
+  .table td.verdict {
+    display: inline-block;
+    margin-top: var(--space-2);
+    margin-right: var(--space-4);
+    width: auto;
+  }
+
+  .table td.number::before,
+  .table td.verdict::before {
+    content: attr(data-label) " ";
+    color: var(--ink-3);
+    font-size: 13px;
+  }
+
+  .table td.barCell {
+    display: block;
+    margin-top: var(--space-3);
+  }
+
+  .barCell::before {
+    content: "";
   }
 }
