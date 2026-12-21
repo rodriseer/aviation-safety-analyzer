@@ -130,7 +130,15 @@ Rules for all of it:
 
 ## Do not use
 
-Inter, cyan, neon glow, glassmorphism, gradient washes, emoji, icon tiles above headings, pill buttons, uppercase monospace labels, "AI-powered" badges, live or pulsing dots, card grids, numbered eyebrows like "01 · DETECT", stock photos, the NASA logo or NASA branding.
+Inter, cyan, neon glow, glassmorphism, gradient washes, emoji, icon tiles above headings, pill buttons, uppercase monospace labels, "AI-powered" badges, live or pulsing dots, card grids, numbered eyebrows like "01 · DETECT", stock photos.
+
+**NASA's colors are used on purpose** — NASA blue, NASA red and the greys above
+— because the data is NASA's and the subject is aviation.
+
+**NASA's marks are never used.** Not the insignia (the blue "meatball"), not the
+logotype (the red "worm"), not the NASA seal, and not NASA's lettering style.
+The colors are not a licence to borrow the identity: the site carries the
+SkyLens logo and says on every page that it is independent of NASA.
 
 ## Accessibility
 
